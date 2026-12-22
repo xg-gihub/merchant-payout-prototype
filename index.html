@@ -254,7 +254,7 @@ return '<div class="managed" id="set'+k+'"><div class="spread"><strong>'+(k?'银
 function invoiceTypes(){return '<div class="row" style="margin-top:18px"><span class="muted">发票类型</span><label><input type="checkbox" checked disabled> 普通发票</label><label><input type="checkbox" disabled> 增值税专用发票</label></div>'}
 function profile(editing=false){let sect=(i,s,action='')=>'<section class="part" id="part'+i+'"><div class="spread"><h2>0'+(i+1)+' '+parts[i]+'</h2>'+action+'</div>'+s+'</section>';
 return '<div class="profile"><div class="anchors">'+parts.map((p,i)=>btn('0'+(i+1)+' '+p,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane">'+sect(0,'<div class="pairs">'+pairs([['店铺名称','星屿数码旗舰店'],['经营类目','手机、电脑设备、摄影航拍'],['运营联系人','陈**'],['联系人手机号','138****0000'],['客服电话','400-***-0000'],['运营联系人邮箱','store@example.com']])+'</div>')+sect(1,reviewNotice()+accounts(editing,editing?acct:approved)+invoiceTypes())+sect(2,'<div class="pairs">'+pairs([['企业名称',co],['市场主体类型',individual?'个体工商户':'公司'],['统一信用代码','9144**********DEMO'],['营业执照',tag('已提交')]])+'</div>')+sect(3,'<div class="pairs">'+pairs([['门店名称','星屿数码体验店'],['营业时间','09:00 – 18:00']])+'</div>')+(editing?'<div class="foot acts" style="justify-content:center">'+btn('提交审核','submitChanges()','btn primary')+'</div>':'')+'</div></div>'}
-function shop(){return `<div class="box spread"><div class="row"><svg width="54" height="54" viewBox="0 0 54 54"><rect width="54" height="54" fill="#e8eff7" rx="6"/><path d="M6 22h41v23H6z M16 22l4-7h14l4 7" fill="#40516a"/><circle cx="28" cy="33" r="13" fill="#203044" stroke="#dae2e9" stroke-width="2"/><circle cx="28" cy="33" r="7" fill="#4c83a0"/><circle cx="25" cy="30" r="3" fill="white"/></svg><div><h3>星屿数码旗舰店　${tag(storeState,restricted()?'warn':'')+btn('切换状态','changeState()','link stateSwitch')}</h3><small>商家 ID　100860　　　主账号　138****0000</small></div></div><div class="row">${btn('修改资料','edit(0)')}<span class="muted">｜　已签约入驻协议</span></div></div><div class="box"><div class="tabs" data-ant-component="Tabs"><b class="on">基本信息</b>${btn('收款信息','jump(1)','')}${btn('企业信息','jump(2)','')}${btn('门店信息','jump(3)','')}</div>${profile()}</div>`}
+function shop(){return `<div class="box spread"><div class="row"><svg width="54" height="54" viewBox="0 0 54 54"><rect width="54" height="54" fill="#e8eff7" rx="6"/><path d="M6 22h41v23H6z M16 22l4-7h14l4 7" fill="#40516a"/><circle cx="28" cy="33" r="13" fill="#203044" stroke="#dae2e9" stroke-width="2"/><circle cx="28" cy="33" r="7" fill="#4c83a0"/><circle cx="25" cy="30" r="3" fill="white"/></svg><div><h3>星屿数码旗舰店　${tag(storeState,restricted()?'warn':'')+btn('切换状态','changeState()','link stateSwitch')}</h3><small>商家 ID　100860　　　主账号　138****0000</small></div></div><div class="row">${btn('修改资料','edit(0)','link editProfile')}<span class="muted">｜　已签约入驻协议</span></div></div><div class="box"><div class="tabs" data-ant-component="Tabs"><b class="on">基本信息</b>${btn('收款信息','jump(1)','')}${btn('企业信息','jump(2)','')}${btn('门店信息','jump(3)','')}</div>${profile()}</div>`}
 const field=(l,c,r=true)=>'<div class="formrow"><label class="label '+(r?'req':'')+'">'+l+'</label>'+c+'</div>';
 let savedType='';
 function edit(k,ret=false){
@@ -264,13 +264,13 @@ function leave(){app.onscroll=null;go(back?2:0);if(back)$('#fundType').value=sav
 
 function fail(id,t){let el=$('#'+id);el.focus();el.setCustomValidity(t);el.reportValidity();el.oninput=()=>el.setCustomValidity('');return false}
 let code='',issued=0,waitUntil=0,tick,editingIndex,channelId;
-modal.addEventListener('close',()=>{clearInterval(tick);code='';modal.classList.remove('binding')});
+modal.addEventListener('close',()=>{if(modal.open&&modal.classList.contains('binding'))return;clearInterval(tick);code='';modal.classList.remove('binding')});
 function bind(k,i=-1){
 if(k&&restricted())return toast('当前店铺状态不允许自助维护银行账户');
 
 if(k&&((i<0&&acct[1].length)||i>0))return toast('每个商家只能维护一个银行账户');channelId=k;editingIndex=i;
 let a=acct[k][i]||{},title=(i<0?'添加':'修改')+(k?'银行收款账户':'支付宝账户');
-modal.classList.add('binding');modal.innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('×','modal.close()','closeBtn')+'</div><form autocomplete="off" onsubmit="event.preventDefault();commitAccount()">'+(k?field('银行账户类型',individual?'<div class="row"><label><input type="radio" name="nature" value="对公账户" checked> 对公账户</label><label><input type="radio" name="nature" value="对私账户"> 对私账户</label></div>':'<span>对公账户</span>'):'')+'<div id="inputs"></div>'+field('短信验证码','<div class="row"><input id="sms" aria-label="短信验证码" placeholder="请输入短信验证码" inputmode="numeric" maxlength="6">'+btn('获取验证码','sendCode()','btn primary')+'</div>')+'<div class="smsnote">请使用'+(individual?'经营者':'法人')+'手机号 '+(individual?'139****0002':'138****0001')+' 接收的验证码完成验证。<div id="codeView" role="status"></div></div><div class="acts">'+btn('填入模拟资料','sample()')+btn('取消','modal.close()','btn')+'<button class="btn primary" type="submit">确认</button></div></form>';
+clearInterval(tick);code='';modal.classList.add('binding');modal.innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('×','modal.close()','closeBtn')+'</div><form autocomplete="off" onsubmit="event.preventDefault();commitAccount()">'+(k?field('银行账户类型',individual?'<div class="row"><label><input type="radio" name="nature" value="对公账户" checked> 对公账户</label><label><input type="radio" name="nature" value="对私账户"> 对私账户</label></div>':'<span>对公账户</span>'):'')+'<div id="inputs"></div>'+field('短信验证码','<div class="row"><input id="sms" aria-label="短信验证码" placeholder="请输入短信验证码" inputmode="numeric" maxlength="6">'+btn('获取验证码','sendCode()','btn primary')+'</div>')+'<div class="smsnote">请使用'+(individual?'经营者':'法人')+'手机号 '+(individual?'139****0002':'138****0001')+' 接收的验证码完成验证。<div id="codeView" role="status"></div></div><div class="acts">'+btn('填入模拟资料','sample()')+btn('取消','modal.close()','btn')+'<button class="btn primary" type="submit">确认</button></div></form>';
 if(k&&individual){modal.querySelectorAll('[name=nature]').forEach(el=>{el.checked=el.value===(a.nature||'对公账户');el.onchange=()=>{invalidate();inputs(nature()===a.nature?a:{})}})}
 inputs(a);modal.show();refreshCode();tick=setInterval(refreshCode,500)}
 function nature(){return modal.querySelector('[name=nature]:checked')?.value||'对公账户'}
@@ -540,348 +540,84 @@ if(!pass){x.note=why;if(x.new){locked[x.b]-=x.sum;bal[x.b]+=x.sum}}
 modal.close();showOps();toast((batch?set.length+' 笔':'')+(pass?'审核通过':'审核不通过'))};
 modal.show()}
 
+const smsNote=['校验','短信验证与暂存','企业使用法人手机号，个体工商户使用经营者手机号。模拟验证码为 6 位，10 秒后可重发，5 分钟内有效。改动资料后须重新获取。点击「确认」仅暂存，仍需提交审核。','#sms'];
 const notes={
- "shop": [
-  "店铺信息",
-  "店铺管理",
-  [
-   "新增",
-   "收款账户列表",
-   "「02 收款信息」按支付宝、银行分组，逐行展示已生效的账户。账号脱敏，未绑定的渠道显示空状态。",
-   "#part1"
-  ],
-  [
-   "调整",
-   "统一维护入口",
-   "点击右上角「修改资料」添加或修改账户。店铺查看页只展示资料，保留原发票类型。",
-   ".box .link"
-  ],
-  [
-   "联动",
-   "审核后更新",
-   "待审核期间可继续修改并重新提交。店铺和提现仍使用已生效账户，审核通过后才更新。",
-   "#part1"
-  ]
- ],
- "edit": [
-  "修改资料",
-  "店铺管理",
-  [
-   "新增",
-   "银行单账户，支付宝多账户",
-   "一个商家 ID 仅有一个生效银行账户，对公与对私共用名额。首次添加后只显示修改，不提供删除。支付宝仍可添加多个不同账号。",
-   "#part1"
-  ],
-  [
-   "调整",
-   "验证码通过后暂存",
-   "弹窗确认仅保存本次编辑。点击页面底部「提交审核」，运营端才会收到资料修改申请。",
-   ".foot"
-  ],
-  [
-   "联动",
-   "待审与重新提交",
-   "待审核时可修改支付宝或银行账户，重新验证后点击「提交审核」覆盖上次申请。仅暂存不会更新运营端。驳回后可修正重提。",
-   "#part1"
-  ],
-  [
-   "联动",
-   "从提现返回",
-   "从提现页进入时，返回后保留资金账户、收款渠道和金额。支付宝账号修改后重新选择，银行卡按生效版本自动带入。",
-   ".edit>button"
-  ]
- ],
- "ali": [
-  "支付宝收款账户",
-  "账户维护",
-  [
-   "调整",
-   "支付宝绑定入口",
-   "原提现页的绑定操作移至「修改资料」。填写支付宝账号和实名名称，账号支持手机号或邮箱，只输入一次。",
-   "#inputs"
-  ],
-  [
-   "校验",
-   "提交前验证",
-   "演示中实名名称须与当前主体一致。账号重复或格式不符时提示修正，不保存本次修改。",
-   "#acctNo"
-  ]
- ],
- "bank": [
-  "银行收款账户",
-  "账户维护",
-  [
-   "新增",
-   "银行账户类型",
-   "企业固定为对公账户，户名取入驻主体名称。个体户演示场景可选对私账户，持卡人取经营者姓名，均不可手填。",
-   ".binding .formrow"
-  ],
-  [
-   "新增",
-   "开户信息",
-   "银行账号、开户银行和开户支行必填。银行账号只输入一次，保留开头的零。演示接受 8 至 32 位数字。",
-   "#inputs"
-  ],
-  [
-   "待确认",
-   "对私收款范围",
-   "仅模拟个体工商户经营者本人收款，实际准入与账户归属核验方式待财务、风控确认。"
-  ]
- ],
- "overview": [
-  "财务概览",
-  "账单管理",
-  [
-   "联动",
-   "提现入口",
-   "从快租或闪租的「提现」进入同一收款账户选择流程。资金归属由入口确定，不在提现页切换平台。",
-   ".accounts"
-  ],
-  [
-   "联动",
-   "审核结果与可用资金",
-   "模拟提交提现后占用对应平台的可用资金。驳回后释放本次冻结金额，另一平台余额不变。",
-   ".amounts"
-  ]
- ],
- "withdraw": [
-  "提现申请",
-  "账单管理",
-  [
-   "调整",
-   "收款信息管理",
-   "提现说明中的链接直达「修改资料」。没有可用账户时可点击「前往绑定」，提交提现按钮禁用。",
-   ".hint"
-  ],
-  [
-   "新增",
-   "按渠道选择账号",
-   "支付宝仍从已通过的账号中选择。银行卡自动带出唯一生效账号，不能手动输入。首次绑定审核中或账户已暂停时不能提交银行卡提现。",
-   "#recipient"
-  ],
-  [
-   "联动",
-   "核对收款信息",
-   "选择后带出户名。银行卡另展示对公或对私、开户银行和支行，这些字段在提现页只读。",
-   "#who"
-  ],
-  [
-   "校验",
-   "提交时留存账户",
-   "确认后将所选账户与本次提现单关联。后续修改收款资料不会覆盖已提交的申请。",
-   ".formrow .primary"
-  ]
- ],
- "confirm": [
-  "确认提现申请",
-  "账单管理",
-  [
-   "新增",
-   "核对收款对象",
-   "按所选渠道展示脱敏账号和户名。银行卡同时展示账户类型及开户行信息。",
-   ".summary"
-  ],
-  [
-   "联动",
-   "生成待审核记录",
-   "确认后进入提现详情，运营后台可在「资产 → 提现记录」审核该笔申请。",
-   "#confirm"
-  ]
- ],
- "records": [
-  "提现记录",
-  "账单管理",
-  [
-   "新增",
-   "收款渠道筛选",
-   "支持按支付宝、银行卡筛选，可与提现状态、申请时间及平台页签组合使用。",
-   "#type"
-  ],
-  [
-   "调整",
-   "统一收款字段",
-   "列表按收款渠道、收款账号、收款户名和交易流水号展示。银行卡不在渠道列区分对公、对私。",
-   ".records"
-  ],
-  [
-   "联动",
-   "查看审核结果",
-   "运营审核后更新对应单据状态。不通过原因显示在备注中，点击「查看」核对申请时的资料。",
-   ".records"
-  ]
- ],
- "detail": [
-  "提现记录详情",
-  "账单管理",
-  [
-   "新增",
-   "分渠道展示",
-   "支付宝展示账号、实名和支付宝流水号。银行卡增加账户类型、开户银行、开户支行及银行流水号。",
-   ".detail"
-  ],
-  [
-   "联动",
-   "历史信息留存",
-   "详情读取提交时的账户资料。后续修改账号或户名，不会回写本单。",
-   ".detail"
-  ]
- ],
- "crm": [
-  "商家审核",
-  "CRM",
-  [
-   "联动",
-   "接收收款资料申请",
-   "商家重新提交时更新同一条待审记录和申请时间，列表仅保留最新待审版本。已完成的审核记录不变。",
-   ".opFilters"
-  ],
-  [
-   "调整",
-   "查看提交内容",
-   "点击「审核」进入商家审核详情，定位到「02 收款信息」。已处理记录仅可查看。",
-   ".opTable"
-  ]
- ],
- "stores": [
-  "商家列表",
-  "CRM",
-  [
-   "新增",
-   "收款资料状态",
-   "列表展示商家的资料审核状态，点击「查看」核对店铺当前有效资料。",
-   ".opTable"
-  ],
-  [
-   "联动",
-   "生效范围",
-   "审核中的新资料不替换原账户。需要查看本次申请时，请进入「商家审核」。",
-   ".opTable"
-  ]
- ],
- "storeView": [
-  "商家详情",
-  "CRM",
-  [
-   "新增",
-   "查看有效收款资料",
-   "在「02 收款信息」分别查看支付宝和银行账户。银行账户展示账户性质、户名、账号、开户银行及支行。",
-   "#part1"
-  ],
-  [
-   "联动",
-   "只读查看",
-   "这里展示生效版本。运营人员不能代替商家添加或修改账户。",
-   "#part1"
-  ]
- ],
- "review": [
-  "商家审核详情",
-  "CRM",
-  [
-   "调整",
-   "核对本次提交",
-   "仅审核商家最新提交的支付宝和银行账户资料。未提交的编辑不参与审核，旧版本不可再审批。",
-   "#part1"
-  ],
-  [
-   "调整",
-   "整份资料一次审核",
-   "在门店信息下方选择「通过」或「不通过」，点击「提交审核」直接提交，无二次弹窗。不通过原因选填。",
-   "#shopDecision"
-  ],
-  [
-   "联动",
-   "审核生效",
-   "通过后更新店铺和提现可选账户。不通过保留原资料，商家可修正并重新提交。",
-   "#part1"
-  ]
- ],
- "pay": [
-  "提现记录",
-  "资产",
-  [
-   "调整",
-   "按渠道查询",
-   "增加收款渠道和提现单号筛选，交易流水号兼容支付宝和银行。列表账号脱敏，导出增加银行账户类型、开户银行及支行。",
-   ".opFilters"
-  ],
-  [
-   "新增",
-   "分渠道核对",
-   "点击「查看」核对提现时的收款账户。待审核记录可直接打开审核弹窗。",
-   ".payTable"
-  ],
-  [
-   "调整",
-   "批量审核",
-   "仅可勾选当前页待审核记录。选择后显示笔数与合计金额，切换筛选或分页清空选择。",
-   "#picked"
-  ]
- ],
- "payDetail": [
-  "提现记录详情",
-  "资产",
-  [
-   "新增",
-   "按渠道核对账户",
-   "展示该单的完整收款账号、户名和收款渠道。银行转账另列账户性质、开户银行和支行。",
-   ".detail"
-  ],
-  [
-   "联动",
-   "审核与流水",
-   "待审核单可在详情页审核。审核结果与付款结果分开记录，审核通过不自动生成到账时间和流水号。",
-   ".detail"
-  ]
- ],
- "single": [
-  "提现审核",
-  "资产",
-  [
-   "调整",
-   "收款信息只读",
-   "收款账号仅显示支付宝账号或银行账号，户名可在详情查看。运营不可更改收款渠道、收款账号或手动指定付款账户。",
-   "#decision"
-  ],
-  [
-   "校验",
-   "审核结论",
-   "选择通过或不通过后保存。不通过必须填写原因，商家可在提现记录中查看。通过仅更新审核状态。",
-   "#decision .acts"
-  ]
- ],
- "batch": [
-  "批量审核",
-  "资产",
-  [
-   "新增",
-   "汇总核对",
-   "核对选中笔数和总金额，逐笔查看商家、渠道、脱敏账号、户名和提现金额。",
-   "#decision .opTable"
-  ],
-  [
-   "校验",
-   "统一处理",
-   "已暂停、申请后变更或换卡后 24 小时内申请的单据不能批量通过。取消勾选后单独处理。批量不通过需填写原因。",
-   "#decision .acts"
-  ]
- ]
+shop:['店铺信息','店铺管理',
+ ['调整','收款资料维护入口','点击右上角「修改资料」进入「02 收款信息」。支付宝和银行账户在同一处维护，店铺查看页只读。','.editProfile'],
+ ['新增','查看生效账户','支付宝和银行账户分表展示，账号脱敏。首次绑定未通过审核时显示未绑定。换卡审核期间仍展示原生效账户。','#part1'],
+ ['联动','待审期间再次修改','商家可继续修改并提交。运营只审核最新提交的版本，通过后快租和闪租同步使用新资料。审核不通过时保留原生效账户。','#set1'],
+ ['校验','店铺状态限制','在营、打烊时可维护银行账户。风控冻结、清退处理中或已注销时，暂停自助维护及银行卡提现。仅银行账户异常时可申请换卡。','.stateSwitch']],
+edit:['修改资料','店铺管理',
+ ['调整','支付宝可绑定多个账号','点击「添加」新增账号，点击行内「修改」编辑该账户。新增或修改均需短信验证，同一店铺不能重复绑定同一支付宝账号。','#set0'],
+ ['新增','银行账户共用一个名额','同一商家 ID 的快租、闪租共用一个生效银行账户。对公、对私共用名额。首次添加后只能修改，不能再添加或删除。','#set1'],
+ ['联动','暂存与提交审核','弹窗确认后，草稿仅在修改页显示。点击底部「提交审核」才将整份资料交给运营。资料没有变化时不重复提交。','.foot'],
+ ['联动','待审修改与驳回重提','待审期间修改后须再次验证并提交，覆盖上次待审版本。只暂存时仍审核上次提交内容。驳回后修正再提交，原有效账户继续使用，已暂停账户除外。','#part1'],
+ ['联动','返回提现','返回后保留原资金账户类型、收款渠道和提现金额。修改已选支付宝账号后需重新选择，银行卡仍读取生效账号。','.edit>button',()=>back],
+ ['待确认','换卡频率','演示按北京时间每日最多新发起 3 笔银行资料修改，首次绑定不计次，同一待审申请多次提交只计一笔。近 30 天成功换卡 2 次后，再次换卡时提示运营复核。','#set1']],
+ali:['支付宝收款账户','账户维护',
+ ['调整','账号格式与重复校验','输入以 1 开头的 11 位手机号或邮箱。获取验证码和确认时均检查格式与重复绑定，邮箱忽略大小写。修改时排除当前账户。','#acctNo'],
+ ['校验','支付宝账户真实姓名','默认带出入驻主体名称。获取验证码及确认时，姓名须与主体名称一致，否则无法继续。','#holder'],smsNote],
+bank:['银行收款账户','账户维护',
+ ['新增','企业对公账户','企业仅支持对公账户。银行账户户名从入驻企业名称带出，不能手动修改。','#holder',()=>!individual],
+ ['新增','个体工商户账户','新增默认对公，户名取入驻主体名称。切换对私后，持卡人取经营者姓名。户名只读，切换类型后需重新验证。对私收款范围待确认。','.binding .formrow',()=>individual],
+ ['校验','账号和开户网点','账号只填写一次，演示接受 8 至 32 位数字，保留开头的零。开户银行支持选择或输入，开户支行须填写完整名称。任一项缺失时无法获取验证码。','#inputs'],
+ ['校验','确认前检查','已暂停的账号或已关联其他模拟商家主体的账号不能保存。修改时资料完全相同也不能保存。','#acctNo'],
+ smsNote,['待确认','账户归属核验','原型仅校验表单、模拟账号关联和短信验证码。银行账户归属核验方式待确认。','#holder']],
+overview:['财务概览','账单管理',
+ ['联动','提现资金来源','从快租或闪租租金账户点击「提现」，系统沿用该平台的余额。两个平台共用店铺收款资料，资金分开计算。','.accounts'],
+ ['联动','申请与驳回','确认提交后，该平台可用资金减少本次提现金额，冻结金额等额增加。审核不通过时原额释放。另一平台余额、预结算金额和订单押金不变。','.amounts']],
+withdraw:['提现申请','账单管理',
+ ['调整','账户类型与收款渠道','账户类型初始为空，须选择「租金账户」。收款渠道默认支付宝。切换渠道后清除上次选择，提现金额保留。','#fundType'],
+ ['联动','选择支付宝账号','下拉框只列出已生效的支付宝账号。选中后显示对应户名。未选择或没有生效账号时，不能提交申请。','#recipient',()=>!kind],
+ ['联动','银行卡自动带入','自动读取唯一生效的银行账号，户名、对公或对私、开户银行和支行只读。首次绑定尚未通过、账户暂停或店铺受限时，不能提交银行卡提现。','#recipient',()=>kind],
+ ['联动','换卡与银行转账','换卡待审时仍使用未暂停的原账户。平台在 3 个工作日内审核提现申请，通过后向本单银行账号转账，实际到账时间以银行处理结果为准。','#recipient',()=>kind],
+ ['调整','添加或更换收款账户','点击「前往收款信息管理」进入修改资料页。没有账户时也可点「前往绑定」。审核生效后才能使用新增账户。','.hint'],
+ ['校验','提交金额与次数','单笔 200 至 50,000 元，含上下限，最多两位小数且不超过可提现金额。「全部提现」取余额和单笔上限中的较小值。每日合计最多申请 3 次。','#amount']],
+confirm:['确认提现申请','账单管理',
+ ['校验','核对本次收款信息','确认资金所属平台、收款渠道、脱敏账号、户名和金额。银行卡另列账户类型和开户网点。信息有误可取消返回，取消不冻结资金。','.summary'],
+ ['联动','生成待审核提现单','点击「确认提交」后冻结本次金额，进入提现记录详情。系统保存提交时的收款资料，后续换卡或修改户名不影响本单。','#confirm']],
+records:['提现记录','账单管理',
+ ['新增','按渠道筛选','在当前平台按支付宝或银行卡筛选，可叠加提现状态和申请日期。点击「搜索」生效，切换平台保留已应用的条件。','#type'],
+ ['调整','核对账号与审核结果','收款渠道只显示支付宝或银行卡。账号脱敏，户名单独展示。审核不通过时在备注查看原因，点击「查看」核对申请时的账户资料。','.records'],
+ ['联动','导出范围','导出当前平台符合筛选条件的全部记录。账号保持脱敏，导出文件在银行卡渠道后标注对公或对私。','.filters .right']],
+detail:['提现记录详情','账单管理',
+ ['新增','本单收款资料','按提交时的资料展示脱敏账号和户名。支付宝显示真实姓名和支付宝流水号，银行卡另列账户类型、开户银行、开户支行及银行流水号。','.detail'],
+ ['联动','审核与到账','审核不通过时查看备注，冻结金额退回可提现余额。审核通过后仍需等待打款，打款成功后查看到账时间和流水号。后续换卡不改变本单。','.detail']],
+crm:['商家审核','CRM',
+ ['联动','查找收款资料申请','按商家 ID、店铺名称或申请时间查找。已有商家补充账户时，审核类型为「资料修改」。同一商家重新提交后，只保留最新待审版本并更新申请时间。','.opFilters'],
+ ['调整','审核与查看','点击「审核」进入详情并定位到收款信息。点击店铺名称只查看该次提交内容。已处理申请可查看，不能重复审批。','.opTable']],
+stores:['商家列表','CRM',
+ ['新增','收款资料状态','状态反映最近一次资料申请的进度。审核中或审核不通过时，店铺仍保留原生效资料。首次绑定未通过时没有生效银行账号。','.opTable'],
+ ['联动','区分生效资料和待审资料','点击店铺名称或「查看」核对当前生效账户。如需查看待审账号或作出审核决定，进入「商家审核」。','.opTable']],
+storeView:['商家详情','CRM',
+ ['新增','当前生效账户','「02 收款信息」分别展示支付宝与银行账户的完整账号、收款户名。银行卡另列账户类型、开户银行和开户支行。未生效的新增账户不展示。','#part1'],
+ ['联动','维护权限','运营只能查看，不能代商家修改。商家提交的资料通过审核后，这里与商家提现页同步更新。','#part1']],
+review:['商家审核详情','CRM',
+ ['调整','核对提交版本','核对本次提交的账号、户名，银行卡还需核对对公或对私、开户银行及支行。待审期间以最新提交为准，未提交的草稿不参与审核。','#part1'],
+ ['校验','整份资料统一审核','在门店信息下方选择「通过」或「不通过」。不通过原因选填，最多 200 字。点击「提交审核」直接生效，无二次弹窗。','#shopDecision',()=>!!$('#shopDecision')],
+ ['联动','资料生效范围','通过后更新店铺和后续提现使用的账户，已提交的提现单保留原账号。不通过时保留原生效资料，商家可修改后重新提交。','#part1']],
+pay:['提现记录','资产',
+ ['调整','筛选与导出','收款渠道可与平台、提现单号、交易流水号等条件组合查询。导出当前筛选和状态页签内的全部记录，账号脱敏，另列银行账户类型、开户银行和支行。','.opFilters'],
+ ['新增','核对本单收款账户','列表分列显示渠道、脱敏账号和户名。点击「查看」核对申请时的完整账号。只有待审核记录提供审核入口。','.payTable'],
+ ['调整','选择批量审核记录','全选仅勾选本页待审核单，显示选中笔数及总金额。重新搜索、切换状态或翻页会清空勾选。未勾选时无法开始批量审核。','#opAll']],
+payDetail:['提现记录详情','资产',
+ ['新增','按提现单核对账户','按申请时保存的渠道、完整账号和户名核对。银行卡另列账户类型、开户银行、支行及注册公司。商家换卡不会改写本单。','.detail'],
+ ['联动','审核与打款分开记录','仅待审核单可审核。通过后按本单渠道匹配平台付款账户，到账时间和交易流水号待打款成功后记录。审核不通过时在备注中查看原因。','.detail'],
+ ['联动','失败处理','打款失败不自动切换至其他渠道。确认款项未转出后才释放冻结金额，结果未明时先核对原交易，避免重复付款。','.detail'],
+ ['待确认','银行打款方式','银行代付接口或财务网银转账方式待确认，分别对应银行回执或人工回填。原型仅演示至审核，打款和到账字段使用示例数据。','.detail']],
+single:['提现审核','资产',
+ ['调整','收款信息只读','收款账号仅显示账号，户名在详情中核对。银行卡另列账户类型及开户网点。运营不能更换渠道、修改收款账号或指定付款账户。','#decision'],
+ ['校验','异常账户处理','店铺受限或原账户暂停时禁止通过。申请后账户变更，或在换卡后 24 小时内提交的申请，须单独核对原账户。不能收款时驳回，由商家重新申请。','#decision .riskBox',()=>!!$('#decision .riskBox')],
+ ['校验','审核结果','必须选择审核结果。不通过时填写 1 至 200 字原因，不能全为空格。保存后商家可在备注查看原因，冻结金额原额释放。通过只更新审核状态。','#decision .acts'],
+ ['联动','自动匹配付款账户','审核通过后，银行卡提现由平台指定银行账户转入申请时的银行账号，支付宝提现由平台支付宝账户转入申请时的支付宝账号。原型不执行转账。','#decision']],
+batch:['批量审核','资产',
+ ['新增','核对本批申请','按笔核对商家、提现单号、渠道、脱敏账号、户名和金额。总金额为已选各笔金额之和，保存时若有单据状态变化，整批停止并重新核对。','#decision .opTable'],
+ ['校验','限制批量通过','只要有一笔店铺受限、账户暂停、申请后账户变更或换卡后 24 小时内申请，整批不能通过。取消后移除相关单据，再单独审核。','#decision .riskBox',()=>!!$('#decision .riskBox')],
+ ['校验','统一审核结果','同一批次共用一个审核结果。选择不通过时须填非空原因，最多 200 字。驳回后各单分别记录原因并释放对应平台的冻结金额。','#decision .acts'],
+ ['联动','混合渠道逐笔打款','同批可含支付宝和银行卡。通过后按每笔申请匹配同渠道的平台付款账户，分别记录打款结果和流水号。失败不自动切换渠道。','#decision .opTable']],
+state:['店铺状态','店铺管理',['联动','银行账户可用范围','风控冻结、清退处理中和已注销会限制银行账户维护与提现。选择银行账户异常仅暂停当前账户，允许换卡。切回在营可恢复当前账户。','#stateOptions']],
+other:['本次调整范围','商家后台']
 };
-for(let key of ['bank','ali'])notes[key].push(['校验','短信验证','向登记的法人或经营者手机号获取验证码。资料变动后需重新获取，验证成功后暂存，提交审核通过后才生效。','#sms']);
-notes.edit.push(['待确认','换卡频率','演示按北京时间每日最多发起 3 笔银行账户修改申请，同一待审申请再次提交不重复计次。滚动 30 天已成功更换 2 次后，再次换卡需加强复核。首次绑定不计入。','#set1']);
-notes.shop.push(['联动','生效范围','同一商家 ID 的快租和闪租共用一个生效银行账户。修改中的资料在修改页查看，店铺首页保留原账户。','#set1']);
-
-notes.withdraw.push(['联动','银行卡打款','平台在 3 个工作日内审核。通过后按本单银行账号安排银行转账，到账时间以银行处理结果为准。','#recipient']);
-notes.confirm.push(['联动','锁定本次收款信息','提交时保存收款渠道和账号，并冻结对应平台的提现金额。后续换卡不改变本单收款账户。','.summary']);
-notes.detail.push(['联动','到账与退款','审核通过后等待打款。成功后展示对应渠道流水号与到账时间。审核驳回释放冻结金额，打款失败须确认未转出后再释放。','.detail']);
-notes.pay.push(['联动','付款渠道','生成提现单时保存商家选择的收款渠道和账号。审核通过后，系统按每笔申请自动匹配平台付款账户。','.payTable']);
-notes.single.push(['联动','自动匹配付款账户','审核通过后，银行卡提现使用平台指定银行账户转入申请时的银行账号。支付宝提现使用平台支付宝账户转入申请时的支付宝账号。','#decision']);
-notes.batch.push(['联动','混合渠道逐笔打款','同一批次可包含银行卡和支付宝。审核通过后逐笔匹配平台同渠道付款账户，分别记录结果和流水号。失败不自动切换渠道。','#decision .opTable']);
-notes.payDetail.push(['联动','付款与到账','按申请渠道匹配平台银行或支付宝账户。成功后记录对应渠道流水号和到账时间。打款失败不自动改用其他渠道，确认未转出后才解冻。','.detail'],['待确认','银行打款方式','有银行代付接口时按银行回执更新结果，否则由财务网银转账后回填。原型仅演示至审核结果。','.detail']);
-notes.single.push(['校验','换卡风险','近期换卡或申请后变更时，需复核原账户才能通过。已暂停账户不得通过，原单不自动换卡。','.riskBox']);
-notes.payDetail.push(['联动','申请时账户','换卡不改写已提交的提现单。发现变更时先复核原账户；无法收款时退回后重新申请。','.detail']);
-
-notes.shop.push(['校验','店铺维护权限','在营或打烊可申请换卡。风控冻结、清退中、已注销时，演示限制自助维护及银行卡提现。可在店铺名称旁切换状态。','.stateSwitch']);
 let previousNote='',focusTimer,editReturn=null;
 function chooseSide(ops){
  if(ops===app.classList.contains('ops'))return;
@@ -904,6 +640,8 @@ function currentNote(ops){
   if(modal.classList.contains('binding'))return channelId?'bank':'ali';
   if($('#decision'))return modal.querySelector('h2').textContent==='批量审核'?'batch':'single';
   if(modal.querySelector('.summary'))return 'confirm';
+  if($('#stateOptions'))return 'state';
+  return 'other';
  }
  if(ops){
   if($('.opBox .profile'))return opMode==='stores'?'storeView':'review';
@@ -923,13 +661,14 @@ function paintNotes(){
  app.inert=modal.open;
  $('#merchantSide').setAttribute('aria-pressed',!ops);$('#opsSide').setAttribute('aria-pressed',ops);
  let [title,area,...items]=notes[key];
- if(key==='review'&&!$('#shopDecision'))items.splice(1,1);
- if(key==='edit'&&!back)items.splice(3,1);if(['review','single'].includes(key)&&!$(items.at(-1)[3]))items.pop();
+ if(key==='bank'||key==='ali')title=modal.querySelector('h2').textContent;
+ items=items.filter(item=>!item[4]||item[4]());
  let visible=items.map(([, , ,sel])=>!!(sel&&$(sel)&&$(sel).getClientRects().length&&(!modal.open||modal.contains($(sel)))));
- let state=key+visible.join('')+items.length;
+ let state=key+title+visible.join('')+items.map(i=>i[1]).join('|');
  if(state===previousNote)return;
  previousNote=state;
  let target=$('#noteContent');
+ if(key==='other'){target.innerHTML='';return}
  target.innerHTML='<div class="notePath">'+(ops?'运营后台':'商家后台')+'　/　'+area+'</div><h2>'+title+'</h2>'+items.map(([type,name,text,sel],i)=>'<article class="noteEntry"><header><span class="noteType" data-kind="'+type+'">'+type+'</span><strong>'+name+'</strong>'+(visible[i]?'<button class="locateNote" aria-label="定位'+name+'" title="定位页面区域" data-target="'+sel+'">'+icon('M3 9V4h5 M16 4h5v5 M21 15v5h-5 M8 20H3v-5 M9 12h6 M12 9v6')+'</button>':'')+'</header><p>'+text+'</p></article>').join('');
  target.scrollTop=0;
 }
