@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>店铺信息 - 雕马商家管理系统</title>
+  <style>
+    :root {
+      --ds-primary:#376FE6;--ds-primary-hover:#2F64D8;--ds-primary-active:#2859C5;--ds-primary-action:#376FE6;--ds-primary-text:#2F64D8;--ds-primary-soft:#F3F7FF;
+      --ds-canvas:#F6F8FB;--ds-surface:#FFFFFF;--ds-surface-subtle:#FCFDFE;--ds-sunken:#F2F5F9;--ds-text:#2B3447;--ds-text-strong:#172033;--ds-text-secondary:#5F697C;--ds-supporting:#667085;--ds-disabled-text:#9AA7B8;
+      --ds-border:#E3E8EF;--ds-divider:#E9EDF3;--ds-control-border:#C9D2DE;--ds-control-border-hover:#AAB5C4;--ds-control-border-focus:#376FE6;--ds-focus-ring:rgba(55,111,230,.14);
+      --ds-success:#12A06A;--ds-warning:#F2A51A;--ds-danger:#F04455;--ds-radius:6px;--ds-control-radius:4px;--ds-overlay-radius:10px;
+      --ds-shadow-floating:0 6px 20px rgba(16,24,40,.10);--ds-shadow-overlay:0 12px 32px rgba(16,24,40,.14);
+      --shell-sider-expanded:196px;--shell-sider-collapsed:56px;--shell-topbar:48px;--shell-system-tabs:40px;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ds-text);font-size:14px;line-height:22px;letter-spacing:0;
+    }
+    *{box-sizing:border-box}html,body{width:100%;height:100%;min-width:1280px;margin:0;overflow:hidden}button,input{font:inherit;letter-spacing:0}button{cursor:pointer}[hidden]{display:none!important}svg{display:block;flex:none}
+    :where(button,input,[tabindex]:not([tabindex="-1"]),[role="tab"],[role="menuitem"]):focus-visible{outline:0;border-color:var(--ds-control-border-focus);box-shadow:0 0 0 2px var(--ds-focus-ring)}
+    .web-d{display:grid;grid-template:var(--shell-topbar) var(--shell-system-tabs) minmax(0,1fr)/var(--shell-sider-expanded) minmax(0,1fr);height:100vh;min-width:0;min-height:0;overflow:hidden;background:var(--ds-canvas)}
+    .web-d.is-collapsed{grid-template-columns:var(--shell-sider-collapsed) minmax(0,1fr)}
+    .sider{grid-row:1/4;display:flex;min-width:0;min-height:0;flex-direction:column;border-right:1px solid var(--ds-border);background:var(--ds-surface);color:var(--ds-text)}
+    .brand{height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--ds-divider)}.brand-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:var(--ds-control-radius);background:var(--ds-primary-action);color:#fff;font-weight:700}.brand-copy{min-width:0;color:var(--ds-text-strong);font-weight:600;white-space:nowrap}.brand-copy small{display:block;color:var(--ds-supporting);font-size:12px;line-height:18px;font-weight:400}
+    .app-menu{flex:1;min-height:0;padding:8px;overflow-x:hidden;overflow-y:auto}.menu-branch+.menu-branch,.menu-leaf+.menu-branch,.menu-branch+.menu-leaf,.menu-leaf+.menu-leaf{margin-top:4px}.menu-node,.menu-leaf,.collapse-button{display:flex;align-items:center;gap:8px;width:100%;height:36px;border:0;border-radius:var(--ds-control-radius);background:transparent;color:var(--ds-text-secondary);text-align:left;white-space:nowrap}.menu-node:hover,.menu-leaf:hover,.collapse-button:hover{background:var(--ds-sunken);color:var(--ds-text)}.menu-node{padding:0 10px}.menu-node.level-2,.menu-leaf.level-2{padding-left:30px}.menu-node.level-3,.menu-leaf.level-3{padding-left:46px}.menu-label{min-width:0;overflow:hidden;text-overflow:ellipsis}.menu-chevron{margin-left:auto;transition:transform 180ms}.menu-branch.is-open>.menu-node>.menu-chevron{transform:rotate(90deg)}.menu-branch:not(.is-open)>.menu-children{display:none}.menu-leaf[aria-current="page"]{background:var(--ds-primary-soft);color:var(--ds-primary-text);font-weight:500;box-shadow:inset 3px 0 0 var(--ds-primary)}.menu-branch.has-active>.menu-node{color:var(--ds-primary-text)}
+    .collapse{padding:8px;border-top:1px solid var(--ds-divider)}.collapse-button{justify-content:center;padding:0 10px}.is-collapsed .brand{justify-content:center;padding:0}.is-collapsed .brand-copy,.is-collapsed .menu-label,.is-collapsed .menu-chevron,.is-collapsed .menu-children,.is-collapsed .collapse-label{display:none}.is-collapsed .menu-node.level-1,.is-collapsed .menu-leaf.level-1{justify-content:center;padding:0}
+    .topbar{grid-column:2;display:flex;align-items:center;gap:12px;min-width:0;padding:0 16px;border-bottom:1px solid var(--ds-divider);background:var(--ds-surface)}.breadcrumb{min-width:0;overflow:hidden;color:var(--ds-text-secondary);text-overflow:ellipsis;white-space:nowrap}.quick-search{display:flex;align-items:center;gap:8px;width:280px;height:32px;margin-left:auto;padding:0 10px;border:1px solid var(--ds-control-border);border-radius:var(--ds-control-radius);background:var(--ds-surface);color:var(--ds-supporting)}.quick-search:hover{border-color:var(--ds-control-border-hover)}.quick-search:focus-within{border-color:var(--ds-control-border-focus);box-shadow:0 0 0 2px var(--ds-focus-ring)}.quick-search input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:var(--ds-text)}.icon-button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--ds-control-radius);background:transparent;color:var(--ds-text-secondary)}.icon-button:hover{background:var(--ds-sunken);color:var(--ds-text)}.avatar{display:grid;place-items:center;width:28px;height:28px;border-radius:var(--ds-control-radius);background:var(--ds-primary-soft);color:var(--ds-primary-text);font-size:12px;font-weight:600}
+    .system-tabs{position:relative;grid-column:2;display:flex;align-items:stretch;min-width:0;height:40px;padding-left:8px;border-bottom:1px solid var(--ds-border);background:var(--ds-surface)}.tabs-viewport{min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tabs-list{display:flex;min-width:max-content;height:40px}.tab-item{position:relative;display:flex;align-items:center;min-width:112px;max-width:156px;height:40px;padding:0 4px 0 12px;border-right:1px solid var(--ds-divider);background:var(--ds-surface)}.tab-item:has(.system-tab[aria-selected="true"]){background:var(--ds-canvas)}.tab-item:has(.system-tab[aria-selected="true"])::after{position:absolute;right:8px;bottom:0;left:8px;height:2px;background:var(--ds-primary);content:""}.system-tab{min-width:0;flex:1;height:38px;padding:0;border:0;background:transparent;color:var(--ds-text-secondary);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.system-tab[aria-selected="true"]{color:var(--ds-text-strong);font-weight:500}.tab-action{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--ds-control-radius);background:transparent;color:var(--ds-supporting)}.tab-action:hover{background:var(--ds-sunken);color:var(--ds-text)}.tab-tools{display:flex;align-items:center;gap:2px;padding:0 8px;border-left:1px solid var(--ds-divider);background:var(--ds-surface)}.tab-menu{position:absolute;top:40px;right:8px;z-index:80;width:196px;padding:6px;border:1px solid var(--ds-border);border-radius:var(--ds-overlay-radius);background:var(--ds-surface);box-shadow:var(--ds-shadow-floating)}.tab-menu button{width:100%;height:34px;padding:0 10px;border:0;border-radius:var(--ds-control-radius);background:transparent;color:var(--ds-text);text-align:left}.tab-menu button:hover{background:var(--ds-sunken)}
+    .workspace{grid-column:2;min-width:0;min-height:0;padding:20px;overflow-x:hidden;overflow-y:auto;background:var(--ds-canvas);scrollbar-gutter:stable}.page-host{min-height:100%;display:flex;flex-direction:column}.page-scope:not([hidden]){min-height:100%;display:flex;flex:1;flex-direction:column}.page-panel{min-width:0;min-height:100%;display:flex;flex:1;flex-direction:column;overflow:hidden;border:1px solid var(--ds-border);border-radius:var(--ds-radius);background:var(--ds-surface)}.page-titlebar{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--ds-divider)}.page-titlebar h1{margin:0;color:var(--ds-text-strong);font-size:18px;line-height:26px;font-weight:600}.page-panel-body{min-width:0;min-height:0;flex:1;padding:16px}.starter-note{display:grid;min-height:240px;place-items:center;color:var(--ds-supporting);text-align:center}.starter-note strong{display:block;color:var(--ds-text-strong);font-size:16px;line-height:24px}.starter-note span{display:block;margin-top:4px}
+    [data-page-panel-body][data-body-padding="flush"]{padding:0}
+    .icon{width:16px;height:16px;display:block;flex:none}.menu-chevron .icon{width:14px;height:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+<style data-presentation-theme="diaoma-system">/* Presentation skin only. Preserve original tokens, DOM, JS, routing and geometry. */
+:root {
+  --dm-header: #1a1a1a;
+  --dm-header-active: #484848;
+  --dm-header-text: #ffffff;
+  --dm-header-muted: #c0c4cc;
+  --dm-action: #5ecb64;
+  --dm-action-hover: #409e46;
+  --dm-action-pressed: #348039;
+  --dm-link: #409eff;
+  --dm-selected: #ecf5ff;
+  --dm-canvas: #f0f2f5;
+  --dm-subtle: #f5f7fb;
+  --dm-border: #dfe6ec;
+  --dm-text: #303133;
+}
+:is([data-proto-app],[data-mobile-app])[data-proto-platform="web"] { background: var(--dm-canvas); color: var(--dm-text); }
+:is([data-proto-app],[data-mobile-app]) .workspace { background: var(--dm-canvas); }
+:is([data-proto-app],[data-mobile-app]) .brand, :is([data-proto-app],[data-mobile-app]) .topbar { background: var(--dm-header); border-bottom-color: var(--dm-header); color: var(--dm-header-text); }
+:is([data-proto-app],[data-mobile-app]) .brand-copy, :is([data-proto-app],[data-mobile-app]) .topbar .breadcrumb { color: var(--dm-header-text); }
+:is([data-proto-app],[data-mobile-app]) .brand-copy small { color: var(--dm-header-muted); }
+:is([data-proto-app],[data-mobile-app]) .brand-mark { background: var(--dm-header-active); color: var(--dm-action); }
+:is([data-proto-app],[data-mobile-app]) .topbar .icon-button { color: var(--dm-header-muted); }
+:is([data-proto-app],[data-mobile-app]) .topbar .icon-button:hover { background: var(--dm-header-active); color: var(--dm-header-text); }
+:is([data-proto-app],[data-mobile-app]) .topbar .quick-search { background: var(--dm-header-active); border-color: var(--dm-header-active); color: var(--dm-header-muted); }
+:is([data-proto-app],[data-mobile-app]) .topbar .quick-search input { color: var(--dm-header-text); }
+:is([data-proto-app],[data-mobile-app]) .topbar .quick-search input::placeholder { color: var(--dm-header-muted); }
+:is([data-proto-app],[data-mobile-app]) .topbar .avatar { background: var(--dm-header-active); color: var(--dm-action); }
+:is([data-proto-app],[data-mobile-app]) .topbar button[aria-expanded="true"], :is([data-proto-app],[data-mobile-app]) .topbar button[aria-selected="true"] { background: var(--dm-header-active); color: var(--dm-header-text); box-shadow: inset 0 -3px 0 var(--dm-link); }
+:is([data-proto-app],[data-mobile-app]) .sider { border-right-color: var(--dm-border); }
+:is([data-proto-app],[data-mobile-app]) .menu-leaf[aria-current="page"] { color: var(--dm-link); background: var(--dm-selected); box-shadow: inset 3px 0 0 var(--dm-link); }
+:is([data-proto-app],[data-mobile-app]) .menu-branch.has-active > .menu-node { color: var(--dm-link); }
+:is([data-proto-app],[data-mobile-app]) .tab-item:has(.system-tab[aria-selected="true"]) { background: var(--dm-subtle); }
+:is([data-proto-app],[data-mobile-app]) .tab-item:has(.system-tab[aria-selected="true"])::after { background: var(--dm-action); }
+:is([data-proto-app],[data-mobile-app]) .system-tab[aria-selected="true"] { color: var(--dm-action-hover); }
+:is([data-proto-app],[data-mobile-app]) .list-filter-panel, :is([data-proto-app],[data-mobile-app]) .list-filters, :is([data-proto-app],[data-mobile-app]) .filter-panel, :is([data-proto-app],[data-mobile-app]) .filter-bar { background: var(--dm-subtle); border-color: var(--dm-border); }
+:is([data-proto-app],[data-mobile-app]) table th { background: var(--dm-subtle); border-color: var(--dm-border); }
+:is([data-proto-app],[data-mobile-app]) a:not(.btn):not(.button):not([aria-disabled="true"]), :is([data-proto-app],[data-mobile-app]) button.link, :is([data-proto-app],[data-mobile-app]) .btn.link { color: var(--dm-link); }
+:is([data-proto-app],[data-mobile-app]) button.primary:not(.danger):not(:disabled):not([aria-disabled="true"]),
+:is([data-proto-app],[data-mobile-app]) .btn-primary:not(.danger):not(:disabled),
+:is([data-proto-app],[data-mobile-app]) .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled) { background: var(--dm-action); border-color: var(--dm-action); color: var(--dm-header-text); }
+:is([data-proto-app],[data-mobile-app]) button.primary:not(.danger):not(:disabled):hover,
+:is([data-proto-app],[data-mobile-app]) .btn-primary:not(.danger):not(:disabled):hover,
+:is([data-proto-app],[data-mobile-app]) .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):hover { background: var(--dm-action-hover); border-color: var(--dm-action-hover); }
+:is([data-proto-app],[data-mobile-app]) button.primary:not(.danger):not(:disabled):active { background: var(--dm-action-pressed); border-color: var(--dm-action-pressed); }
+:is([data-proto-app],[data-mobile-app])[data-proto-platform="mobile"] .safe-top,
+:is([data-proto-app],[data-mobile-app])[data-proto-platform="mobile"] .safe-nav { background: var(--dm-header); border-bottom-color: var(--dm-header); color: var(--dm-header-text); }
+:is([data-proto-app],[data-mobile-app])[data-proto-platform="mobile"] .safe-nav h1,
+:is([data-proto-app],[data-mobile-app])[data-proto-platform="mobile"] .safe-nav .icon-btn { color: var(--dm-header-text); }
+</style><style>
+body{margin:0;font:14px/1.6 "Microsoft YaHei",sans-serif;color:#293548;background:#f3f6fa;overflow:hidden}*{box-sizing:border-box}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:hover{color:#269c4c}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus,select:focus{outline:2px solid #7abaff;outline-offset:1px}
+.web-d#app{--side:206px;display:grid;grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:58px 46px minmax(0,1fr);height:100vh;background:#f3f6fa;min-width:0}
+#app .topbar{grid-area:1/1/2/3;display:flex;justify-content:flex-start;gap:0;height:58px;padding:0 22px 0 0;background:#1b1b1b;color:#ccc;align-items:center}
+.logo{width:var(--side);display:flex;align-items:center;gap:10px;color:white;font-weight:bold;font-size:16px;padding-left:18px}
+.topbar span{padding:0 19px;line-height:58px}.topbar span:first-of-type{background:#414141;color:white;box-shadow:inset 0 -3px #55aaff}.right{margin-left:auto}.topbar button{color:#d2d9df;margin-right:20px;font-size:13px}
+#app .sider{grid-area:2/1/4/2;display:block;width:auto;background:white;overflow:auto;border-right:1px solid #dfe6f0;padding:5px 0;box-shadow:2px 0 8px #24395708}
+.sideitem,.group{display:flex;width:100%;align-items:center;height:43px;padding:0 16px;gap:10px;text-align:left}.sideitem{padding-left:43px}.sideitem:hover,.sideitem.on{background:#ecf5ff;color:#2589fc}.sideitem.on{box-shadow:inset -3px 0 #3598ff}.group{font-weight:500}.group svg{width:17px;height:17px}
+#app .system-tabs{grid-area:2/2/3/3;display:flex;justify-content:flex-start;padding:0 18px;align-items:center;gap:14px;height:46px;background:white;box-shadow:0 2px 6px #2036510b;border:0;color:#465366}
+#app .workspace{grid-area:3/2/4/3;min-width:0;display:block;height:auto;overflow:auto;padding:14px;background:transparent}
+#app.slim{--side:0px}#app.slim .logo{width:206px}.muted,small{color:#78869b;font-weight:400;font-size:13px}.box,.pane{background:white;border:1px solid #e0e7f1;border-radius:4px;padding:20px;margin-bottom:14px}.row,.spread,.acts,.tabs{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}.acts{justify-content:flex-end}.link{color:#2285ee}.btn{padding:0 17px;min-height:34px;color:#465366;background:white;border:1px solid #d4ddea;border-radius:3px;white-space:nowrap}.btn:hover{border-color:#53c262;color:#23944a}.primary,.primary:hover{background:#52c45d;border-color:#52c45d;color:white}.primary:hover{background:#42b150}.line{border-color:#58c863;color:#319e45}
+h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:16px}.tag{background:#effaf2;color:#228546;border:1px solid #c7ead1;font-size:12px;padding:2px 8px;border-radius:3px;font-weight:400;white-space:nowrap}.warn{color:#b86e0a;background:#fff7e8;border-color:#ffe1ad}.bad{color:#cb4545;background:#fff0f0;border-color:#ffcece}.blue{color:#2677d5;background:#eff6ff;border-color:#cae2ff}
+.tabs{gap:32px;border-bottom:1px solid #e7ebf1;margin-bottom:20px}.tabs>*{padding:0 0 12px}.tabs .on{color:#33ad4c;box-shadow:0 2px #51c760}
+.profile{display:grid;grid-template-columns:160px minmax(0,940px);gap:20px;align-items:start}.anchors{position:sticky;top:10px;border:1px solid #dde3eb;border-radius:4px;background:white;padding:6px 0}.anchors button{display:block;text-align:left;padding:10px 16px;width:100%}.anchors .on{font-weight:bold;color:#20984b;box-shadow:inset 3px 0 #51c760;background:#f4fcf5}
+section.part{border-bottom:1px solid #e4e9ef;padding:22px 0;scroll-margin-top:12px}section.part:first-child{padding-top:0}section.part:last-child{border:none}.pane{padding:22px 24px;margin:0}.pairs{display:grid;grid-template-columns:112px 1fr 115px 1fr;gap:14px 12px;margin:20px 0 0;align-items:center}.pairs label,.label{text-align:right;color:#66758b}.pairs span,.val{overflow-wrap:anywhere}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.acct{border:1px solid #dce4ee;border-radius:5px;overflow:hidden}.acct header{background:#f7f9fc;padding:13px 16px;border-bottom:1px solid #e5ebf3}.acct .fields{padding:16px;display:grid;grid-template-columns:76px 1fr;gap:10px;min-height:143px;align-content:center}.empty{min-height:143px;display:grid;place-content:center;justify-items:center;gap:12px}.symbol{display:inline-grid;place-items:center;width:27px;height:27px;background:#188cf6;color:white;font-size:18px;border-radius:6px}.bank{background:#19ac88}.edit{max-width:1100px;margin:26px auto;padding:0 14px}.edit .pane{border:none}.edit .profile{margin-top:18px}.edit .anchors{border:0}.foot{position:sticky;bottom:0;background:white;padding:14px 0;border-top:1px solid #e4eaf1}.editing#app.web-d{display:block;overflow:auto;background:linear-gradient(#eaf7ed,#f1f4f7 380px)}.hint{color:#956121;background:#fff8ed;border:1px solid #ffe7c1;padding:12px 16px;border-radius:5px;font-size:13px;line-height:1.9;margin:18px 0}
+input:not([type=checkbox]),select,.pick{height:36px;background:white;border:1px solid #d6dfeb;border-radius:3px;padding:0 11px;min-width:0}input[type=checkbox]{accent-color:#42b953}input[readonly]{background:#f5f7fa;color:#69758a}.formrow{display:grid;grid-template-columns:132px minmax(0,400px);align-items:center;gap:16px;margin:17px 0}.formrow input,.formrow select{width:100%}.req:before{content:'* ';color:#ed5555}.setting{padding:16px 6px;border-top:1px solid #e7edf4;margin-top:16px}.setting .formrow{grid-template-columns:145px minmax(0,460px)}.error{color:#cd3939;font-size:13px}
+.balance{background:#f8f9fb;padding:18px 20px}.balance .row{gap:30px;margin:18px 0}.balance b{display:block;font-size:22px;margin-top:6px}.balance label{border-left:3px solid #52c962;padding-left:8px}.scroll{overflow:auto;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:center}th,td{border:1px solid #dfe6f0;padding:12px 9px;white-space:nowrap}th{background:#f4f7fb}tbody tr:nth-child(even){background:#fafbfd}tbody tr:hover{background:#f5faff}.detail{text-align:left;font-size:14px}.detail th{width:17%;color:#637187;font-weight:400}.detail td{width:33%;white-space:normal;overflow-wrap:anywhere}.detail td,.detail th{padding:15px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#f4f7fb;border:1px solid #e2e8f0;padding:20px;margin-bottom:20px}.steps{display:flex;justify-content:space-between;max-width:660px;margin:10px auto 32px;position:relative}.steps:before{content:'';position:absolute;top:15px;height:1px;background:#d8e1ed;left:8%;right:8%}.steps div{text-align:center;z-index:1;color:#8b98a9}.steps b{display:block;border:1px solid #cdd7e4;background:white;border-radius:50%;width:31px;line-height:29px;margin:0 auto 7px}.steps .on,.green{color:#27a94b}.steps .on b{color:white;background:#4ec563;border-color:#4ec563}.amount{position:relative}.amount button{position:absolute;right:12px;top:7px}.amount input{padding-right:90px!important}.money{font-size:20px;font-weight:bold}.pick{flex:1}.pick.on{border-color:#4fc45a;color:#26a249;background:#f2fcf4}.pick:disabled{opacity:1;color:#78869b}.summary{margin:16px 0;display:grid;grid-template-columns:105px 1fr;gap:12px;overflow-wrap:anywhere}
+dialog{width:470px;border:none;padding:24px;border-radius:7px;color:inherit;box-shadow:0 14px 50px #15243b24}dialog::backdrop{background:#13203965}dialog .acts{margin-top:24px}#toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#25344a;color:white;z-index:100;padding:10px 18px;border-radius:5px;box-shadow:0 5px 15px #15243b21}#toast:empty{display:none}
+@media(max-width:1410px){.web-d#app{--side:176px}.profile{grid-template-columns:135px minmax(0,1fr);gap:14px}.pane,.box{padding:16px}.topbar span{padding:0 14px}.logo{font-size:14px;padding-left:12px}.balance .row{gap:18px}}
+@media(max-width:1120px){.profile,.split{grid-template-columns:1fr}.anchors{display:flex;position:static}.topbar span:nth-of-type(n+4){display:none}.pairs{grid-template-columns:105px 1fr}.anchors button{text-align:center}.web-d#app{--side:165px}}
+.records th:last-child,.records td:last-child{position:sticky;right:0;background:white;box-shadow:-2px 0 4px #1a38450b}.records th:last-child{background:#f4f7fb}.records td,.records th{padding:10px 7px}.records td:nth-child(5){max-width:150px;white-space:normal;overflow-wrap:anywhere}
+</style>
+<style>
+#app .app-menu{padding:0}#app .sider{scrollbar-width:thin}
+@media(max-height:820px){.sideitem,.group{height:36px}.pane section.part{padding:15px 0}.acct .fields,.acct .empty{min-height:126px}.split{margin:12px 0}.steps{margin-bottom:14px}.hint{margin:12px 0}.formrow{margin:12px 0}}
+.records td:nth-child(5){min-width:134px;max-width:190px;white-space:nowrap}.records th:last-child,.records td:last-child{min-width:58px}
+.edit .setting{scroll-margin-top:25px}.acct .fields{grid-template-columns:76px minmax(0,1fr)}.val{min-width:0}
+</style><style>
+#app.web-d:not(.editing,.slim){--side:230px}
+#app.web-d:not(.editing){grid-template-rows:64px 50px minmax(0,1fr)}
+#app .topbar{height:64px}#app .logo{padding-left:28px;width:248px}
+#app .topbar span:first-of-type{position:relative;border-radius:6px;box-shadow:none;line-height:64px;padding:0 15px}
+.topbar span:first-of-type:after{position:absolute;content:'';bottom:8px;left:19px;width:20px;height:3px;background:#409eff;border-radius:4px}
+#app .system-tabs{height:50px;box-shadow:0 2px 8px #17273812}#app .workspace{padding:12px 10px}
+#app .sider{padding:0}.group,.sideitem{height:48px}.sideitem{padding-left:40px}.group[aria-expanded=false] .right{transform:rotate(180deg)}
+#app:not(.editing) .box{padding:20px;margin-bottom:12px}
+.accounts{gap:20px;margin:0}.balance{padding:13px 20px 16px;background:#fafafa;border-radius:8px}
+.balance h3{font-size:18px}.balance .amounts{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:0;margin:20px 0 26px}
+.balance .amounts b{margin-top:11px}.amounts>div:last-child b{color:#409eff}
+.balance .actions{margin:0;gap:22px}.actions button{width:70px;height:36px}.btn.line{background:#f0f9f0;color:#38b549}
+.ledger,.records,.detail{font-size:14px;table-layout:fixed}
+.ledger{min-width:1260px}.ledger td,.ledger th,.records td,.records th,.records td:nth-child(5){white-space:normal;overflow-wrap:anywhere;padding:10px 8px}
+.ledger td{height:94px}.ledger tbody tr:nth-child(even),.detail tbody tr:nth-child(even){background:white}
+.filters{padding:20px;column-gap:clamp(16px,3.7vw,72px);row-gap:22px;margin-bottom:28px}
+.filters label{display:flex;align-items:center;gap:12px}.filters label:first-child{margin-left:clamp(0px,4vw,62px)}
+.filters select{width:clamp(160px,12.6vw,240px)}.filters .right{width:100%;justify-content:end;gap:16px}
+.filters button{width:100px;height:40px}.range{display:flex;align-items:center;border:1px solid #d6dfeb;background:white;border-radius:4px}
+.filters .range input{width:134px;padding:0 6px;height:34px;border:none}
+.records{min-width:1260px}.records td{height:66px}.records td:last-child,.records th:last-child{box-shadow:none;background:inherit}.records thead tr{background:#f4f7fb}
+.records td div{margin:auto}.records tbody tr:nth-child(even){background:#fafafa}
+#app[data-view="3"] .tabs{gap:40px;margin-bottom:34px}#app[data-view="3"] .tabs button{padding-bottom:8px}
+#app[data-view="4"] .box{min-height:calc(100vh - 140px);border:0}
+#app[data-view="4"] .scroll{margin:0}.detail td,.detail th{padding:9px 10px;height:42px}.detail th{width:18%;background:#fafafa;color:#8793a5}.detail td:nth-child(2){width:23%}.detail td:last-child{width:41%}
+@media(max-width:1450px){#app.web-d:not(.editing,.slim){--side:185px}#app .logo{padding-left:12px;width:202px}.sideitem,.group{height:40px}.filters label:first-child{margin-left:0}.filters{column-gap:24px}.amounts label{font-size:13px}.balance .amounts b{font-size:19px}}
+</style><style>
+.managed{margin:22px 0 24px}.managed .scroll{margin-top:10px}.managed table{font-size:14px;text-align:left;table-layout:fixed}.managed td,.managed th{padding:11px 12px;white-space:normal;overflow-wrap:anywhere}.editing .managed :is(th,td):last-child{width:72px;text-align:center}.managed .line{height:32px;min-height:32px}.noacct{padding:22px;text-align:center;color:#8793a6;border:1px solid #dfe6f0;border-top:0}
+dialog.binding{width:min(800px,95vw);padding:20px 26px 26px;max-height:92vh;overflow:auto}
+.binding form{margin-top:30px}.binding .formrow{grid-template-columns:158px minmax(0,1fr);margin:20px 0}.binding .label{text-align:left}.binding .row label{white-space:nowrap}
+.binding input[type=radio]{width:auto;height:auto;accent-color:#42b652}.binding #sms{flex:1}.binding #sms+button{height:36px;min-width:118px}.smsnote{margin-left:174px;color:#657182;font-size:13px}.closeBtn{font-size:22px;color:#8894a4}#codeView{color:#258446;margin-top:6px}.binding .acts .link{margin-right:auto}.binding h2{font-weight:500;font-size:19px}
+@media(max-width:1260px){#app .topbar span:nth-of-type(n+6){display:none}}
+</style><style>.records tbody tr td:last-child{background:#fff}.records tbody tr:nth-child(even) td:last-child{background:#fafafa}.records thead tr th:last-child{background:#f4f7fb}</style><style>
+#app .topbar .switcher{color:#fff;border:1px solid #737373;padding:3px 10px;border-radius:4px}
+#app.ops .opNav button{padding:0 17px;height:64px;margin-right:0;font-size:14px;position:relative}
+.opNav .current{background:#494949;color:white;border-radius:6px}.current:after{content:'';position:absolute;width:20px;height:3px;bottom:7px;left:calc(50% - 10px);background:#409eff}
+.ops .opBox{min-height:calc(100vh - 146px)}.opFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 24px;padding:20px;background:#f4f7fb;border:1px solid #e1e9f4;margin-bottom:20px;border-radius:4px}
+.opFilters>label,.opFilters>div:not(.acts){display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;text-align:right;gap:12px;font-weight:600;color:#566379}.opFilters .acts{grid-column:1/-1}
+.opFilters input,.opFilters select{width:100%;font-weight:400}.opDates{display:flex;align-items:center;border:1px solid #d6dfeb;background:white;border-radius:3px;font-weight:400;font-size:12px}.opDates input[type=date]{border:none;padding:0 4px;height:34px;font-size:12px}
+.opTabs{gap:42px;margin:28px 0 14px}.opTabs button{position:relative;padding-bottom:8px}.opTabs sup{position:absolute;top:-10px;right:-16px;background:#ff626b;color:white;font-size:11px;border-radius:9px;padding:0 5px}
+.opTable{table-layout:fixed;font-size:14px;min-width:860px}.opTable td,.opTable th{overflow-wrap:anywhere;white-space:normal;padding:11px 10px}.opTable td{height:64px}.opTable.payTable{min-width:1540px;text-align:left}.payTable :is(th,td):first-child{width:48px;text-align:center}.payTable :is(th,td):last-child{position:sticky;right:0;background:white;box-shadow:-2px 0 6px #142b440d;text-align:center;width:86px}.payTable th:last-child{background:#f4f7fb}.ops .pagination{margin-top:22px}.ops .profile{padding:18px 0}.ops .opRead .val{background:#f5f7fa;border:1px solid #dce4ed;padding:6px 10px;border-radius:3px}.opDialog{width:min(800px,94vw);max-height:92vh;overflow:auto}.opDialog .formrow{grid-template-columns:130px minmax(0,1fr);margin:16px 0}.opDialog .label{text-align:left}.opDialog .acts{justify-content:center}.opDialog input[type=radio]{width:auto;height:auto;accent-color:#4ec55b}.opDialog textarea{font:inherit;min-height:76px;padding:10px;border:1px solid #d6dfeb}.opDialog .opTable{min-width:0;font-size:13px}.opDialog form{margin-top:20px}
+@media(max-width:1650px){.opFilters{grid-template-columns:repeat(3,minmax(0,1fr))}.opDates{grid-column:auto}.opFilters>div:not(.acts),.opFilters>label{grid-template-columns:102px minmax(0,1fr);gap:6px}}
+@media(max-width:1390px){.opFilters{grid-template-columns:repeat(2,minmax(0,1fr))}#app:not(.ops) .topbar span:nth-of-type(n+6){display:none}}
+</style><style>
+.shopDecision{background:#f4f7fb;border:1px solid #e2e9f2;padding:24px 20px;border-radius:4px;margin-top:20px}
+.shopDecision .row{gap:28px}.shopDecision label{cursor:pointer}.shopDecision input[type=radio]{width:auto;height:auto;vertical-align:middle;accent-color:#52c45d}
+.shopDecision .acts{justify-content:center;margin-top:28px}.shopDecision textarea{font:inherit;display:block;width:100%;padding:10px;margin-top:16px;border:1px solid #d6dfeb;min-height:72px;resize:vertical}
+</style></head><body>
+<div id="app" class="web-d" data-web-app data-proto-app data-proto-platform="web" data-shell-version="web-d-3.0.0" data-style-id="web-d" data-style="web-d" data-design-system="web-d-v3" data-nav-depth-capacity="4"></div>
+<dialog id="modal" data-ant-component="Modal"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),individual=location.hash==='#personal-demo',co=individual?'星屿数码经营部':'星屿数码科技有限公司',names=['雕马快租','雕马闪租'],types=['支付宝','银行卡'],titles=['店铺信息','财务概览','提现','提现记录','提现记录详情'],parts=['店铺信息','收款信息','企业信息','门店信息'];
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),money=n=>'¥ '+(n/100).toFixed(2),pad=n=>String(n).padStart(2,'0'),now=()=>{let d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+d.toTimeString().slice(0,8)};
+const mask=a=>a.no.includes('@')?a.no.slice(0,2)+'***@'+a.no.split('@')[1]:a.no.slice(0,3)+' **** '+a.no.slice(-4);
+const btn=(t,act,c='link')=>'<button type="button" data-ant-component="Button" class="'+c+'" onclick="'+act+'">'+t+'</button>',tag=(s,c='')=>'<span class="tag '+c+'">'+s+'</span>',icon=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>';
+let page=0,biz=0,kind=0,selected=-1,acct=[[{no:'paydemo@example.com',name:co},{no:'finance@example.com',name:co}],[]],bal=[99855,100086],locked=[0,0],draft='',back=false,slim=false,filter=['','','',''],pg=1,timer,rows=[],active=1;
+const past={nature:'对公账户',name:co,no:'0000000000006328',bank:'招商银行',branch:'深圳科技园支行'};
+for(let i=0;i<18;i++){let k=i%3===1?1:0,s=['打款成功','打款成功','审核不通过','取消申请','打款成功','打款失败'][i%6],date='2026-12-'+pad(20-i),ok=s==='打款成功';rows.push({id:'W2612'+pad(20-i)+'1042160'+pad(i),b:i<12?0:1,k,a:{...(k?past:acct[0][0])},time:date+' 10:42:16',sum:[44641,73378,30000,50000,86000][i%5],status:s,at:ok?date+' 16:28:05':'—',serial:ok?(k?'BK':'AL')+'202612'+pad(20-i)+'0006021':'—',note:s==='审核不通过'?'户名不符':s==='打款失败'?'收款账户异常':'—'})}
+function toast(t){clearTimeout(timer);$('#toast').textContent=t;timer=setTimeout(()=>$('#toast').textContent='',2600)}
+function popup(title,body,yes,fn){modal.innerHTML='<h2>'+title+'</h2>'+body+'<div class="acts">'+btn('取消','modal.close()','btn')+'<button class="btn primary" id="confirm">'+yes+'</button></div>';$('#confirm').onclick=()=>{modal.close();fn()};modal.showModal()}
+function reset(){popup('重置演示','<p class="hint">本次填写的收款资料和模拟提现申请将被清除。</p>','重置',()=>location.reload())}
+function group(title,path,items){return '<div><button class="group" aria-expanded="true" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden;this.setAttribute(\'aria-expanded\',!this.nextElementSibling.hidden)">'+icon(path)+title+'<span class="right">⌃</span></button><div>'+items.map(i=>typeof i==='number'?btn(titles[i],'go('+i+')','sideitem '+((page===2?1:page===4?3:page)===i?'on':'')):'<div class="sideitem" style="pointer-events:none">'+i+'</div>').join('')+'</div></div>'}
+function go(p,id){page=p;if(p===4)returnId=id;app.dataset.view=p;app.className='web-d'+(slim?' slim':'');app.innerHTML=`<header class="topbar" data-shell-region="topbar"><div class="logo"><b style="color:#52cd60;display:grid;place-items:center;width:29px;height:29px;background:#333;border-radius:5px">${icon('M4 12V5l5 4h6l5-4v7l-3 7H7z M9 13h.1 M15 13h.1 M10 16h4')}</b>雕马商家管理系统</div><span>店铺</span><span>商城</span><span>CRM</span><span>商学院</span><span>工单</span><span>活动广场</span><span>自营店铺</span><div class="right">${btn('运营后台','switchOps()','switcher')}${btn('重置演示','reset()','')}${btn(individual?'个体户（对私演示） ▾':'企业演示 ▾','scenario()','')}星屿数码旗舰店</div></header>
+<aside class="sider" data-shell-region="sider"><nav class="app-menu" data-ant-component="Menu">${group('数据','M12 2v10h10A10 10 0 1 1 12 2z M16 2v6h6z',['概况'])+group('账单管理','M5 3h10l4 4v14H5z M9 11h6 M9 15h5',[1,'租赁账单','违约账单','账单结算','收支明细',3,'押金明细','服务费开票','开票数据'])+group('店铺营销','M3 8h18v12H3z M9 8V5h6v3 M7 8v12 M17 8v12',['店铺优惠券'])+group('店铺管理','M3 10l2-6h14l2 6-3 3-3-3-3 3-3-3-3 3z M5 13v7h14v-7',[0,'店铺设置','关联店铺','banner管理'])}</nav></aside>
+<nav class="system-tabs" data-shell-region="system-tabs">${btn('☰','slim=!slim;app.classList.toggle(\'slim\')','')} ${p?'账单管理':'店铺管理'} <span class="muted">/</span> ${p===4?btn('提现记录','go(3)')+' / ':''}<span class="muted">${titles[p]}</span>${p===4?'':'<span class="right muted">模拟数据 · 请勿输入真实账户</span>'}</nav><main class="workspace" data-shell-region="workspace" data-page-scroll-owner><div id="content"></div></main>`;
+$('#content').innerHTML=[shop,overview,withdraw,records,detail][p](id);if(p===3)list();if(p){let groups=document.querySelectorAll('.group');groups[0].click();groups[2].click();if(p>=3)groups[3].click()}if(p===2)channel(kind);if(!p){$('.sider').scrollTop=100;anchors();}}
+function jump(i){$('#part'+i).scrollIntoView({block:'start'});highlight(i)}
+function highlight(i){document.querySelectorAll('.anchors button').forEach((el,n)=>el.classList.toggle('on',i===n))}
+function anchors(){let area=$('main')||app;area.onscroll=()=>{let i=0;document.querySelectorAll('.part').forEach((el,n)=>{if(el.getBoundingClientRect().top<area.getBoundingClientRect().top+70)i=n});highlight(i)}}
+const pairs=arr=>arr.map(([l,v])=>'<label>'+l+'</label><span class="val">'+v+'</span>').join('');
+function scenario(){
+popup('切换商家演示场景','<div class="hint">'+(individual?'切回企业场景，仅允许绑定对公银行账户。':'个体工商户场景可模拟绑定经营者本人银行卡。对私规则待财务和合规确认。')+'切换将重置本次模拟数据。</div>',individual?'切换到企业':'切换到个体工商户',()=>{location.hash=individual?'':'personal-demo';location.reload()})}
+function accounts(editing,source=acct){
+return (editing?'<p class="muted" style="margin-top:12px">收款账户验证后暂存，提交审核通过后生效。添加或修改时需验证'+(individual?'经营者':'法人')+'手机号。</p>':'')+[0,1].map(k=>{
+let head=k?['银行账户类型','银行账户户名','银行账号','开户银行','开户支行']:['支付宝账号','支付宝账户真实姓名'];
+if(editing)head.push('操作');
+let data=source[k].map((a,i)=>[...(k?[a.nature,a.name,mask(a),a.bank,a.branch]:[mask(a),a.name]).map(esc),...(editing?[btn('修改','bind('+k+','+i+')')]:[])]);
+return '<div class="managed" id="set'+k+'"><div class="spread"><strong>'+(k?'银行':'支付宝')+'收款账户</strong>'+(editing?btn('＋ 添加','bind('+k+')','btn line'):'')+'</div>'+table(head,data)+(data.length?'':'<div class="noacct">暂未绑定'+(k?'银行':'支付宝')+'账户</div>')+'</div>'}).join('')}
+
+function profile(editing=false){let sect=(i,s,action='')=>'<section class="part" id="part'+i+'"><div class="spread"><h2>0'+(i+1)+' '+parts[i]+'</h2>'+action+'</div>'+s+'</section>';
+return '<div class="profile"><div class="anchors">'+parts.map((p,i)=>btn('0'+(i+1)+' '+p,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane">'+sect(0,'<div class="pairs">'+pairs([['店铺名称','星屿数码旗舰店'],['经营类目','手机、电脑设备、摄影航拍'],['运营联系人','陈**'],['联系人手机号','138****0000'],['客服电话','400-***-0000'],['运营联系人邮箱','store@example.com']])+'</div>')+sect(1,reviewNotice()+accounts(editing&&!pending,editing?acct:approved)+'<div class="row" style="margin-top:18px"><span class="muted">发票类型</span><label><input type="checkbox" checked disabled> 普通发票</label><label><input type="checkbox" disabled> 增值税专用发票</label></div>')+sect(2,'<div class="pairs">'+pairs([['企业名称',co],['市场主体类型',individual?'个体工商户':'公司'],['统一信用代码','9144**********DEMO'],['营业执照',tag('已提交')]])+'</div>')+sect(3,'<div class="pairs">'+pairs([['门店名称','星屿数码体验店'],['营业时间','09:00 – 18:00']])+'</div>')+(editing?'<div class="foot acts" style="justify-content:center">'+(pending?btn('返回','leave()','btn'):btn('提交审核','submitChanges()','btn primary'))+'</div>':'')+'</div></div>'}
+function shop(){return `<div class="box spread"><div class="row"><svg width="54" height="54" viewBox="0 0 54 54"><rect width="54" height="54" fill="#e8eff7" rx="6"/><path d="M6 22h41v23H6z M16 22l4-7h14l4 7" fill="#40516a"/><circle cx="28" cy="33" r="13" fill="#203044" stroke="#dae2e9" stroke-width="2"/><circle cx="28" cy="33" r="7" fill="#4c83a0"/><circle cx="25" cy="30" r="3" fill="white"/></svg><div><h3>星屿数码旗舰店　${tag('在营')}</h3><small>商家 ID　100860　　　主账号　138****0000</small></div></div><div class="row">${btn('修改资料','edit(0)')}<span class="muted">｜　已签约入驻协议</span></div></div><div class="box"><div class="tabs" data-ant-component="Tabs"><b class="on">基本信息</b>${btn('收款信息','jump(1)','')}${btn('企业信息','jump(2)','')}${btn('门店信息','jump(3)','')}</div>${profile()}</div>`}
+const field=(l,c,r=true)=>'<div class="formrow"><label class="label '+(r?'req':'')+'">'+l+'</label>'+c+'</div>';
+let savedType='';
+function edit(k,ret=false){
+back=ret;if(ret){savedType=$('#fundType').value;draft=$('#amount').value}
+app.className='web-d editing';app.innerHTML='<div class="edit">'+btn(ret?'〈　返回提现':'〈　修改资料','leave()','')+profile(true)+'</div>';anchors();$(ret?'#set'+k:'#part1').scrollIntoView({block:'center'});highlight(1)}
+function leave(){app.onscroll=null;go(back?2:0);if(back)$('#fundType').value=savedType;else jump(1)}
+
+function fail(id,t){let el=$('#'+id);el.focus();el.setCustomValidity(t);el.reportValidity();el.oninput=()=>el.setCustomValidity('');return false}
+let code='',issued=0,waitUntil=0,tick,editingIndex,channelId;
+modal.addEventListener('close',()=>{clearInterval(tick);code='';modal.classList.remove('binding')});
+function bind(k,i=-1){
+if(pending)return toast('资料审核中，请等待审核结果');
+channelId=k;editingIndex=i;
+let a=acct[k][i]||{},title=(i<0?'添加':'修改')+(k?'银行收款账户':'支付宝账户');
+modal.classList.add('binding');modal.innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('×','modal.close()','closeBtn')+'</div><form autocomplete="off" onsubmit="event.preventDefault();commitAccount()">'+(k?field('银行账户类型',individual?'<div class="row"><label><input type="radio" name="nature" value="对公账户" checked> 对公账户</label><label><input type="radio" name="nature" value="对私账户"> 对私账户</label></div>':'<span>对公账户</span>'):'')+'<div id="inputs"></div>'+field('短信验证码','<div class="row"><input id="sms" aria-label="短信验证码" placeholder="请输入短信验证码" inputmode="numeric" maxlength="6">'+btn('获取验证码','sendCode()','btn primary')+'</div>')+'<div class="smsnote">请使用'+(individual?'经营者':'法人')+'手机号 '+(individual?'139****0002':'138****0001')+' 接收的验证码完成验证。<div id="codeView" role="status"></div></div><div class="acts">'+btn('填入模拟资料','sample()')+btn('取消','modal.close()','btn')+'<button class="btn primary" type="submit">确认</button></div></form>';
+if(k&&individual){modal.querySelectorAll('[name=nature]').forEach(el=>{el.checked=el.value===(a.nature||'对公账户');el.onchange=()=>{invalidate();inputs(nature()===a.nature?a:{})}})}
+inputs(a);modal.showModal();refreshCode();tick=setInterval(refreshCode,500)}
+function nature(){return modal.querySelector('[name=nature]:checked')?.value||'对公账户'}
+function inputs(a){
+let priv=nature()==='对私账户',k=channelId;
+let inp=(id,label,ph,v='',props='')=>field(label,'<input id="'+id+'" aria-label="'+label+'" maxlength="80" placeholder="'+ph+'" value="'+esc(v)+'" '+props+'>');
+$('#inputs').innerHTML=k?inp('holder',priv?'银行卡持卡人':'银行账户户名','',priv?'陈某（演示）':co,'readonly')+inp('acctNo',priv?'银行卡号':'银行账号',priv?'请输入银行卡账号':'请输入银行账号',a.no)+inp('bankName','开户银行','请选择或输入开户银行',a.bank,'list="banks"')+'<datalist id="banks">'+['招商银行','中国银行','中国工商银行','中国农业银行','中国建设银行','交通银行','平安银行'].map(b=>'<option>'+b+'</option>').join('')+'</datalist>'+inp('branch','开户支行','请输入完整支行名称',a.branch):inp('acctNo','支付宝账号','请输入手机号或邮箱',a.no)+inp('holder','支付宝账户真实姓名','请输入账户实名名称',a.name||co);
+$('#inputs').oninput=invalidate}
+function sample(){
+let k=channelId,n=acct[k].length+1;
+while(acct[k].some(a=>a.no===(k?'000000000000'+(5677+n):'demo'+n+'@example.com')))n++;
+$('#acctNo').value=k?'000000000000'+(5677+n):'demo'+n+'@example.com';
+if(k){$('#bankName').value='招商银行';$('#branch').value='深圳示例支行'}else $('#holder').value=co;
+$('#inputs').querySelectorAll('input').forEach(el=>el.setCustomValidity(''));invalidate()}
+function invalidate(){code='';$('#sms').value='';$('#sms').setCustomValidity('');$('#codeView').textContent='';refreshCode()}
+function refreshCode(){let el=$('#sms + button');if(!el)return;let left=Math.ceil((waitUntil-Date.now())/1000);el.disabled=left>0;el.textContent=left>0?left+' 秒后重发':issued?'重新获取':'获取验证码'}
+function candidate(){
+let k=channelId,no=$('#acctNo').value.trim(),name=$('#holder').value.trim();
+if(!(k?/^[0-9]{8,32}$/:/^(1[0-9]{10}|[^ @]+@[^ @]+[.][^ @]+)$/).test(no))return fail('acctNo',k?'演示账号请输入 8 至 32 位数字':'请输入正确的手机号或邮箱');
+if(acct[k].some((a,i)=>i!==editingIndex&&a.no.toLowerCase()===no.toLowerCase()))return fail('acctNo','该账号已绑定，请勿重复添加');
+if(!k&&name!==co)return fail('holder','请填写与当前商家主体一致的实名名称');
+let a={no,name};
+if(k){let bank=$('#bankName').value.trim(),branch=$('#branch').value.trim();if(!bank||!branch)return fail(!bank?'bankName':'branch','请填写完整的开户信息');Object.assign(a,{bank,branch,nature:nature()})}
+return a}
+function sendCode(){if(Date.now()<waitUntil||!candidate())return;issued=Date.now();waitUntil=issued+10000;code=String(Math.floor(100000+Math.random()*900000));$('#sms').value='';$('#sms').setCustomValidity('');$('#codeView').textContent='模拟验证码 '+code+'，5 分钟内有效，不发送真实短信。';refreshCode();$('#sms').focus()}
+function commitAccount(){
+let k=channelId,i=editingIndex,a=candidate();if(!a)return;
+if(!code||Date.now()-issued>=300000)return fail('sms','请重新获取验证码');
+if($('#sms').value!==code)return fail('sms','验证码错误，请重新输入');
+if(i<0)acct[k].push(a);else {acct[k][i]=a;if(back&&kind===k&&selected===i)selected=-1}
+code='';waitUntil=issued=0;modal.close();
+let temp=document.createElement('div');temp.innerHTML=accounts(true);$('#set'+k).replaceWith(temp.querySelector('#set'+k));toast('已暂存，请提交审核')}
+
+function overview(){
+return '<div class="box"><div class="split accounts">'+names.map((n,i)=>'<div class="balance"><h3>'+n+'租金账户</h3><div class="row amounts">'+['可用资金 <small title="当前可用于提现的金额">ⓘ</small>','预结算金额','订单押金'].map((t,j)=>'<div><label>'+t+'</label><b>'+money([bal[i],0,0][j])+'</b></div>').join('')+'</div><div class="row actions">'+btn('充值','recharge('+i+')','btn line')+btn('提现','start('+i+')','btn primary')+'</div></div>').join('')+'</div></div><div class="box"><div class="spread">最近收支明细'+btn('查看更多 〉','moreEntries()','btn line')+'</div><div id="entries">'+entries(5)+'</div></div>'}
+function recharge(i){popup(names[i]+'租金账户充值','<p class="hint">此原型仅展示充值入口，不发起真实充值。</p>','知道了',()=>{})}
+function entries(n){
+let remaining=99855;
+return table(['平台类型','出入账时间','交易金额','收支类型','交易后余额','来源/去路','关联订单','关联账单','租期','交易说明'],Array.from({length:n},(_,i)=>{
+let amount=[2,2,938,938,938,3220,3281,1200,1800,2000][i],after=remaining;remaining-=amount;
+return [names[0],'2026-12-'+(22-i)+' 01:00:08',(amount/100).toFixed(2),'收入',(after/100).toFixed(2),'租金结算','<span class="link">O2612000010'+i+'</span>','<span class="link">RE2612000000010200'+i+'</span>','第'+(10-i)+'期<br>2026-12-'+(20-i)+' 至<br>2026-12-'+(21-i),'']}),'ledger')}
+function moreEntries(){let full=$('.ledger tbody').rows.length===5;$('#entries').innerHTML=entries(full?10:5);$('#entries').previousElementSibling.querySelector('button').textContent=full?'收起':'查看更多 〉'}
+function historyOf(i){biz=i;pg=1;filter=['','','',''];go(3)}
+function start(i){biz=i;kind=0;selected=-1;draft='';go(2)}
+const options=(items,i)=>items.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+s+'</option>').join('');
+function withdraw(){return `<div class="box"><div class="steps" data-ant-component="Steps"><div class="on"><b>1</b>提交提现申请</div><div><b>2</b>管理员审核及打款</div><div><b>3</b>完成提现</div></div><div style="max-width:550px;margin:auto" data-ant-component="Form"><div class="hint"><strong>提现说明</strong><br>1. 每天可申请提现 3 次，单笔 200 至 50,000 元，金额可精确到分。<br>2. 支持提现至支付宝或银行卡。如需添加或修改账户，请${btn("前往收款信息管理","edit(kind,true)")}。<br>3. 平台将在 3 个工作日内审核。当前为模拟申请，不发生真实转账。</div>
+${field('账户类型','<select aria-label="账户类型" id="fundType" required onchange="this.setCustomValidity(\'\')"><option value="" selected disabled>请选择账户类型</option><option>租金账户</option></select>')+field('账户余额','<b class="green">'+money(bal[biz]+locked[biz])+'</b>',false)+field('可提现金额','<strong>'+money(bal[biz])+'</strong>',false)+field('冻结金额','<span>'+money(locked[biz])+'</span>',false)+field('收款渠道','<div class="row">'+types.map((t,i)=>btn(t,'channel('+i+')','pick')).join('')+'</div>')}
+<div id="recipient"></div>${field('提现金额','<div class="amount"><input id="amount" aria-label="提现金额" inputmode="decimal" placeholder="请输入提现金额（元）" value="'+esc(draft)+'">'+btn('全部提现',"fillAll()")+'</div>')+field('','<div class="row">'+btn('提交提现申请','submitPay()','btn primary')+btn('返回','go(1)','btn')+'</div>',false)}</div></div>`}
+function fillAll(){$('#amount').value=(Math.min(5000000,bal[biz])/100).toFixed(2);$('#amount').setCustomValidity('')}
+function channel(i){
+if(kind!==i)selected=-1;kind=i;
+document.querySelectorAll('.pick').forEach((el,j)=>{el.classList.toggle('on',i===j);el.setAttribute('aria-pressed',i===j)});
+let arr=approved[i],select='<select aria-label="收款账号" id="receiver" onchange="selected=Number(this.value);recipient()"><option value="-1" disabled '+(selected<0?'selected':'')+'>请选择收款账号</option>'+arr.map((a,j)=>'<option value="'+j+'" '+(j===selected?'selected':'')+'>'+esc(a.no)+'</option>').join('')+'</select>';
+$('#recipient').innerHTML=field('收款账号',arr.length?select:'<div class="row"><span class="muted">暂无已通过审核的'+types[i]+'账户</span>'+btn('前往绑定','edit(kind,true)')+'</div>')+'<div id="who"></div>';recipient()}
+function recipient(){
+let a=approved[kind][selected],line=(l,t)=>field(l,'<span class="val">'+esc(t)+'</span>',false);
+$('#who').innerHTML=a?(kind?line('银行账户类型',a.nature):'')+line('收款户名',a.name)+(kind?line('开户银行',a.bank)+line('开户支行',a.branch):''):'';
+$('.formrow .primary').disabled=!a}
+
+function submitPay(){if(!$('#fundType').value)return fail('fundType','请选择账户类型');let a=approved[kind][selected],v=$('#amount').value.trim(),sum=Math.round(Number(v)*100);if(!a)return;if(!/^\d+(\.\d{1,2})?$/.test(v)||sum<20000||sum>5000000)return fail('amount','请输入 200 至 50,000 元，最多两位小数');if(sum>bal[biz])return fail('amount','提现金额超过可提现余额');if(rows.filter(r=>r.new&&r.time.slice(0,10)===now().slice(0,10)).length>=3)return toast('今日模拟申请已达 3 次');
+popup('确认提现申请','<div class="summary">'+pairs([['资金账户',names[biz]+'租金账户'],['收款渠道',types[kind]],...(kind?[['银行账户类型',a.nature]]:[]),['收款账号',esc(mask(a))],['收款户名',esc(a.name)],...(kind?[['开户银行',esc(a.bank+' '+a.branch)]]:[]),['提现金额','<b class="money">'+money(sum)+'</b>']])+'</div><small>提交后等待平台审核。此演示不会产生实际付款。</small>','确认提交',()=>{let r={new:true,id:'W'+Date.now(),time:now(),b:biz,k:kind,a:{...a},sum,status:'待审核',at:'—',serial:'—',note:'—'};rows.unshift(r);bal[biz]-=sum;locked[biz]+=sum;draft='';filter=['','','',''];pg=1;go(4,0);toast('提现申请已提交，等待审核')})}
+function table(head,data,c=''){return '<div class="scroll"><table data-ant-component="Table" class="'+c+'"><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const states=['全部','待审核','审核通过','审核不通过','打款成功','打款失败','取消申请'],badge=s=>tag(s,s==='打款成功'?'':s==='待审核'?'warn':s.includes('不通过')||s.includes('失败')?'bad':'blue');
+function records(){return '<div class="box"><div class="filters"><label>提现状态<select aria-label="提现状态" id="status">'+options(states,states.indexOf(filter[0]))+'</select></label><div class="row">申请时间<div class="range"><input type="date" aria-label="开始日期" id="from" value="'+filter[2]+'"> - <input type="date" aria-label="结束日期" id="until" value="'+filter[3]+'"></div></div><label>收款渠道<select aria-label="收款渠道" id="type">'+options(['全部',...types],types.indexOf(filter[1])+1)+'</select></label><div class="right row">'+btn('搜索','search()','btn primary')+btn('重置','historyOf(biz)','btn')+btn('导出','csv()','btn')+'</div></div><div class="tabs">'+names.map((t,i)=>btn(t,'biz='+i+';pg=1;go(3)',i===biz?'on':'')).join('')+'</div><div id="result"></div></div>'}
+function search(){let dates=[$('#from').value,$('#until').value];if(dates[1]&&dates[0]>dates[1])return toast('结束日期不能早于开始日期');filter=[$('#status').value,$('#type').value,...dates];pg=1;list()}
+function matches(){let [s,k,f,t]=filter;return rows.filter(r=>r.b===biz&&(!s||s==='全部'||r.status===s)&&(!k||k==='全部'||types[r.k]===k)&&r.time.slice(0,10)>=f&&(!t||r.time.slice(0,10)<=t))}
+const heads=['账户类型','提现单号','申请时间','收款渠道','收款账号','收款户名','交易流水号','提现金额','提现状态','到账时间','备注'];
+function cols(r){return ['租金账户',r.id,r.time,r.k?'银行卡（'+r.a.nature.slice(0,2)+'）':'支付宝',mask(r.a),r.a.name,r.serial,money(r.sum),r.status,r.at,r.note]}
+function list(){let all=matches(),n=Math.ceil(all.length/10);$('#result').innerHTML=table([...heads,'操作'],all.slice(pg*10-10,pg*10).map(r=>{let x=cols(r).map(esc);x[3]=types[r.k];for(let i of [2,9])x[i]=x[i].replace(' ','<br>');x[5]='<div style="width:95px;white-space:normal">'+x[5]+'</div>';x[6]='<div style="width:96px;white-space:normal;overflow-wrap:anywhere">'+x[6]+'</div>';return [...x,btn('查看','go(4,'+rows.indexOf(r)+')')]}),'records')+(n?'<div class="acts" style="margin-top:18px">共 '+all.length+' 条 '+Array.from({length:n},(_,i)=>btn(i+1,'pg='+(i+1)+';list()',pg===i+1?'btn primary':'btn')).join('')+'</div>':'<p class="empty muted">暂无符合条件的提现记录</p>')}
+function csv(){let vals=matches();if(!vals.length)return toast('暂无可导出的记录');let data=[heads,...vals.map(cols)].map(r=>r.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download=names[biz]+'提现记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function detail(i){
+let r=rows[i],a=r.a,k=r.k;
+let info=[['账户类型','租金账户','提现单号',r.id],['申请时间',r.time,'收款账号',esc(mask(a))],[k?'银行账户户名':'支付宝真实姓名',esc(a.name),'提现状态',r.status],['提现金额',money(r.sum),'到账时间',r.at],['备注',esc(r.note),k?'银行流水号':'支付宝流水号',r.serial],['收款渠道',types[k],'所属平台',names[r.b]],...(k?[['银行账户类型',a.nature,'开户银行',esc(a.bank)],['开户支行',esc(a.branch),'','']]:[])];
+return '<div class="box"><div class="scroll"><table class="detail">'+info.map(x=>'<tr><th>'+x[0]+'</th><td>'+x[1]+'</td><th>'+x[2]+'</th><td>'+x[3]+'</td></tr>').join('')+'</table></div></div>'}
+
+// 两端共享当前会话内的模拟数据。已通过版本与商家编辑稿分别保留。
+const copyData=x=>JSON.parse(JSON.stringify(x));
+let approved=copyData(acct),pending=null,lastReview=null,returnPage=0,returnId=0;
+const owner={id:'100860',shop:'星屿数码旗舰店',company:co,legal:'陈**',phone:'138****0000',individual};
+const stores=[owner,...['云帆影像','青禾数码','光屿相机','远山设备'].map((v,i)=>({id:String(100861+i),shop:v+'租赁店',company:v+(i===1?'经营部':'科技有限公司'),legal:['林**','杨**','周**','何**'][i],phone:'139****000'+i,individual:i===1}))];
+const demos=stores.slice(1).map((m,i)=>({m,kind:i%2?'新入驻':'资料修改',time:'2026-12-'+(22-i)+' 10:18:00',status:['审核中','审核中','审核不通过','审核通过'][i],reason:i===2?'开户支行信息不完整，请填写开户网点全称。':'',before:i%2?[[],[]]:[[{name:m.company,no:'old'+i+'@example.com'}],[]],after:[[{name:m.company,no:'shop'+i+'@example.com'}],[{...past,name:i===1?'杨某（演示）':m.company,nature:i===1?'对私账户':'对公账户',no:'000000000000810'+i,branch:i===2?'深圳':'深圳示例支行'}]]}));
+const reviews=[...demos];
+const extra=demos.map((d,i)=>({m:d.m,b:i%2,k:i===1?0:1,a:copyData(d.after[i===1?0:1][0]),id:'W2612221000020'+i,time:'2026-12-22 10:0'+i+':00',sum:30000+i*5000,status:i===3?'审核通过':'待审核',note:'—',at:'—',serial:'—'}));
+extra[2].a={...past,name:extra[2].m.company};
+extra[0].a={...past,name:extra[0].m.company,no:'0000000000008109'};demos[0].before[1].push(copyData(extra[0].a));
+extra[1].m=stores[4];extra[1].a=copyData(demos[3].after[0][0]);
+function reviewNotice(){
+if(pending)return '<p class="hint">收款资料审核中，提现仍使用已通过的账户。</p>';
+if(lastReview?.status==='审核不通过')return '<p class="hint">审核不通过　'+esc(lastReview.reason)+'　请修改后重新提交。</p>';
+if(JSON.stringify(approved)!==JSON.stringify(acct))return '<p class="hint">收款资料待提交，审核通过后可用于提现。</p>';
+return lastReview?'<p class="green">收款资料已通过审核</p>':''
+}
+function submitChanges(){
+if(pending)return toast('已有资料正在审核');
+if(lastReview?.status==='审核不通过'&&JSON.stringify(lastReview.after)===JSON.stringify(acct))return toast('请先按驳回原因修改收款资料');
+if(JSON.stringify(approved)===JSON.stringify(acct))return toast('暂无收款资料变更');
+pending={m:owner,kind:'资料修改',status:'审核中',time:now(),before:copyData(approved),after:copyData(acct),reason:''};reviews.unshift(pending);lastReview=pending;leave();toast('收款资料已提交审核')}
+let opDraft=null;
+let opMode='crm',opTab='全部',opPage=1,opQuery={},opList=[],chosen=new Set(),size=10;
+const opGroup=()=>opMode==='pay'?'提现记录':opMode==='stores'?'商家列表':'商家审核';
+function switchOps(){
+returnPage=page;opDraft=page===2?{amount:$('#amount').value,type:$('#fundType').value}:null;opMode=pending?'crm':page===3||page===4?'pay':'crm';openOps(opMode)}
+function merchantAgain(){go(returnPage,returnId);if(opDraft){$('#amount').value=opDraft.amount;$('#fundType').value=opDraft.type}}
+function openOps(mode){opMode=mode;opQuery={};opTab='全部';opPage=1;chosen.clear();showOps()}
+function opsShell(body,title=''){
+const pay=opMode==='pay',area=pay?'账单管理':'商家管理',label=opGroup();
+app.dataset.view='ops';app.className='web-d ops'+(slim?' slim':'');
+let items=pay?['租赁账单','违约账单','账单结算','收支明细','提现记录','交易明细','资金统计','押金明细','核销管理','待生成账单管理','服务费开票管理','转线下付款管理','退款列表','抖音支付退款','美团支付退款','支付宝转账退款']:['商家列表','商家审核','店铺风控规则审核','店铺公告审核','店铺banner审核','商家违规列表','惩罚规则原因'];
+app.innerHTML='<header class="topbar"><div class="logo"><b style="color:#55cf61">'+icon('M4 12V5l5 4h6l5-4v7l-3 7H7z M9 13h.1 M15 13h.1 M10 16h4')+'</b>运营后台管理系统</div><div class="row opNav">运营　　 商城　'+btn('资产',"openOps(\'pay\')",pay?'current':'')+btn('CRM',"openOps(\'crm\')",pay?'':'current')+'分销　　 商学院　　 工单</div><div class="right">'+btn('切换至商家后台','merchantAgain()','')+'admin　⌄</div></header>'+
+'<aside class="sider"><button class="group" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">'+icon('M4 3h12l4 4v14H4z M8 11h8 M8 15h8')+area+'<small class="right">⌃</small></button><div>'+items.map(x=>['商家列表','商家审核','提现记录'].includes(x)?btn(x,"openOps(\'"+(x==='商家列表'?'stores':pay?'pay':'crm')+"\')",'sideitem '+(x===label?'on':'')):'<div class="sideitem">'+x+'</div>').join('')+'</div></aside>'+
+'<nav class="system-tabs">'+btn('☰',"slim=!slim;app.classList.toggle(\'slim\')",'')+area+'　/　'+(title?btn(label,'showOps()')+'　/　'+title:label)+'<small class="right">模拟数据</small></nav><main class="workspace"><div class="box opBox">'+body+'</div></main>'}
+function opField(l,key,opts){
+let v=esc(opQuery[key]||''),attr=' name="'+key+'" aria-label="'+l+'"';
+return '<label>'+l+(opts?'<select'+attr+'><option value="">全部</option>'+opts.map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>':'<input'+attr+' value="'+v+'" placeholder="请输入'+l+'">')+'</label>'}
+function period(l,k){return '<div>'+l+'<div class="opDates">'+['From','To'].map(x=>'<input type="date" aria-label="'+l+x+'" name="'+k+x+'" value="'+(opQuery[k+x]||'')+'">').join('至')+'</div></div>'}
+function queryOps(e){e.preventDefault();let q=Object.fromEntries(new FormData(e.target));for(let k of ['apply','pay'])if(q[k+'To']&&q[k+'From']>q[k+'To'])return toast('起始日期不能晚于结束日期');if(q.sum&&!/^\d+(\.\d{1,2})?$/.test(q.sum.trim()))return toast('请填写有效的提现金额');opQuery=q;opPage=1;showOps()}
+function matchesOp(r){
+let m=r.m||owner,q=opQuery,has=(x,k)=>!q[k]||String(x).includes(q[k].trim()),within=(v,k)=>!(q[k+'From']||q[k+'To'])||(v&&v!=='—'&&v.slice(0,10)>=(q[k+'From']||'')&&v.slice(0,10)<=(q[k+'To']||'9999'));
+return has(m.id+' '+m.shop,'store')&&has(m.id,'id')&&has(m.shop,'shop')&&has(m.company,'company')&&has(m.phone,'phone')&&has(m.legal,'legal')&&has(r.kind,'kind')&&within(r.time,'apply')&&within(r.at,'pay')&&has(r.serial,'serial')&&has(r.id,'number')&&(!q.sum||Math.round(Number(q.sum)*100)===r.sum)&&has(names[r.b],'platform')&&has(types[r.k],'channel')}
+function showOps(){
+chosen.clear();let pay=opMode==='pay',directory=opMode==='stores',fieldSet=pay?opField('商家ID/店铺名称','store')+opField('交易流水号','serial')+opField('提现金额','sum')+period('打款时间','pay')+period('申请时间','apply')+opField('平台类型','platform',names)+opField('收款渠道','channel',types)+opField('提现单号','number'):opField('商家ID','id')+opField('店铺名称','shop')+opField('公司名称','company')+opField('法人姓名','legal')+(directory?'':opField('审核类型','kind',['新入驻','资料修改'])+opField('注册手机号','phone')+period('申请时间','apply'));
+let src=pay?[...rows.filter(r=>r.new),...extra,...rows.filter(r=>!r.new)]:directory?stores.map(m=>({m,status:reviews.find(d=>d.m===m)?.status||'已生效'})):reviews;
+src=src.filter(matchesOp);
+let tabs=pay?['全部','打款失败','取消申请','审核不通过','待审核','审核通过','打款成功']:['全部','审核中','审核不通过','审核通过'];
+opList=src.filter(r=>opTab==='全部'||r.status===opTab);
+let controls='<form class="opFilters" onsubmit="queryOps(event)">'+fieldSet+'<div class="acts"><button class="btn primary">搜索</button>'+btn('重置','openOps(opMode)','btn')+(pay?btn('导出','exportOps()','btn'):'')+'</div></form>';
+if(pay)controls+='<div class="row">'+btn('批量审核','inspectBatch()','btn line')+'<small id="picked"></small></div>';
+if(!directory)controls+='<div class="tabs opTabs">'+tabs.map(t=>btn(t+(['待审核','打款失败','审核中'].includes(t)?'<sup>'+src.filter(r=>r.status===t).length+'</sup>':''),"opTab=\'"+t+"\';opPage=1;showOps()",t===opTab?'on':'')).join('')+'</div>';
+let pages=Math.ceil(opList.length/size)||1;opPage=Math.min(opPage,pages);let offset=(opPage-1)*size,slice=opList.slice(offset,offset+size);
+let header=pay?['<input aria-label="全选本页待审核" type="checkbox" id="opAll" onchange="toggleAll(this.checked)" '+(slice.some(r=>r.status==='待审核')?'':'disabled')+'>',...payHeader,'操作']:['商家ID','店铺名称','公司名称','法定代表人','注册手机号',...(directory?['收款资料状态']:['审核类型','审核状态','申请时间']),'操作'];
+let data=slice.map((r,j)=>{let n=j+offset,m=r.m||owner;
+if(pay)return ['<input class="opCheck" type="checkbox" aria-label="选择'+r.id+'" value="'+n+'" onchange="markOps()" '+(r.status==='待审核'?'':'disabled')+'>',...payCells(r).map(esc),btn('查看','payDetail('+n+')')+(r.status==='待审核'?'<br>'+btn('审核','assess(['+n+'])'):'')];
+return [m.id,btn(m.shop,'reviewPage('+n+',false)'),m.company,m.legal,m.phone,...(directory?[r.status]:[r.kind,r.status,r.time]),btn(!directory&&r.status==='审核中'?'审核':'查看','reviewPage('+n+',true)')]});
+opsShell(controls+table(header,data,pay?'opTable payTable':'opTable')+(!data.length?'<div class="empty muted">暂无符合条件的记录</div>':'')+'<div class="acts pagination">共 '+opList.length+' 条<select aria-label="每页条数" onchange="size=Number(this.value);opPage=1;showOps()">'+[10,20,50].map(v=>'<option value="'+v+'" '+(v===size?'selected':'')+'>'+v+'条/页</option>').join('')+'</select>'+Array.from({length:pages},(_,i)=>btn(i+1,'opPage='+(i+1)+';showOps()',i+1===opPage?'btn primary':'btn')).join('')+'</div>')}
+const payHeader=['平台类型','商家ID/店铺名称','账户类型','提现单号','申请时间','收款渠道','收款账号','收款户名','交易流水号','提现金额','提现状态','到账时间','备注','交易备注'];
+function payCells(r){let m=r.m||owner;return [names[r.b],m.id+' | '+m.shop,'租金账户',r.id,r.time,types[r.k],mask(r.a),r.a.name,r.serial,money(r.sum),r.status,r.at,r.note,r.trade||'—']}
+function exportOps(){
+if(!opList.length)return toast('暂无可导出记录');
+let values=[payHeader.concat(['银行账户类型','开户银行','开户支行']),...opList.map(r=>payCells(r).concat([r.a.nature||'',r.a.bank||'',r.a.branch||'']))];
+let csvData=values.map(row=>row.map(s=>'"'+String(s).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csvData],{type:'text/csv;charset=utf-8'}));a.download='运营提现记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function reviewPage(n,action){
+let item=opList[n],m=item.m,dir=opMode==='stores',r=dir?reviews.find(v=>v.m===m):item;
+let all=dir?(m===owner?approved:r?.status==='审核通过'?r.after:r.before):r.after;
+let can=!dir&&action&&r.status==='审核中',section=(i,body)=>'<section class="part" id="part'+i+'"><h2>0'+(i+1)+' '+parts[i]+'</h2>'+body+'</section>';
+const reviewForm=can?'<form class="shopDecision" id="shopDecision"><div class="row"><b class="req">审核结果</b><label><input type="radio" name="result" value="yes" required> 通过</label><label><input type="radio" name="result" value="no"> 不通过</label></div><div id="shopReason" hidden><textarea aria-label="不通过原因" placeholder="不通过原因（选填）" maxlength="200"></textarea></div><div class="acts"><button type="submit" class="btn primary">提交审核</button></div></form>':'';
+let accountsHtml=[0,1].map(i=>'<div class="managed"><strong>'+types[i]+'收款账户</strong>'+table(['收款户名','收款账号',...(i?['账户类型','开户银行','开户支行']:[])],all[i].map(v=>[v.name,v.no,...(i?[v.nature,v.bank,v.branch]:[])].map(esc)))+(all[i].length?'':'<div class="noacct">暂未绑定</div>')+'</div>').join('');
+let info='<div class="pairs opRead">'+pairs([['店铺名称',m.shop],['商家ID',m.id],['经营类目','手机、电脑设备'],['注册手机号',m.phone],['运营联系人',m.legal],['运营联系人邮箱','store@example.com']])+'</div>';
+let business='<div class="pairs opRead">'+pairs([['企业名称',m.company],['市场主体类型',m.individual?'个体工商户':'公司'],[m.individual?'经营者':'法定代表人',m.legal],['营业执照','已提交']])+'</div>';
+let head=dir?'当前生效资料':r.kind+'　'+r.status+'　'+r.time;
+opsShell('<div class="profile"><div class="anchors">'+parts.map((v,i)=>btn('0'+(i+1)+' '+v,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane"><div class="spread"><strong>'+head+'</strong>'+btn('返回列表','showOps()')+'</div>'+section(0,info)+section(1,accountsHtml+'<span class="muted">发票类型　　普通发票</span>')+section(2,business)+section(3,'<p style="margin:16px 0">'+m.shop+'　　09:00 – 18:00</p>')+(!dir&&r.reason?'<div class="hint">不通过原因　'+esc(r.reason)+'</div>':'')+(!dir&&r.checked?'<small>审核人　admin　　审核时间　'+r.checked+'</small>':'')+reviewForm+'</div></div>',dir?'商家详情':'商家审核详情');anchors();
+if(can){
+ const form=$('#shopDecision');
+ form.onchange=()=>{$('#shopReason').hidden=form.elements.result.value!=='no'};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(r.status!=='审核中')return showOps();
+  const pass=form.elements.result.value==='yes';
+  r.status=pass?'审核通过':'审核不通过';r.checked=now();
+  r.reason=pass?'':form.querySelector('textarea').value.trim();
+  if(r===pending){
+   if(pass){approved=copyData(r.after);selected=-1}
+   pending=null;lastReview=r
+  }
+  showOps();toast(pass?'审核通过，店铺信息已更新':'审核不通过，原店铺信息保持不变')
+ };
+ jump(1)
+}}
+
+function markOps(){
+let eligible=[...document.querySelectorAll('.opCheck:enabled')];chosen=new Set(eligible.filter(el=>el.checked).map(el=>Number(el.value)));
+$('#opAll').checked=chosen.size>0&&chosen.size===eligible.length;$('#opAll').indeterminate=chosen.size>0&&chosen.size<eligible.length;
+$('#picked').textContent=chosen.size?'已选 '+chosen.size+' 笔，合计 '+money([...chosen].reduce((t,i)=>t+opList[i].sum,0)):''}
+function toggleAll(on){document.querySelectorAll('.opCheck:enabled').forEach(c=>c.checked=on);markOps()}
+function inspectBatch(){if(!chosen.size)return toast('请先勾选待审核的提现申请');assess([...chosen],true)}
+function payDetail(n){
+let r=opList[n],m=r.m||owner,a=r.a;
+let details=[['商家ID/名称',m.id+' / '+m.shop],['账户类型','租金账户','提现单号',r.id],['申请时间',r.time,'收款账号',a.no],['收款户名',a.name,'提现状态',r.status],['提现金额',money(r.sum),'到账时间',r.at],['备注',r.note,r.k?'银行流水号':'支付宝流水号',r.serial],['收款渠道',types[r.k],'平台类型',names[r.b]],...(r.k?[['银行账户类型',a.nature,'开户银行',a.bank],['开户支行',a.branch,'注册公司',m.company]]:[]),['交易备注',r.trade||'—'],...(r.checked?[['审核人','admin','审核时间',r.checked]]:[])];
+opsShell('<table class="detail">'+details.map(x=>'<tr><th>'+x[0]+'</th><td '+(x.length===2?'colspan="3"':'')+'>'+esc(x[1])+'</td>'+(x.length===2?'':'<th>'+x[2]+'</th><td>'+esc(x[3])+'</td>')+'</tr>').join('')+'</table><div class="acts pagination">'+btn('返回列表','showOps()','btn')+(r.status==='待审核'?btn('审核','assess(['+n+'])','btn primary'):'')+'</div>','提现记录详情')}
+function assess(ids,batch=false){
+if(opMode!=='pay')return;const set=ids.map(i=>opList[i]),r=set[0],m=r.m||owner,status='待审核';
+if(!set.length||set.some(x=>x.status!==status))return toast('仅可审核待处理的记录');
+let info=[['商家ID',m.id],['店铺名称',m.shop],['注册公司',m.company],...[[ '提现单号',r.id],['收款渠道',types[r.k]],['收款账号',r.a.no+'（'+r.a.name+'）'],...(r.k?[['银行账户类型',r.a.nature],['开户银行 / 支行',r.a.bank+' / '+r.a.branch]]:[]),['提现金额',money(r.sum)]]];
+let summary=batch?'<p>共 '+set.length+' 笔　合计 <strong>'+money(set.reduce((s,x)=>s+x.sum,0))+'</strong></p>'+table(['商家','提现单号','收款渠道','收款账号','户名','金额'],set.map(x=>[(x.m||owner).shop,x.id,types[x.k]+(x.k?' · '+x.a.nature:''),esc(mask(x.a)),esc(x.a.name),money(x.sum)]),'opTable'):info.map(x=>field(x[0],'<input readonly value="'+esc(x[1])+'">',false)).join('');
+modal.classList.add('opDialog');modal.addEventListener('close',()=>modal.classList.remove('opDialog'),{once:true});
+modal.innerHTML='<div class="spread"><h2>'+(batch?'批量审核':'提现审核')+'</h2>'+btn('×','modal.close()','closeBtn')+'</div><form id="decision">'+summary+field('审核','<div class="row"><label><input type="radio" name="verdict" required value="no"> 不通过</label><label><input type="radio" name="verdict" value="yes"> 通过</label></div>')+'<div id="why" hidden>'+field('不通过原因','<textarea aria-label="不通过原因" id="reason" placeholder="请输入不通过原因" maxlength="200"></textarea>')+'</div><div class="acts">'+btn('取消','modal.close()','btn')+'<button class="btn primary">保存</button></div></form>';
+let form=$('#decision');form.onchange=()=>{$('#reason').setCustomValidity('');$('#why').hidden=form.verdict.value!=='no'};
+form.onsubmit=e=>{e.preventDefault();let pass=form.verdict.value==='yes',why=pass?'':$('#reason').value.trim();
+if(pass)$('#reason').setCustomValidity('');if(!pass&&!why){$('#why').hidden=false;return fail('reason','请填写不通过原因')}
+if(set.some(x=>x.status!==status)){modal.close();showOps();return toast('记录状态已变化，请重新核对')}
+for(let x of set){
+x.status=pass?'审核通过':'审核不通过';x.checked=now();
+if(!pass){x.note=why;if(x.new){locked[x.b]-=x.sum;bal[x.b]+=x.sum}}
+}
+modal.close();showOps();toast((batch?set.length+' 笔':'')+(pass?'审核通过':'审核不通过'))};
+modal.showModal()}
+
+go(0)
+</script></body></html>
+
