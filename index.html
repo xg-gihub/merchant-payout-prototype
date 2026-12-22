@@ -205,11 +205,26 @@ body.folded{--notes:42px}
 .bankState{display:flex;align-items:center;gap:10px;margin:10px 0;color:#617087;font-size:13px}
 .opDialog .riskBox{margin:8px 0}
 #recipient input[readonly]{background:#f5f7fa;color:#324256}
-</style><style>.stateSwitch{margin-left:12px;font-size:12px;font-weight:400}.binding #inputs .formrow{margin:14px 0}</style></head><body>
+</style><style>.stateSwitch{margin-left:12px;font-size:12px;font-weight:400}.binding #inputs .formrow{margin:14px 0}</style><style>#rail #markSwitch{margin-top:10px;border:1px solid #46576e;padding:11px 0;gap:6px}
+#rail #markSwitch:before{display:none}
+#rail #markSwitch[aria-pressed=true]{background:#352f2b;color:#ffbf68;border-color:#926138}
+#rail #markSwitch svg{color:inherit}
+#marks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:168}
+.changeFrame{position:absolute;border:1px dashed #ed8c18;background:rgba(255,164,31,.045);border-radius:5px;pointer-events:none}
+.changeFrame button{pointer-events:auto;position:absolute;top:-10px;left:-9px;display:grid;place-items:center;background:#d66b00;color:#fff;font:700 12px/1 Arial;border:1.5px solid white;box-shadow:0 1px 4px #83420144;border-radius:50%;width:20px;height:20px;padding:0;cursor:help}
+.changeFrame:focus-within,.changeFrame:has(button:hover){border-style:solid;z-index:3}
+.changeFrame button:focus-visible{outline:2px solid #174584}
+#markTip{position:absolute;z-index:5;max-width:min(275px,90%);background:#253448;color:#fff;padding:8px 12px;border-radius:5px;line-height:1.65;box-shadow:0 3px 12px #10203524;font-size:13px}
+#shopReason:not([hidden]){display:grid;grid-template-columns:82px 1fr;margin-top:18px;align-items:start}
+#shopReason label{padding-top:9px;font-weight:600}
+#shopReason textarea{margin:0;min-height:56px;border-radius:4px}
+#shopReason textarea[aria-invalid=true]{border-color:#f04444;outline:1px solid #f04444}
+#shopReason small{display:block;margin-top:4px;color:#ec3333;font-size:12px}
+#shopReason small:empty{display:none}</style></head><body>
 <nav id="rail" aria-label="后台切换"><div class="railCaption">原型预览</div>
 <button id="merchantSide" aria-pressed="true" onclick="chooseSide(false)"><svg viewBox="0 0 24 24"><path d="M3 10l2-7h14l2 7a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M5 13v8h14v-8M10 21v-5h4v5"/></svg>商家后台</button>
-<button id="opsSide" aria-pressed="false" onclick="chooseSide(true)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>运营后台</button></nav>
-<div id="preview">
+<button id="opsSide" aria-pressed="false" onclick="chooseSide(true)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>运营后台</button><button id="markSwitch" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>隐藏批注</span></button></nav>
+<div id="preview"><div id="marks"></div>
 <div id="app" class="web-d" data-web-app data-proto-app data-proto-platform="web" data-shell-version="web-d-3.0.0" data-style-id="web-d" data-style="web-d" data-design-system="web-d-v3" data-nav-depth-capacity="4"></div>
 <dialog id="modal" data-ant-component="Modal"></dialog><div id="toast" role="status"></div>
 </div><aside id="remarks" aria-label="备注说明">
@@ -478,7 +493,7 @@ function reviewPage(n,action){
 let item=opList[n],m=item.m,dir=opMode==='stores',r=dir?reviews.find(v=>v.m===m):item;
 let all=dir?(m===owner?approved:r?.status==='审核通过'?r.after:r.before):r.after;
 let can=!dir&&action&&r.status==='审核中',section=(i,body)=>'<section class="part" id="part'+i+'"><h2>0'+(i+1)+' '+parts[i]+'</h2>'+body+'</section>';
-const reviewForm=can?'<form class="shopDecision" id="shopDecision"><div class="row"><b class="req">审核结果</b><label><input type="radio" name="result" value="yes" required> 通过</label><label><input type="radio" name="result" value="no"> 不通过</label></div><div id="shopReason" hidden><textarea aria-label="不通过原因" placeholder="不通过原因（选填）" maxlength="200"></textarea></div><div class="acts"><button type="submit" class="btn primary">提交审核</button></div></form>':'';
+const reviewForm=can?'<form class="shopDecision" id="shopDecision"><div class="row"><b class="req">审核结果</b><label><input type="radio" name="result" value="yes" required> 通过</label><label><input type="radio" name="result" value="no"> 不通过</label></div><div id="shopReason" hidden><label class="req" for="shopWhy">原因</label><div><textarea id="shopWhy" aria-label="不通过原因" aria-describedby="shopError" placeholder="请输入审核不通过的原因" maxlength="200"></textarea><small id="shopError" role="alert"></small></div></div><div class="acts"><button type="submit" class="btn primary">提交审核</button></div></form>':'';
 let accountsHtml=[0,1].map(i=>'<div class="managed"><strong>'+types[i]+'收款账户</strong>'+table(['收款户名','收款账号',...(i?['账户类型','开户银行','开户支行']:[])],all[i].map(v=>[v.name,v.no,...(i?[v.nature,v.bank,v.branch]:[])].map(esc)))+(all[i].length?'':'<div class="noacct">暂未绑定</div>')+'</div>').join('');
 let info='<div class="pairs opRead">'+pairs([['店铺名称',m.shop],['商家ID',m.id],['经营类目','手机、电脑设备'],['注册手机号',m.phone],['运营联系人',m.legal],['运营联系人邮箱','store@example.com']])+'</div>';
 let business='<div class="pairs opRead">'+pairs([['企业名称',m.company],['市场主体类型',m.individual?'个体工商户':'公司'],[m.individual?'经营者':'法定代表人',m.legal],['营业执照','已提交']])+'</div>';
@@ -486,11 +501,20 @@ if(can&&r.enhanced)toast('近期多次换卡，请复核账户归属');
 opsShell('<div class="profile"><div class="anchors">'+parts.map((v,i)=>btn('0'+(i+1)+' '+v,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane">'+(dir?'<div class="spread"><strong>当前生效资料</strong>'+btn('返回列表','showOps()')+'</div>':'')+section(0,info)+section(1,accountsHtml+invoiceTypes())+section(2,business)+section(3,'<p style="margin:16px 0">'+m.shop+'　　09:00 – 18:00</p>')+(!dir&&r.reason?'<div class="hint">不通过原因　'+esc(r.reason)+'</div>':'')+(!dir&&r.checked?'<small>审核人　admin　　审核时间　'+r.checked+'</small>':'')+reviewForm+'</div></div>',dir?'商家详情':'商家审核详情');anchors();
 if(can){
  const form=$('#shopDecision');
- form.onchange=()=>{$('#shopReason').hidden=form.elements.result.value!=='no'};
+ const reason=$('#shopWhy'),error=$('#shopError');
+ function clearError(){reason.removeAttribute('aria-invalid');error.textContent=''}
+ form.onchange=e=>{if(e.target.name!=='result')return;
+  const reject=form.elements.result.value==='no';
+  $('#shopReason').hidden=!reject;reason.setAttribute('aria-required',String(reject));clearError()
+ };
+ reason.oninput=()=>{if(reason.value.trim())clearError()};
  form.onsubmit=e=>{
   e.preventDefault();
   if(r.status!=='审核中'||(r.m===owner&&r!==pending))return showOps();
   const pass=form.elements.result.value==='yes';
+  if(!pass&&!reason.value.trim()){
+   reason.setAttribute('aria-invalid','true');error.textContent=reason.placeholder;reason.focus();return
+  }
   if(bankChange(r)){
    if(pass&&r===pending&&restricted())return toast('当前店铺状态受限，请转平台人工复核');
    if(pass&&r===pending&&pausedNos.has(r.after[1][0].no))return toast('账户已暂停，请退回商家更换')
@@ -594,7 +618,7 @@ storeView:['商家详情','CRM',
  ['联动','维护权限','运营只能查看，不能代商家修改。商家提交的资料通过审核后，这里与商家提现页同步更新。','#part1']],
 review:['商家审核详情','CRM',
  ['调整','核对提交版本','核对本次提交的账号、户名，银行卡还需核对对公或对私、开户银行及支行。待审期间以最新提交为准，未提交的草稿不参与审核。','#part1'],
- ['校验','整份资料统一审核','在门店信息下方选择「通过」或「不通过」。不通过原因选填，最多 200 字。点击「提交审核」直接生效，无二次弹窗。','#shopDecision',()=>!!$('#shopDecision')],
+ ['校验','整份资料统一审核','在门店信息下方选择「通过」或「不通过」。不通过原因必填，最多 200 字。点击「提交审核」直接生效，无二次弹窗。','#shopDecision',()=>!!$('#shopDecision')],
  ['联动','资料生效范围','通过后更新店铺和后续提现使用的账户，已提交的提现单保留原账号。不通过时保留原生效资料，商家可修改后重新提交。','#part1']],
 pay:['提现记录','资产',
  ['调整','筛选与导出','收款渠道可与平台、提现单号、交易流水号等条件组合查询。导出当前筛选和状态页签内的全部记录，账号脱敏，另列银行账户类型、开户银行和支行。','.opFilters'],
@@ -677,6 +701,81 @@ document.addEventListener('keydown',e=>{if(modal.open&&e.key==='Escape'){e.preve
 const syncNotes=new MutationObserver(paintNotes);
 syncNotes.observe(app,{childList:true,subtree:true});
 syncNotes.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+// 批注锚点仅对应本次改动，编号独立于右侧备注。
+const changeMap={
+ shop:[['#set0','新增','店铺中查看已生效的支付宝收款账户'],['#set1','新增','展示唯一生效的银行收款账户及开户信息']],
+ edit:[['#set0','调整','支付宝账号统一在修改资料页添加或修改'],['#set1','新增','仅可维护一个银行账户，对公与对私共用名额'],['.foot .primary','调整','待审期间可以重新提交，以最新提交内容为准']],
+ ali:[['#inputs','调整','从店铺资料维护支付宝账号和实名名称']],
+ bank:[['.binding form>.formrow','新增','根据商家主体确定对公或对私收款'],['#holder','新增','按主体或经营者自动带出户名'],['#acctNo','新增','银行账号仅输入一次，保留前导零'],['#bankName','新增','选择或输入开户银行'],['#branch','新增','填写完整开户支行'],['#sms','调整','新增或修改银行资料须验证法人或经营者手机号']],
+ withdraw:[['.hint .link','调整','跳转到统一的收款资料维护入口'],['.formrow:has(.pick)','新增','在支付宝和银行卡之间切换'],['#recipient>.formrow','调整','支付宝选择已生效账号，银行卡自动带入'],['#who','新增','核对收款户名和银行开户资料']],
+ confirm:[['.summary','调整','提交前按所选渠道核对收款资料']],
+ records:[['#type','新增','按收款渠道筛选'],['.records th:nth-child(4)','新增','显示支付宝或银行卡'],['.records th:nth-child(5)','调整','统一展示脱敏收款账号'],['.records th:nth-child(6)','调整','分列显示收款户名'],['.records th:nth-child(7)','调整','兼容两种渠道的交易流水号']],
+ crm:[['.opTable th:nth-child(6)','调整','收款资料纳入资料修改审核，以最新提交为准']],
+ stores:[['.opTable th:nth-child(6)','新增','展示收款资料审核状态']],
+ storeView:[['#part1 .managed:first-of-type','新增','查看生效支付宝资料'],['#part1 .managed:nth-of-type(2)','新增','查看生效银行账户资料']],
+ review:[['#part1 .managed:first-of-type','新增','核对本次提交的支付宝资料'],['#part1 .managed:nth-of-type(2)','新增','核对本次提交的银行资料'],['#shopReason:not([hidden])','调整','审核不通过时必须填写原因，最多 200 字']],
+ pay:[['[name=serial]','调整','按支付宝或银行流水号查询'],['[name=channel]','新增','按收款渠道查询'],['[name=number]','新增','按提现单号查询'],['.payTable th:nth-child(7)','新增','显示本单的收款渠道'],['.payTable th:nth-child(8)','调整','两种渠道共用收款账号列'],['.payTable th:nth-child(9)','调整','户名独立显示'],['.payTable th:nth-child(10)','调整','按渠道显示交易流水号']],
+ single:[['#decision .riskBox','新增','提示异常账户或换卡风险']],
+ batch:[['#decision .riskBox','新增','包含异常或换卡风险单时不能批量通过'],['#decision .opTable th:nth-child(3)','新增','混合审核时逐笔确定付款渠道'],['#decision .opTable th:nth-child(4)','调整','逐笔核对脱敏收款账号'],['#decision .opTable th:nth-child(5)','调整','户名单列，便于核对']]
+};
+const layer=$('#marks'),switcher=$('#markSwitch');
+let markFrame=0,markLayout='';
+function scheduleMarks(){
+ if(!markFrame&&!layer.hidden)markFrame=requestAnimationFrame(drawMarks)
+}
+function drawMarks(){
+ markFrame=0;if(layer.hidden)return;
+ const key=currentNote(app.classList.contains('ops')),root=modal.open?modal:app;
+ const matches=[];
+ for(const [sel,type,text] of changeMap[key]||[]){
+  const el=root.querySelector(sel);if(el)matches.push([el,type,text])
+ }
+ if(key==='single'||key==='detail'||key==='payDetail'){
+  const labels={'收款渠道':'根据本单渠道匹配平台付款账户','收款账号':'按申请时的账号展示，后续换卡不改写','银行账户类型':'区分对公与对私','开户银行 / 支行':'核对原收款账户的开户网点','开户银行':'核对开户银行','开户支行':'核对支行名称','银行流水号':'银行转账成功后记录流水号','收款户名':'与账号分列展示','银行账户户名':'读取本单保存的银行户名'};
+  root.querySelectorAll(key==='single'?'#decision .formrow>.label':'.detail th').forEach(el=>{
+   const l=el.textContent.trim();if(labels[l])matches.push([key==='single'?el.parentElement:el,['收款账号','收款户名'].includes(l)?'调整':'新增',labels[l]])
+  })
+ }
+ const base=layer.getBoundingClientRect(),boxes=[];
+ matches.forEach(([el,type,text],i)=>{
+  const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+  let t=base.top,b=base.bottom,l=base.left,h=base.right;
+  for(let p=el.parentElement;p&&p!==layer.parentElement;p=p.parentElement){
+   const cs=getComputedStyle(p),q=p.getBoundingClientRect();
+   if(cs.overflowY!=='visible'){t=Math.max(t,q.top+p.clientTop);b=Math.min(b,q.top+p.clientTop+p.clientHeight)}
+   if(cs.overflowX!=='visible'){l=Math.max(l,q.left+p.clientLeft);h=Math.min(h,q.left+p.clientLeft+p.clientWidth)}
+  }
+  let x=Math.max(l,r.left),y=Math.max(t,r.top),w=Math.min(h,r.right)-x,v=Math.min(b,r.bottom)-y;
+  if(w<22||v<20)return;
+  const cell=el.tagName==='TH',pad=cell?-2:2;
+  boxes.push([i+1,type,text,x-base.left-pad,y-base.top-pad,w+2*pad,v+2*pad,Math.max(-10,t-y-2),Math.max(-9,l-x-2)])
+ });
+ const signature=JSON.stringify(boxes);if(signature===markLayout)return;markLayout=signature;
+ layer.innerHTML=boxes.map(([n,type,text,x,y,w,h,top,left])=>'<div class="changeFrame" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><button type="button" style="top:'+top+'px;left:'+left+'px" aria-label="批注 '+n+' '+type+'，'+text+'" data-tip="'+type+' · '+text+'">'+n+'</button></div>').join('')+'<div id="markTip" role="tooltip" hidden></div>'
+}
+function showMark(e){
+ const b=e.target.closest('[data-tip]');if(!b)return;
+ const tip=$('#markTip'),base=layer.getBoundingClientRect(),r=b.getBoundingClientRect();
+ tip.textContent=b.dataset.tip;tip.hidden=false;
+ tip.style.left=Math.max(4,Math.min(r.left-base.left+20,base.width-tip.offsetWidth-6))+'px';
+ tip.style.top=(r.bottom+tip.offsetHeight+8<base.bottom?r.bottom-base.top+4:r.top-base.top-tip.offsetHeight-4)+'px'
+}
+for(const event of ['pointerover','focusin','click'])layer.addEventListener(event,showMark);
+for(const event of ['pointerout','focusout'])layer.addEventListener(event,()=>{if($('#markTip'))$('#markTip').hidden=true});
+switcher.onclick=()=>{
+ layer.hidden=!layer.hidden;switcher.setAttribute('aria-pressed',String(!layer.hidden));
+ switcher.querySelector('span').textContent=layer.hidden?'显示批注':'隐藏批注';
+ if(layer.hidden){markLayout='';layer.replaceChildren()}else scheduleMarks()
+};
+const markObserver=new MutationObserver(scheduleMarks);
+for(const el of [app,modal])markObserver.observe(el,{childList:true,attributes:true,attributeFilter:['open','hidden','class'],subtree:true});
+const markSize=new ResizeObserver(scheduleMarks);
+for(const el of [app,modal,$('#preview')])markSize.observe(el);
+document.addEventListener('scroll',scheduleMarks,true);
+window.addEventListener('resize',scheduleMarks);
+document.fonts.ready.then(scheduleMarks);
+scheduleMarks();
+
 go(0);paintNotes()
 </script></body></html>
 
