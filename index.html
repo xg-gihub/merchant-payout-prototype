@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>店铺信息 - 雕马商家管理系统</title>
+  <title>商家收款与提现 · 双端原型及备注说明</title>
   <style>
     :root {
       --ds-primary:#376FE6;--ds-primary-hover:#2F64D8;--ds-primary-active:#2859C5;--ds-primary-action:#376FE6;--ds-primary-text:#2F64D8;--ds-primary-soft:#F3F7FF;
@@ -97,8 +97,8 @@ input:not([type=checkbox]),select,.pick{height:36px;background:white;border:1px 
 .balance{background:#f8f9fb;padding:18px 20px}.balance .row{gap:30px;margin:18px 0}.balance b{display:block;font-size:22px;margin-top:6px}.balance label{border-left:3px solid #52c962;padding-left:8px}.scroll{overflow:auto;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:13px;text-align:center}th,td{border:1px solid #dfe6f0;padding:12px 9px;white-space:nowrap}th{background:#f4f7fb}tbody tr:nth-child(even){background:#fafbfd}tbody tr:hover{background:#f5faff}.detail{text-align:left;font-size:14px}.detail th{width:17%;color:#637187;font-weight:400}.detail td{width:33%;white-space:normal;overflow-wrap:anywhere}.detail td,.detail th{padding:15px}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#f4f7fb;border:1px solid #e2e8f0;padding:20px;margin-bottom:20px}.steps{display:flex;justify-content:space-between;max-width:660px;margin:10px auto 32px;position:relative}.steps:before{content:'';position:absolute;top:15px;height:1px;background:#d8e1ed;left:8%;right:8%}.steps div{text-align:center;z-index:1;color:#8b98a9}.steps b{display:block;border:1px solid #cdd7e4;background:white;border-radius:50%;width:31px;line-height:29px;margin:0 auto 7px}.steps .on,.green{color:#27a94b}.steps .on b{color:white;background:#4ec563;border-color:#4ec563}.amount{position:relative}.amount button{position:absolute;right:12px;top:7px}.amount input{padding-right:90px!important}.money{font-size:20px;font-weight:bold}.pick{flex:1}.pick.on{border-color:#4fc45a;color:#26a249;background:#f2fcf4}.pick:disabled{opacity:1;color:#78869b}.summary{margin:16px 0;display:grid;grid-template-columns:105px 1fr;gap:12px;overflow-wrap:anywhere}
 dialog{width:470px;border:none;padding:24px;border-radius:7px;color:inherit;box-shadow:0 14px 50px #15243b24}dialog::backdrop{background:#13203965}dialog .acts{margin-top:24px}#toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#25344a;color:white;z-index:100;padding:10px 18px;border-radius:5px;box-shadow:0 5px 15px #15243b21}#toast:empty{display:none}
-@media(max-width:1410px){.web-d#app{--side:176px}.profile{grid-template-columns:135px minmax(0,1fr);gap:14px}.pane,.box{padding:16px}.topbar span{padding:0 14px}.logo{font-size:14px;padding-left:12px}.balance .row{gap:18px}}
-@media(max-width:1120px){.profile,.split{grid-template-columns:1fr}.anchors{display:flex;position:static}.topbar span:nth-of-type(n+4){display:none}.pairs{grid-template-columns:105px 1fr}.anchors button{text-align:center}.web-d#app{--side:165px}}
+@container preview (max-width:1410px){.web-d#app{--side:176px}.profile{grid-template-columns:135px minmax(0,1fr);gap:14px}.pane,.box{padding:16px}.topbar span{padding:0 14px}.logo{font-size:14px;padding-left:12px}.balance .row{gap:18px}}
+@container preview (max-width:1120px){.profile,.split{grid-template-columns:1fr}.anchors{display:flex;position:static}.topbar span:nth-of-type(n+4){display:none}.pairs{grid-template-columns:105px 1fr}.anchors button{text-align:center}.web-d#app{--side:165px}}
 .records th:last-child,.records td:last-child{position:sticky;right:0;background:white;box-shadow:-2px 0 4px #1a38450b}.records th:last-child{background:#f4f7fb}.records td,.records th{padding:10px 7px}.records td:nth-child(5){max-width:150px;white-space:normal;overflow-wrap:anywhere}
 </style>
 <style>
@@ -132,13 +132,13 @@ dialog{width:470px;border:none;padding:24px;border-radius:7px;color:inherit;box-
 #app[data-view="3"] .tabs{gap:40px;margin-bottom:34px}#app[data-view="3"] .tabs button{padding-bottom:8px}
 #app[data-view="4"] .box{min-height:calc(100vh - 140px);border:0}
 #app[data-view="4"] .scroll{margin:0}.detail td,.detail th{padding:9px 10px;height:42px}.detail th{width:18%;background:#fafafa;color:#8793a5}.detail td:nth-child(2){width:23%}.detail td:last-child{width:41%}
-@media(max-width:1450px){#app.web-d:not(.editing,.slim){--side:185px}#app .logo{padding-left:12px;width:202px}.sideitem,.group{height:40px}.filters label:first-child{margin-left:0}.filters{column-gap:24px}.amounts label{font-size:13px}.balance .amounts b{font-size:19px}}
+@container preview (max-width:1450px){#app.web-d:not(.editing,.slim){--side:185px}#app .logo{padding-left:12px;width:202px}.sideitem,.group{height:40px}.filters label:first-child{margin-left:0}.filters{column-gap:24px}.amounts label{font-size:13px}.balance .amounts b{font-size:19px}}
 </style><style>
 .managed{margin:22px 0 24px}.managed .scroll{margin-top:10px}.managed table{font-size:14px;text-align:left;table-layout:fixed}.managed td,.managed th{padding:11px 12px;white-space:normal;overflow-wrap:anywhere}.editing .managed :is(th,td):last-child{width:72px;text-align:center}.managed .line{height:32px;min-height:32px}.noacct{padding:22px;text-align:center;color:#8793a6;border:1px solid #dfe6f0;border-top:0}
 dialog.binding{width:min(800px,95vw);padding:20px 26px 26px;max-height:92vh;overflow:auto}
 .binding form{margin-top:30px}.binding .formrow{grid-template-columns:158px minmax(0,1fr);margin:20px 0}.binding .label{text-align:left}.binding .row label{white-space:nowrap}
 .binding input[type=radio]{width:auto;height:auto;accent-color:#42b652}.binding #sms{flex:1}.binding #sms+button{height:36px;min-width:118px}.smsnote{margin-left:174px;color:#657182;font-size:13px}.closeBtn{font-size:22px;color:#8894a4}#codeView{color:#258446;margin-top:6px}.binding .acts .link{margin-right:auto}.binding h2{font-weight:500;font-size:19px}
-@media(max-width:1260px){#app .topbar span:nth-of-type(n+6){display:none}}
+@container preview (max-width:1260px){#app .topbar span:nth-of-type(n+6){display:none}}
 </style><style>.records tbody tr td:last-child{background:#fff}.records tbody tr:nth-child(even) td:last-child{background:#fafafa}.records thead tr th:last-child{background:#f4f7fb}</style><style>
 #app .topbar .switcher{color:#fff;border:1px solid #737373;padding:3px 10px;border-radius:4px}
 #app.ops .opNav button{padding:0 17px;height:64px;margin-right:0;font-size:14px;position:relative}
@@ -148,15 +148,70 @@ dialog.binding{width:min(800px,95vw);padding:20px 26px 26px;max-height:92vh;over
 .opFilters input,.opFilters select{width:100%;font-weight:400}.opDates{display:flex;align-items:center;border:1px solid #d6dfeb;background:white;border-radius:3px;font-weight:400;font-size:12px}.opDates input[type=date]{border:none;padding:0 4px;height:34px;font-size:12px}
 .opTabs{gap:42px;margin:28px 0 14px}.opTabs button{position:relative;padding-bottom:8px}.opTabs sup{position:absolute;top:-10px;right:-16px;background:#ff626b;color:white;font-size:11px;border-radius:9px;padding:0 5px}
 .opTable{table-layout:fixed;font-size:14px;min-width:860px}.opTable td,.opTable th{overflow-wrap:anywhere;white-space:normal;padding:11px 10px}.opTable td{height:64px}.opTable.payTable{min-width:1540px;text-align:left}.payTable :is(th,td):first-child{width:48px;text-align:center}.payTable :is(th,td):last-child{position:sticky;right:0;background:white;box-shadow:-2px 0 6px #142b440d;text-align:center;width:86px}.payTable th:last-child{background:#f4f7fb}.ops .pagination{margin-top:22px}.ops .profile{padding:18px 0}.ops .opRead .val{background:#f5f7fa;border:1px solid #dce4ed;padding:6px 10px;border-radius:3px}.opDialog{width:min(800px,94vw);max-height:92vh;overflow:auto}.opDialog .formrow{grid-template-columns:130px minmax(0,1fr);margin:16px 0}.opDialog .label{text-align:left}.opDialog .acts{justify-content:center}.opDialog input[type=radio]{width:auto;height:auto;accent-color:#4ec55b}.opDialog textarea{font:inherit;min-height:76px;padding:10px;border:1px solid #d6dfeb}.opDialog .opTable{min-width:0;font-size:13px}.opDialog form{margin-top:20px}
-@media(max-width:1650px){.opFilters{grid-template-columns:repeat(3,minmax(0,1fr))}.opDates{grid-column:auto}.opFilters>div:not(.acts),.opFilters>label{grid-template-columns:102px minmax(0,1fr);gap:6px}}
-@media(max-width:1390px){.opFilters{grid-template-columns:repeat(2,minmax(0,1fr))}#app:not(.ops) .topbar span:nth-of-type(n+6){display:none}}
+@container preview (max-width:1650px){.opFilters{grid-template-columns:repeat(3,minmax(0,1fr))}.opDates{grid-column:auto}.opFilters>div:not(.acts),.opFilters>label{grid-template-columns:102px minmax(0,1fr);gap:6px}}
+@container preview (max-width:1390px){.opFilters{grid-template-columns:repeat(2,minmax(0,1fr))}#app:not(.ops) .topbar span:nth-of-type(n+6){display:none}}
 </style><style>
 .shopDecision{background:#f4f7fb;border:1px solid #e2e9f2;padding:24px 20px;border-radius:4px;margin-top:20px}
 .shopDecision .row{gap:28px}.shopDecision label{cursor:pointer}.shopDecision input[type=radio]{width:auto;height:auto;vertical-align:middle;accent-color:#52c45d}
 .shopDecision .acts{justify-content:center;margin-top:28px}.shopDecision textarea{font:inherit;display:block;width:100%;padding:10px;margin-top:16px;border:1px solid #d6dfeb;min-height:72px;resize:vertical}
+</style><style>
+body{--rail:90px;--notes:clamp(305px,22vw,378px);display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--notes);height:100dvh}
+body.folded{--notes:42px}
+#preview{position:relative;min-width:0;container:preview / inline-size;overflow:hidden}
+#rail{display:flex;flex-direction:column;align-items:stretch;background:#152338;color:#bdcadd;gap:10px;padding:0 7px}
+#rail .railCaption{height:64px;display:grid;place-items:center;border-bottom:1px solid #324055;color:#e7edf5;font-weight:600;letter-spacing:1px;margin-bottom:8px}
+#rail button{display:grid;justify-items:center;gap:7px;font-size:13px;line-height:1.5;border-radius:7px;padding:14px 0;position:relative}
+#rail svg,.noteBar svg,#reopen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#rail button:hover{background:#253951;color:white}
+#rail button[aria-pressed=true]{background:#284361;color:#fff}
+#rail button[aria-pressed=true]:before{content:'';position:absolute;left:-7px;top:17px;bottom:17px;width:3px;border-radius:0 3px 3px 0;background:#62cba3}
+#rail button[aria-pressed=true] svg{color:#75e0b9}
+#remarks{background:#fff;min-width:0;border-left:1px solid #dce3eb;display:flex;flex-direction:column;height:100vh;overflow:hidden;color:#26364c}
+.noteBar{height:64px;flex:none;display:flex;align-items:center;gap:9px;border-bottom:1px solid #e7ecf2;padding:0 19px;font-size:16px;font-weight:600}
+.noteBar>svg{color:#21846a;width:20px}.noteBar button{display:grid;place-items:center;margin-left:auto;width:30px;height:30px;color:#58708a;border-radius:4px}
+.noteBar button:hover,#reopen:hover{background:#edf5f4;color:#167355}
+.noteBar button svg,#reopen svg{width:18px;height:18px}
+#reopen{display:none}.folded #reopen{display:flex;align-items:center;gap:14px;flex-direction:column;padding-top:22px;flex:1;color:#46607a;font-weight:500}.folded #reopen span{writing-mode:vertical-rl;letter-spacing:3px}
+.folded .noteBar,.folded #noteContent{display:none}
+#noteContent{padding:21px 20px;overflow:auto;scrollbar-width:thin}.notePath{font-size:12px;color:#71819a;margin-bottom:4px}
+#noteContent h2{font-size:19px;line-height:1.6}.noteEntry{padding:19px 0 18px;border-bottom:1px solid #e8edf3}.noteEntry:last-child{border-bottom:none}
+.noteEntry header{display:flex;align-items:center;gap:8px;font-size:14px}.noteEntry p{line-height:1.85;font-size:14px;color:#4f6076;margin-top:9px;overflow-wrap:anywhere}
+.noteType{padding:1px 6px;border-radius:3px;font-size:12px;color:#21775b;background:#e9f7f1;white-space:nowrap}
+.noteType[data-kind="调整"]{background:#eaf3ff;color:#225eae}.noteType[data-kind="联动"]{background:#f1effc;color:#6750ad}.noteType[data-kind="待确认"],.noteType[data-kind="校验"]{background:#fff3df;color:#96590b}
+.locateNote{margin-left:auto;display:grid;place-items:center;min-width:24px;height:24px;border-radius:4px;color:#7186a2}.locateNote:hover{background:#eaf3ff;color:#225eae}
+.spotlight{outline:2px solid #219e76!important;outline-offset:-2px}
+#preview:has(dialog[open]):before{content:'';position:absolute;inset:0;z-index:150;background:#12263f62}
+#preview dialog[open]{position:absolute;inset:0;margin:auto;z-index:160;max-width:96%;max-height:94%}
+#preview #toast{z-index:180;position:absolute;max-width:95%;pointer-events:none}
+@container preview (max-width:1150px){
+#app.web-d:not(.editing,.slim){--side:151px}#app .topbar span:nth-of-type(n+4){display:none}
+#app .profile{grid-template-columns:1fr}#app .anchors{display:flex;position:static}#app .anchors button{text-align:center}
+#app .accounts{grid-template-columns:repeat(2,minmax(0,1fr))}#app .balance{padding:12px}#app .balance b{font-size:16px}
+#app .amounts label{font-size:12px;padding-left:4px}#app .pairs{grid-template-columns:100px 1fr 108px 1fr}
+#app .topbar button{margin-right:12px}.ops .opFilters{grid-template-columns:1fr 1fr;gap:16px 12px}.opFilters>div:not(.acts){grid-column:1/-1;max-width:460px}
+.ops .opTabs{gap:22px;flex-wrap:wrap}.ops .opNav{gap:4px;white-space:nowrap}#app.ops .opNav button{padding:0 12px}
+#app .sideitem{padding-left:26px}#app .managed table{min-width:565px}.ops .opTable{min-width:860px}.ops .payTable{min-width:1510px}
+}
+@container preview (max-width:920px){
+#app .topbar span:nth-of-type(n+2){display:none}#app .accounts,#app .opFilters{grid-template-columns:1fr}#app .pairs{grid-template-columns:100px 1fr}
+#app .topbar .right{white-space:nowrap;font-size:12px}#app .topbar .logo{width:178px;font-size:13px}
+}
+@media(max-width:1200px){body{--rail:76px;--notes:280px}#noteContent{padding:16px}}
+@media(max-width:1010px){#preview{overflow:auto}#app{min-width:740px!important}body:not(.folded){--notes:265px}}
+.ops .opTable:not(.payTable) tr>:last-child{position:sticky;right:0;background:white;box-shadow:-2px 0 5px #1928410a}
+.ops .opTable:not(.payTable) thead tr>:last-child{background:#f4f7fb}
+@container preview (max-width:1150px){#app.ops .sideitem{padding:0 6px 0 14px;font-size:13px}}
 </style></head><body>
+<nav id="rail" aria-label="后台切换"><div class="railCaption">原型预览</div>
+<button id="merchantSide" aria-pressed="true" onclick="chooseSide(false)"><svg viewBox="0 0 24 24"><path d="M3 10l2-7h14l2 7a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M5 13v8h14v-8M10 21v-5h4v5"/></svg>商家后台</button>
+<button id="opsSide" aria-pressed="false" onclick="chooseSide(true)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>运营后台</button></nav>
+<div id="preview">
 <div id="app" class="web-d" data-web-app data-proto-app data-proto-platform="web" data-shell-version="web-d-3.0.0" data-style-id="web-d" data-style="web-d" data-design-system="web-d-v3" data-nav-depth-capacity="4"></div>
 <dialog id="modal" data-ant-component="Modal"></dialog><div id="toast" role="status"></div>
+</div><aside id="remarks" aria-label="备注说明">
+<header class="noteBar"><svg viewBox="0 0 24 24"><path d="M5 3h14v13l-5 5H5z M14 21v-5h5 M9 8h6 M9 12h5"/></svg>备注说明<button aria-label="收起备注说明" title="收起备注说明" onclick="foldNotes(true)"><svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button></header>
+<div id="noteContent" aria-live="polite"></div>
+<button id="reopen" aria-label="展开备注说明" onclick="foldNotes(false)"><svg viewBox="0 0 24 24"><path d="M19 5l-7 7 7 7M12 5l-7 7 7 7"/></svg><span>备注说明</span></button></aside>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),individual=location.hash==='#personal-demo',co=individual?'星屿数码经营部':'星屿数码科技有限公司',names=['雕马快租','雕马闪租'],types=['支付宝','银行卡'],titles=['店铺信息','财务概览','提现','提现记录','提现记录详情'],parts=['店铺信息','收款信息','企业信息','门店信息'];
@@ -167,10 +222,10 @@ let page=0,biz=0,kind=0,selected=-1,acct=[[{no:'paydemo@example.com',name:co},{n
 const past={nature:'对公账户',name:co,no:'0000000000006328',bank:'招商银行',branch:'深圳科技园支行'};
 for(let i=0;i<18;i++){let k=i%3===1?1:0,s=['打款成功','打款成功','审核不通过','取消申请','打款成功','打款失败'][i%6],date='2026-12-'+pad(20-i),ok=s==='打款成功';rows.push({id:'W2612'+pad(20-i)+'1042160'+pad(i),b:i<12?0:1,k,a:{...(k?past:acct[0][0])},time:date+' 10:42:16',sum:[44641,73378,30000,50000,86000][i%5],status:s,at:ok?date+' 16:28:05':'—',serial:ok?(k?'BK':'AL')+'202612'+pad(20-i)+'0006021':'—',note:s==='审核不通过'?'户名不符':s==='打款失败'?'收款账户异常':'—'})}
 function toast(t){clearTimeout(timer);$('#toast').textContent=t;timer=setTimeout(()=>$('#toast').textContent='',2600)}
-function popup(title,body,yes,fn){modal.innerHTML='<h2>'+title+'</h2>'+body+'<div class="acts">'+btn('取消','modal.close()','btn')+'<button class="btn primary" id="confirm">'+yes+'</button></div>';$('#confirm').onclick=()=>{modal.close();fn()};modal.showModal()}
+function popup(title,body,yes,fn){modal.innerHTML='<h2>'+title+'</h2>'+body+'<div class="acts">'+btn('取消','modal.close()','btn')+'<button class="btn primary" id="confirm">'+yes+'</button></div>';$('#confirm').onclick=()=>{modal.close();fn()};modal.show()}
 function reset(){popup('重置演示','<p class="hint">本次填写的收款资料和模拟提现申请将被清除。</p>','重置',()=>location.reload())}
 function group(title,path,items){return '<div><button class="group" aria-expanded="true" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden;this.setAttribute(\'aria-expanded\',!this.nextElementSibling.hidden)">'+icon(path)+title+'<span class="right">⌃</span></button><div>'+items.map(i=>typeof i==='number'?btn(titles[i],'go('+i+')','sideitem '+((page===2?1:page===4?3:page)===i?'on':'')):'<div class="sideitem" style="pointer-events:none">'+i+'</div>').join('')+'</div></div>'}
-function go(p,id){page=p;if(p===4)returnId=id;app.dataset.view=p;app.className='web-d'+(slim?' slim':'');app.innerHTML=`<header class="topbar" data-shell-region="topbar"><div class="logo"><b style="color:#52cd60;display:grid;place-items:center;width:29px;height:29px;background:#333;border-radius:5px">${icon('M4 12V5l5 4h6l5-4v7l-3 7H7z M9 13h.1 M15 13h.1 M10 16h4')}</b>雕马商家管理系统</div><span>店铺</span><span>商城</span><span>CRM</span><span>商学院</span><span>工单</span><span>活动广场</span><span>自营店铺</span><div class="right">${btn('运营后台','switchOps()','switcher')}${btn('重置演示','reset()','')}${btn(individual?'个体户（对私演示） ▾':'企业演示 ▾','scenario()','')}星屿数码旗舰店</div></header>
+function go(p,id){page=p;if(p===4)returnId=id;app.dataset.view=p;app.className='web-d'+(slim?' slim':'');app.innerHTML=`<header class="topbar" data-shell-region="topbar"><div class="logo"><b style="color:#52cd60;display:grid;place-items:center;width:29px;height:29px;background:#333;border-radius:5px">${icon('M4 12V5l5 4h6l5-4v7l-3 7H7z M9 13h.1 M15 13h.1 M10 16h4')}</b>雕马商家管理系统</div><span>店铺</span><span>商城</span><span>CRM</span><span>商学院</span><span>工单</span><span>活动广场</span><span>自营店铺</span><div class="right">${btn('重置演示','reset()','')}${btn(individual?'个体户（对私演示） ▾':'企业演示 ▾','scenario()','')}星屿数码旗舰店</div></header>
 <aside class="sider" data-shell-region="sider"><nav class="app-menu" data-ant-component="Menu">${group('数据','M12 2v10h10A10 10 0 1 1 12 2z M16 2v6h6z',['概况'])+group('账单管理','M5 3h10l4 4v14H5z M9 11h6 M9 15h5',[1,'租赁账单','违约账单','账单结算','收支明细',3,'押金明细','服务费开票','开票数据'])+group('店铺营销','M3 8h18v12H3z M9 8V5h6v3 M7 8v12 M17 8v12',['店铺优惠券'])+group('店铺管理','M3 10l2-6h14l2 6-3 3-3-3-3 3-3-3-3 3z M5 13v7h14v-7',[0,'店铺设置','关联店铺','banner管理'])}</nav></aside>
 <nav class="system-tabs" data-shell-region="system-tabs">${btn('☰','slim=!slim;app.classList.toggle(\'slim\')','')} ${p?'账单管理':'店铺管理'} <span class="muted">/</span> ${p===4?btn('提现记录','go(3)')+' / ':''}<span class="muted">${titles[p]}</span>${p===4?'':'<span class="right muted">模拟数据 · 请勿输入真实账户</span>'}</nav><main class="workspace" data-shell-region="workspace" data-page-scroll-owner><div id="content"></div></main>`;
 $('#content').innerHTML=[shop,overview,withdraw,records,detail][p](id);if(p===3)list();if(p){let groups=document.querySelectorAll('.group');groups[0].click();groups[2].click();if(p>=3)groups[3].click()}if(p===2)channel(kind);if(!p){$('.sider').scrollTop=100;anchors();}}
@@ -206,7 +261,7 @@ channelId=k;editingIndex=i;
 let a=acct[k][i]||{},title=(i<0?'添加':'修改')+(k?'银行收款账户':'支付宝账户');
 modal.classList.add('binding');modal.innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('×','modal.close()','closeBtn')+'</div><form autocomplete="off" onsubmit="event.preventDefault();commitAccount()">'+(k?field('银行账户类型',individual?'<div class="row"><label><input type="radio" name="nature" value="对公账户" checked> 对公账户</label><label><input type="radio" name="nature" value="对私账户"> 对私账户</label></div>':'<span>对公账户</span>'):'')+'<div id="inputs"></div>'+field('短信验证码','<div class="row"><input id="sms" aria-label="短信验证码" placeholder="请输入短信验证码" inputmode="numeric" maxlength="6">'+btn('获取验证码','sendCode()','btn primary')+'</div>')+'<div class="smsnote">请使用'+(individual?'经营者':'法人')+'手机号 '+(individual?'139****0002':'138****0001')+' 接收的验证码完成验证。<div id="codeView" role="status"></div></div><div class="acts">'+btn('填入模拟资料','sample()')+btn('取消','modal.close()','btn')+'<button class="btn primary" type="submit">确认</button></div></form>';
 if(k&&individual){modal.querySelectorAll('[name=nature]').forEach(el=>{el.checked=el.value===(a.nature||'对公账户');el.onchange=()=>{invalidate();inputs(nature()===a.nature?a:{})}})}
-inputs(a);modal.showModal();refreshCode();tick=setInterval(refreshCode,500)}
+inputs(a);modal.show();refreshCode();tick=setInterval(refreshCode,500)}
 function nature(){return modal.querySelector('[name=nature]:checked')?.value||'对公账户'}
 function inputs(a){
 let priv=nature()==='对私账户',k=channelId;
@@ -313,7 +368,7 @@ function opsShell(body,title=''){
 const pay=opMode==='pay',area=pay?'账单管理':'商家管理',label=opGroup();
 app.dataset.view='ops';app.className='web-d ops'+(slim?' slim':'');
 let items=pay?['租赁账单','违约账单','账单结算','收支明细','提现记录','交易明细','资金统计','押金明细','核销管理','待生成账单管理','服务费开票管理','转线下付款管理','退款列表','抖音支付退款','美团支付退款','支付宝转账退款']:['商家列表','商家审核','店铺风控规则审核','店铺公告审核','店铺banner审核','商家违规列表','惩罚规则原因'];
-app.innerHTML='<header class="topbar"><div class="logo"><b style="color:#55cf61">'+icon('M4 12V5l5 4h6l5-4v7l-3 7H7z M9 13h.1 M15 13h.1 M10 16h4')+'</b>运营后台管理系统</div><div class="row opNav">运营　　 商城　'+btn('资产',"openOps(\'pay\')",pay?'current':'')+btn('CRM',"openOps(\'crm\')",pay?'':'current')+'分销　　 商学院　　 工单</div><div class="right">'+btn('切换至商家后台','merchantAgain()','')+'admin　⌄</div></header>'+
+app.innerHTML='<header class="topbar"><div class="logo"><b style="color:#55cf61">'+icon('M4 12V5l5 4h6l5-4v7l-3 7H7z M9 13h.1 M15 13h.1 M10 16h4')+'</b>运营后台管理系统</div><div class="row opNav">运营　　 商城　'+btn('资产',"openOps(\'pay\')",pay?'current':'')+btn('CRM',"openOps(\'crm\')",pay?'':'current')+'分销　　 商学院　　 工单</div><div class="right">admin　⌄</div></header>'+
 '<aside class="sider"><button class="group" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">'+icon('M4 3h12l4 4v14H4z M8 11h8 M8 15h8')+area+'<small class="right">⌃</small></button><div>'+items.map(x=>['商家列表','商家审核','提现记录'].includes(x)?btn(x,"openOps(\'"+(x==='商家列表'?'stores':pay?'pay':'crm')+"\')",'sideitem '+(x===label?'on':'')):'<div class="sideitem">'+x+'</div>').join('')+'</div></aside>'+
 '<nav class="system-tabs">'+btn('☰',"slim=!slim;app.classList.toggle(\'slim\')",'')+area+'　/　'+(title?btn(label,'showOps()')+'　/　'+title:label)+'<small class="right">模拟数据</small></nav><main class="workspace"><div class="box opBox">'+body+'</div></main>'}
 function opField(l,key,opts){
@@ -400,8 +455,392 @@ x.status=pass?'审核通过':'审核不通过';x.checked=now();
 if(!pass){x.note=why;if(x.new){locked[x.b]-=x.sum;bal[x.b]+=x.sum}}
 }
 modal.close();showOps();toast((batch?set.length+' 笔':'')+(pass?'审核通过':'审核不通过'))};
-modal.showModal()}
+modal.show()}
 
-go(0)
+const notes={
+ "shop": [
+  "店铺信息",
+  "店铺管理",
+  [
+   "新增",
+   "收款账户列表",
+   "「02 收款信息」按支付宝、银行分组，逐行展示已生效的账户。账号脱敏，未绑定的渠道显示空状态。",
+   "#part1"
+  ],
+  [
+   "调整",
+   "统一维护入口",
+   "点击右上角「修改资料」添加或修改账户。店铺查看页只展示资料，保留原发票类型。",
+   ".box .link"
+  ],
+  [
+   "联动",
+   "审核后更新",
+   "提交后仍展示原有效账户。审核通过才替换，驳回时可查看原因并重新修改。",
+   "#part1"
+  ]
+ ],
+ "edit": [
+  "修改资料",
+  "店铺管理",
+  [
+   "新增",
+   "按渠道维护多个账户",
+   "点击对应列表的「添加」或行内「修改」。支付宝和银行账户分别管理，同一渠道不能重复添加相同账号。",
+   "#part1"
+  ],
+  [
+   "调整",
+   "验证码通过后暂存",
+   "弹窗确认仅保存本次编辑。点击页面底部「提交审核」，运营端才会收到资料修改申请。",
+   ".foot"
+  ],
+  [
+   "联动",
+   "待审与重新提交",
+   "审核中不能继续改号。驳回后按原因修正，再次提交。原有效账户仍可用于提现。",
+   "#part1"
+  ],
+  [
+   "联动",
+   "从提现返回",
+   "从提现页进入时，返回后保留资金账户、收款渠道和金额。已修改的选中账号需要重新选择。",
+   ".edit>button"
+  ]
+ ],
+ "ali": [
+  "支付宝收款账户",
+  "账户维护",
+  [
+   "调整",
+   "支付宝绑定入口",
+   "原提现页的绑定操作移至「修改资料」。填写支付宝账号和实名名称，账号支持手机号或邮箱，只输入一次。",
+   "#inputs"
+  ],
+  [
+   "校验",
+   "提交前验证",
+   "演示中实名名称须与当前主体一致。账号重复或格式不符时提示修正，不保存本次修改。",
+   "#acctNo"
+  ]
+ ],
+ "bank": [
+  "银行收款账户",
+  "账户维护",
+  [
+   "新增",
+   "银行账户类型",
+   "企业固定为对公账户，户名取入驻主体名称。个体户演示场景可选对私账户，持卡人取经营者姓名，均不可手填。",
+   ".binding .formrow"
+  ],
+  [
+   "新增",
+   "开户信息",
+   "银行账号、开户银行和开户支行必填。银行账号只输入一次，保留开头的零。演示接受 8 至 32 位数字。",
+   "#inputs"
+  ],
+  [
+   "待确认",
+   "对私收款范围",
+   "仅模拟个体工商户经营者本人收款，实际准入与账户归属核验方式待财务、风控确认。"
+  ]
+ ],
+ "overview": [
+  "财务概览",
+  "账单管理",
+  [
+   "联动",
+   "提现入口",
+   "从快租或闪租的「提现」进入同一收款账户选择流程。资金归属由入口确定，不在提现页切换平台。",
+   ".accounts"
+  ],
+  [
+   "联动",
+   "审核结果与可用资金",
+   "模拟提交提现后占用对应平台的可用资金。驳回后释放本次冻结金额，另一平台余额不变。",
+   ".amounts"
+  ]
+ ],
+ "withdraw": [
+  "提现申请",
+  "账单管理",
+  [
+   "调整",
+   "收款信息管理",
+   "提现说明中的链接直达「修改资料」。没有可用账户时可点击「前往绑定」，提交提现按钮禁用。",
+   ".hint"
+  ],
+  [
+   "新增",
+   "按渠道选择账号",
+   "切换支付宝或银行卡会清空原选择。下拉框仅列出该渠道已通过审核的完整账号，不能手动输入。",
+   "#recipient"
+  ],
+  [
+   "联动",
+   "核对收款信息",
+   "选择后带出户名。银行卡另展示对公或对私、开户银行和支行，这些字段在提现页只读。",
+   "#who"
+  ],
+  [
+   "校验",
+   "提交时留存账户",
+   "确认后将所选账户与本次提现单关联。后续修改收款资料不会覆盖已提交的申请。",
+   ".formrow .primary"
+  ]
+ ],
+ "confirm": [
+  "确认提现申请",
+  "账单管理",
+  [
+   "新增",
+   "核对收款对象",
+   "按所选渠道展示脱敏账号和户名。银行卡同时展示账户类型及开户行信息。",
+   ".summary"
+  ],
+  [
+   "联动",
+   "生成待审核记录",
+   "确认后进入提现详情，运营后台可在「资产 → 提现记录」审核该笔申请。",
+   "#confirm"
+  ]
+ ],
+ "records": [
+  "提现记录",
+  "账单管理",
+  [
+   "新增",
+   "收款渠道筛选",
+   "支持按支付宝、银行卡筛选，可与提现状态、申请时间及平台页签组合使用。",
+   "#type"
+  ],
+  [
+   "调整",
+   "统一收款字段",
+   "列表按收款渠道、收款账号、收款户名和交易流水号展示。银行卡不在渠道列区分对公、对私。",
+   ".records"
+  ],
+  [
+   "联动",
+   "查看审核结果",
+   "运营审核后更新对应单据状态。不通过原因显示在备注中，点击「查看」核对申请时的资料。",
+   ".records"
+  ]
+ ],
+ "detail": [
+  "提现记录详情",
+  "账单管理",
+  [
+   "新增",
+   "分渠道展示",
+   "支付宝展示账号、实名和支付宝流水号。银行卡增加账户类型、开户银行、开户支行及银行流水号。",
+   ".detail"
+  ],
+  [
+   "联动",
+   "历史信息留存",
+   "详情读取提交时的账户资料。后续修改账号或户名，不会回写本单。",
+   ".detail"
+  ]
+ ],
+ "crm": [
+  "商家审核",
+  "CRM",
+  [
+   "联动",
+   "接收收款资料申请",
+   "商家在修改资料页提交后，生成「资料修改」记录，进入「审核中」。可按商家 ID 或审核类型查找。",
+   ".opFilters"
+  ],
+  [
+   "调整",
+   "查看提交内容",
+   "点击「审核」进入商家审核详情，定位到「02 收款信息」。已处理记录仅可查看。",
+   ".opTable"
+  ]
+ ],
+ "stores": [
+  "商家列表",
+  "CRM",
+  [
+   "新增",
+   "收款资料状态",
+   "列表展示商家的资料审核状态，点击「查看」核对店铺当前有效资料。",
+   ".opTable"
+  ],
+  [
+   "联动",
+   "生效范围",
+   "审核中的新资料不替换原账户。需要查看本次申请时，请进入「商家审核」。",
+   ".opTable"
+  ]
+ ],
+ "storeView": [
+  "商家详情",
+  "CRM",
+  [
+   "新增",
+   "查看有效收款资料",
+   "在「02 收款信息」分别查看支付宝和银行账户。银行账户展示账户性质、户名、账号、开户银行及支行。",
+   "#part1"
+  ],
+  [
+   "联动",
+   "只读查看",
+   "这里展示生效版本。运营人员不能代替商家添加或修改账户。",
+   "#part1"
+  ]
+ ],
+ "review": [
+  "商家审核详情",
+  "CRM",
+  [
+   "调整",
+   "核对本次提交",
+   "支付宝和银行账户分别列出本次提交的内容，不显示变更标记或修改前的明细。",
+   "#part1"
+  ],
+  [
+   "调整",
+   "整份资料一次审核",
+   "在门店信息下方选择「通过」或「不通过」，点击「提交审核」直接提交，无二次弹窗。不通过原因选填。",
+   "#shopDecision"
+  ],
+  [
+   "联动",
+   "审核生效",
+   "通过后更新店铺和提现可选账户。不通过保留原资料，商家可修正并重新提交。",
+   "#part1"
+  ]
+ ],
+ "pay": [
+  "提现记录",
+  "资产",
+  [
+   "调整",
+   "按渠道查询",
+   "增加收款渠道和提现单号筛选，交易流水号兼容支付宝和银行。列表账号脱敏，导出增加银行账户类型、开户银行及支行。",
+   ".opFilters"
+  ],
+  [
+   "新增",
+   "分渠道核对",
+   "点击「查看」核对提现时的收款账户。待审核记录可直接打开审核弹窗。",
+   ".payTable"
+  ],
+  [
+   "调整",
+   "批量审核",
+   "仅可勾选当前页待审核记录。选择后显示笔数与合计金额，切换筛选或分页清空选择。",
+   "#picked"
+  ]
+ ],
+ "payDetail": [
+  "提现记录详情",
+  "资产",
+  [
+   "新增",
+   "按渠道核对账户",
+   "展示该单的完整收款账号、户名和收款渠道。银行转账另列账户性质、开户银行和支行。",
+   ".detail"
+  ],
+  [
+   "联动",
+   "审核与流水",
+   "待审核单可在详情页审核。审核结果与付款结果分开记录，审核通过不自动生成到账时间和流水号。",
+   ".detail"
+  ]
+ ],
+ "single": [
+  "提现审核",
+  "资产",
+  [
+   "调整",
+   "收款信息只读",
+   "核对本次申请的商家、单号、收款渠道、账号与户名。银行卡另列对公或对私及开户网点。",
+   "#decision"
+  ],
+  [
+   "校验",
+   "审核结论",
+   "选择通过或不通过后保存。不通过必须填写原因，商家可在提现记录中查看。通过仅更新审核状态。",
+   "#decision .acts"
+  ]
+ ],
+ "batch": [
+  "批量审核",
+  "资产",
+  [
+   "新增",
+   "汇总核对",
+   "核对选中笔数和总金额，逐笔查看商家、渠道、脱敏账号、户名和提现金额。",
+   "#decision .opTable"
+  ],
+  [
+   "校验",
+   "统一处理",
+   "本批使用同一审核结论。不通过原因必填；不同原因需分批处理。若存在已处理单据，整批停止提交。",
+   "#decision .acts"
+  ]
+ ]
+};
+for(let key of ['bank','ali'])notes[key].push(['校验','短信验证','向登记的法人或经营者手机号获取验证码。资料变动后需重新获取，验证成功后暂存，提交审核通过后才生效。','#sms']);
+let previousNote='',focusTimer,editReturn=null;
+function chooseSide(ops){
+ if(ops===app.classList.contains('ops'))return;
+ if(modal.open){toast('请先完成或关闭当前弹窗');return}
+ if(ops){
+  editReturn=app.classList.contains('editing')?{back,scroll:app.scrollTop}:null;
+  if(editReturn){app.onscroll=null;openOps('crm')}else switchOps()
+ }else if(editReturn){
+  let prev=editReturn;editReturn=null;edit(0,false);back=prev.back;
+  if(back)app.querySelector('.edit>button').textContent='〈　返回提现';
+  app.scrollTop=prev.scroll
+ }else merchantAgain();
+}
+function foldNotes(fold){
+ document.body.classList.toggle('folded',fold);
+ $(fold?'#reopen':'.noteBar button').focus({preventScroll:true});
+}
+function currentNote(ops){
+ if(modal.open){
+  if(modal.classList.contains('binding'))return channelId?'bank':'ali';
+  if($('#decision'))return modal.querySelector('h2').textContent==='批量审核'?'batch':'single';
+  if(modal.querySelector('.summary'))return 'confirm';
+ }
+ if(ops){
+  if($('.opBox .profile'))return opMode==='stores'?'storeView':'review';
+  if($('.opBox .detail'))return 'payDetail';
+  return opMode;
+ }
+ if(app.classList.contains('editing'))return 'edit';
+ return ['shop','overview','withdraw','records','detail'][page]
+}
+function locateNote(sel){
+ const el=document.querySelector(sel);if(!el)return;
+ clearTimeout(focusTimer);document.querySelectorAll('.spotlight').forEach(e=>e.classList.remove('spotlight'));
+ el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'});el.classList.add('spotlight');focusTimer=setTimeout(()=>el.classList.remove('spotlight'),1900)
+}
+function paintNotes(){
+ let ops=app.classList.contains('ops'),key=currentNote(ops);
+ app.inert=modal.open;
+ $('#merchantSide').setAttribute('aria-pressed',!ops);$('#opsSide').setAttribute('aria-pressed',ops);
+ let [title,area,...items]=notes[key];
+ if(key==='review'&&!$('#shopDecision'))items.splice(1,1);
+ if(key==='edit'&&!back)items.pop();
+ let visible=items.map(([, , ,sel])=>!!(sel&&$(sel)&&$(sel).getClientRects().length&&(!modal.open||modal.contains($(sel)))));
+ let state=key+visible.join('')+items.length;
+ if(state===previousNote)return;
+ previousNote=state;
+ let target=$('#noteContent');
+ target.innerHTML='<div class="notePath">'+(ops?'运营后台':'商家后台')+'　/　'+area+'</div><h2>'+title+'</h2>'+items.map(([type,name,text,sel],i)=>'<article class="noteEntry"><header><span class="noteType" data-kind="'+type+'">'+type+'</span><strong>'+name+'</strong>'+(visible[i]?'<button class="locateNote" aria-label="定位'+name+'" title="定位页面区域" data-target="'+sel+'">'+icon('M3 9V4h5 M16 4h5v5 M21 15v5h-5 M8 20H3v-5 M9 12h6 M12 9v6')+'</button>':'')+'</header><p>'+text+'</p></article>').join('');
+ target.scrollTop=0;
+}
+$('#noteContent').onclick=e=>{let b=e.target.closest('[data-target]');if(b)locateNote(b.dataset.target)};
+document.addEventListener('keydown',e=>{if(modal.open&&e.key==='Escape'){e.preventDefault();modal.close()}});
+const syncNotes=new MutationObserver(paintNotes);
+syncNotes.observe(app,{childList:true,subtree:true});
+syncNotes.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+go(0);paintNotes()
 </script></body></html>
 
