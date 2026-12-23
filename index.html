@@ -136,7 +136,7 @@ dialog{width:470px;border:none;padding:24px;border-radius:7px;color:inherit;box-
 </style><style>
 .managed{margin:22px 0 24px}.managed .scroll{margin-top:10px}.managed table{font-size:14px;text-align:left;table-layout:fixed}.managed td,.managed th{padding:11px 12px;white-space:normal;overflow-wrap:anywhere}.editing .managed :is(th,td):last-child{width:72px;text-align:center}.managed .line{height:32px;min-height:32px}.noacct{padding:22px;text-align:center;color:#8793a6;border:1px solid #dfe6f0;border-top:0}
 dialog.binding{width:min(800px,95vw);padding:20px 26px 26px;max-height:92vh;overflow:auto}
-.binding form{margin-top:30px}.binding .formrow{grid-template-columns:158px minmax(0,1fr);margin:20px 0}.binding .label{text-align:left}.binding .row label{white-space:nowrap}
+.binding form{margin-top:30px}.binding .bankReminder{background:#f0f9eb;border-color:#c2e7b0;color:#297744;margin:0;padding:10px 14px;font-size:14px;line-height:1.65}.binding .formrow{grid-template-columns:158px minmax(0,1fr);margin:20px 0}.binding .label{text-align:left}.binding .row label{white-space:nowrap}
 .binding input[type=radio]{width:auto;height:auto;accent-color:#42b652}.binding #sms{flex:1}.binding #sms+button{height:36px;min-width:118px}.smsnote{margin-left:174px;color:#657182;font-size:13px}.closeBtn{font-size:22px;color:#8894a4}#codeView{color:#258446;margin-top:6px}.binding .acts .link{margin-right:auto}.binding h2{font-weight:500;font-size:19px}
 @container preview (max-width:1260px){#app .topbar span:nth-of-type(n+6){display:none}}
 </style><style>.records tbody tr td:last-child{background:#fff}.records tbody tr:nth-child(even) td:last-child{background:#fafafa}.records thead tr th:last-child{background:#f4f7fb}</style><style>
@@ -211,14 +211,32 @@ body.folded{--notes:42px}
 </style><style>
 .bankState{display:flex;align-items:center;gap:10px;margin:10px 0;color:#617087;font-size:13px}
 .opDialog .riskBox{margin:8px 0}
-.opDialog:has(#bankPay) .formrow{margin:10px 0}.opDialog:has(#bankPay) .formrow input[readonly]{height:31px}.opDialog:has(#bankPay) .acts{position:sticky;bottom:-24px;padding:12px;background:white;border-top:1px solid #e7edf4;margin-top:12px}#bankPay{border-top:1px solid #e7edf4}.proofName{display:block;overflow-wrap:anywhere;margin-top:6px}#bankError{margin-top:8px}#unpaid{margin-left:146px}#bankPay .btn{cursor:pointer}
-#methodSettings{margin-top:20px}
-#methodSettings label{display:flex;align-items:center;gap:9px;border:1px solid #dce4ed;border-radius:4px;padding:14px;margin:12px 0;cursor:pointer}
-#methodSettings label:has(:checked){background:#f4fbf5;border-color:#73cb7b}
-#methodSettings small{margin-left:auto}
-#methodSettings input{width:16px;height:16px;padding:0;accent-color:#45be58}
-#methodSettings p{line-height:1.75;color:#61728b}
-#methodSettings .error{margin-top:8px}
+.opDialog:has(#bankPay) .formrow{margin:10px 0}.opDialog:has(#bankPay) .formrow input[readonly]{height:31px}.opDialog:has(#bankPay) .acts{position:sticky;bottom:-24px;padding:12px;background:white;border-top:1px solid #e7edf4;margin-top:12px}#bankPay{border-top:1px solid #e7edf4}.proofName{display:block;overflow-wrap:anywhere;margin-top:6px}#bankError{margin-top:8px}.hint.withdrawRules{padding:18px 24px;color:#26364e;background:#fdf6ec;border-radius:8px;line-height:1.9}.withdrawRules p{margin:10px 0 0}.withdrawRules em{font-style:normal;color:#f04444}#bankPay .btn{cursor:pointer}
+dialog:has(#methodSettings){width:488px;border-radius:10px;padding:24px}
+dialog:has(#methodSettings) .closeBtn{width:28px;height:28px;border-radius:5px;line-height:1}
+dialog:has(#methodSettings) .closeBtn:hover{background:#f1f4f8;color:#37465a}
+#methodSettings{margin-top:12px}
+#methodSettings p{font-size:14px;line-height:1.7;color:#607088;margin:0 0 18px}
+#methodSettings label{display:flex;align-items:center;gap:12px;border:1px solid #dbe3ec;border-radius:7px;padding:14px 16px;margin:12px 0;cursor:pointer;transition:background .15s,border-color .15s;font-weight:500;font-size:15px}
+#methodSettings label:hover{border-color:#82cf92;background:#fafdfa}
+#methodSettings label:has(:checked){background:#f2fbf4;border-color:#46bb60;color:#167739}
+#methodSettings label:has(:focus-visible){outline:3px solid #a9e6bb;outline-offset:2px}
+#methodSettings label svg{width:23px;height:23px;color:#75869a}
+#methodSettings label:has(:checked) svg{color:#229946}
+#methodSettings small{font-size:12px;color:#586b80;background:#edf1f6;border-radius:4px;padding:2px 7px}
+#methodSettings label:has(:checked) small{color:#19713c;background:#dcf5e3}
+#methodSettings input{appearance:none;margin:0 0 0 auto;width:17px;height:17px;padding:0;border:1px solid #bcc8d7;border-radius:50%;background:white;cursor:pointer}
+#methodSettings input:checked{border:5px solid #35b553}
+#methodSettings .error:empty{display:none}
+#methodSettings .acts{border-top:1px solid #e9edf3;padding-top:18px;margin-top:22px;gap:12px}
+#methodSettings .btn{min-width:76px;height:36px}
+#methodSettings .primary:disabled{opacity:.5;cursor:not-allowed}
+
+
+
+
+
+
 
 .proofName:empty{display:none}
 .proofName .receipt{display:inline-flex;flex-direction:column;width:148px;border:1px solid #d6dfeb;border-radius:4px;overflow:hidden;background:white}
@@ -268,10 +286,10 @@ const mask=a=>a.no.includes('@')?a.no.slice(0,2)+'***@'+a.no.split('@')[1]:a.no.
 const btn=(t,act,c='link')=>'<button type="button" data-ant-component="Button" class="'+c+'" onclick="'+act+'">'+t+'</button>',tag=(s,c='')=>'<span class="tag '+c+'">'+s+'</span>',icon=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>';
 let page=0,biz=0,kind=0,selected=-1,acct=[[{no:'paydemo@example.com',name:co},{no:'finance@example.com',name:co}],[]],bal=[99855,100086],locked=[0,0],draft='',back=false,slim=false,filter=['','','',''],pg=1,timer,rows=[],active=1;
 const past={nature:'对公账户',name:co,no:'0000000000006328',bank:'招商银行',branch:'深圳科技园支行'};
-for(let i=0;i<18;i++){let k=i%3===1?1:0,s=['打款成功','打款成功','审核不通过','取消申请','打款成功','打款失败'][i%6],date='2026-12-'+pad(20-i),ok=s==='打款成功';rows.push({id:'W2612'+pad(20-i)+'1042160'+pad(i),b:i<12?0:1,k,a:{...(k?past:acct[0][0])},time:date+' 10:42:16',sum:[44641,73378,30000,50000,86000][i%5],status:s,at:ok?date+' 16:28:05':'—',serial:ok?(k?'BK':'AL')+'202612'+pad(20-i)+'0006021':'—',note:s==='审核不通过'?'户名不符':s==='打款失败'?'收款账户异常':'—'})}
+for(let i=0;i<18;i++){let k=i%3===1?1:0,s=['打款成功','打款成功','审核不通过','取消申请','打款成功','打款失败'][i%6],date='2026-12-'+pad(20-i),ok=s==='打款成功';rows.push({id:'W2612'+pad(20-i)+'1042160'+pad(i),b:i<12?0:1,k,a:{...(k?past:acct[0][0])},time:date+' 10:42:16',sum:[44641,73378,30000,50000,86000][i%5],status:s,paid:k&&ok?date+' 16:28:05':'',at:ok?date+' 16:28:05':'—',serial:ok?(k?'BK':'AL')+'202612'+pad(20-i)+'0006021':'—',note:s==='审核不通过'?'户名不符':s==='打款失败'?'收款账户异常':'—'})}
 function toast(t){clearTimeout(timer);$('#toast').textContent=t;timer=setTimeout(()=>$('#toast').textContent='',2600)}
 function popup(title,body,yes,fn){modal.innerHTML='<h2>'+title+'</h2>'+body+'<div class="acts">'+btn('取消','modal.close()','btn')+'<button class="btn primary" id="confirm">'+yes+'</button></div>';$('#confirm').onclick=()=>{modal.close();fn()};modal.show()}
-function reset(){popup('重置演示','<p class="hint">本次填写的收款资料和模拟提现申请将被清除，提现方式恢复为支付宝。</p>','重置',()=>{saveMethod(0);location.reload()})}
+function reset(){popup('重置演示','<p class="hint">本次填写的收款资料和模拟提现申请将被清除，保留当前提现方式。</p>','重置',()=>location.reload())}
 function group(title,path,items){return '<div><button class="group" aria-expanded="true" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden;this.setAttribute(\'aria-expanded\',!this.nextElementSibling.hidden)">'+icon(path)+title+'<span class="right">⌃</span></button><div>'+items.map(i=>typeof i==='number'?btn(titles[i],'go('+i+')','sideitem '+((page===2?1:page===4?3:page)===i?'on':'')):'<div class="sideitem" style="pointer-events:none">'+i+'</div>').join('')+'</div></div>'}
 function go(p,id){page=p;if(p===4)returnId=id;app.dataset.view=p;app.className='web-d'+(slim?' slim':'');app.innerHTML=`<header class="topbar" data-shell-region="topbar"><div class="logo"><b style="color:#52cd60;display:grid;place-items:center;width:29px;height:29px;background:#333;border-radius:5px">${icon('M4 12V5l5 4h6l5-4v7l-3 7H7z M9 13h.1 M15 13h.1 M10 16h4')}</b>雕马商家管理系统</div><span>店铺</span><span>商城</span><span>CRM</span><span>商学院</span><span>工单</span><span>活动广场</span><span>自营店铺</span><div class="right">${btn('重置演示','reset()','')}${btn(individual?'个体户（对私演示） ▾':'企业演示 ▾','scenario()','')}星屿数码旗舰店</div></header>
 <aside class="sider" data-shell-region="sider"><nav class="app-menu" data-ant-component="Menu">${group('数据','M12 2v10h10A10 10 0 1 1 12 2z M16 2v6h6z',['概况'])+group('账单管理','M5 3h10l4 4v14H5z M9 11h6 M9 15h5',[1,'租赁账单','违约账单','账单结算','收支明细',3,'押金明细','服务费开票','开票数据'])+group('店铺营销','M3 8h18v12H3z M9 8V5h6v3 M7 8v12 M17 8v12',['店铺优惠券'])+group('店铺管理','M3 10l2-6h14l2 6-3 3-3-3-3 3-3-3-3 3z M5 13v7h14v-7',[0,'店铺设置','关联店铺','banner管理'])}</nav></aside>
@@ -288,20 +306,54 @@ function changeState(){
 }
 function scenario(){
 popup('切换商家演示场景','<div class="hint">'+(individual?'切回企业场景，仅允许绑定对公银行账户。':'个体工商户场景可模拟绑定经营者本人银行卡。对私规则待财务和合规确认。')+'切换将重置本次模拟数据。</div>',individual?'切换到企业':'切换到个体工商户',()=>{location.hash=individual?'':'personal-demo';location.reload()})}
-function accounts(editing,source=acct){
-return (editing?'<p class="muted" style="margin-top:12px">添加或修改收款账户须验证'+(individual?'经营者':'法人')+'手机号，确认后立即生效。</p>':'')+[0,1].map(k=>{
+let profileDraft,profileBase;
+const inProfile=()=>app.classList.contains('editing');
+const accountSource=()=>inProfile()?profileDraft:acct;
+const sameData=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const lastProfile=()=>reviews.find(r=>r.m===owner);
+function profileMessage(){
+ const r=lastProfile();
+ if(!r||r.status==='审核通过')return '';
+ if(r.status==='审核不通过')return '<div class="hint">资料审核不通过：'+esc(r.reason)+'</div>';
+ return '<div class="hint">'+(!sameData(r.base,acct)?'收款账户已更新，请重新核对并提交资料。':'资料审核中，当前仍使用已生效的账户。')+'</div>'
+}
+function recordBank(a){
+ const old=liveBank();bankVersion++;
+ bankLog.push({ts:Date.now(),modified:!!old,replace:!!old&&old.no!==a.no})
+}
+function submitProfile(){
+ const r=lastProfile(),pending=r?.status==='审核中';
+ if(!sameData(profileBase,acct))return toast('账户已更新，请返回并重新修改');
+ if(sameData(profileDraft,acct)||pending&&sameData(r.accounts,profileDraft)&&sameData(r.base,acct))return toast('收款资料没有变化');
+ const submission={m:owner,kind:'资料修改',time:now(),status:'审核中',base:copyData(acct),accounts:copyData(profileDraft)};
+ if(pending)Object.assign(r,submission);else reviews.unshift(submission);
+ leave();toast('资料已提交，审核通过后生效')
+}
+function reviewAccounts(data){
+ if(!data)return '';
+ return '<div class="managed reviewAccounts"><strong>支付宝收款账户</strong>'+table(['收款户名','收款账号'],data[0].map(a=>[esc(a.name),esc(a.no)]))+
+ (data[1].length?'<strong>银行卡收款账户</strong>'+table(['收款户名','收款账号','账户类型','开户银行','开户支行'],data[1].map(a=>[a.name,a.no,a.nature,a.bank,a.branch].map(esc))):'')+'</div>'
+}
+
+function accounts(editing,source=editing?profileDraft:acct){
+return (editing?'<p class="muted" style="margin-top:12px">添加或修改收款账户须验证'+(individual?'经营者':'法人')+'手机号，确认后请在页底提交审核，审核通过后生效。</p>':'')+[0,1].map(k=>{
 let head=k?['银行账户类型','银行账户户名','银行账号','开户银行','开户支行']:['支付宝账号','支付宝账户真实姓名'];
 const editable=!k||!restricted();if(editable)head.push('操作');
 let data=source[k].map((a,i)=>[...(k?[a.nature,a.name,mask(a),a.bank,a.branch]:[mask(a),a.name]).map(esc),...(editable?[btn('修改','bind('+k+','+i+')')]:[])]);
-return '<div class="managed" id="set'+k+'"><div class="spread"><strong>'+(k?'银行':'支付宝')+'收款账户</strong>'+(editable&&(!k||!data.length)?btn('＋ 添加','bind('+k+')','btn line'):'')+'</div>'+(k?bankHint():'')+table(head,data)+(data.length?'':'<div class="noacct">暂未绑定'+(k?'银行':'支付宝')+'账户</div>')+'</div>'}).join('')}
+return '<div class="managed" id="set'+k+'"><div class="spread"><strong>'+(k?'银行':'支付宝')+'收款账户</strong>'+(editable&&(!k||!data.length)?btn('＋ 添加','bind('+k+')','btn line'):'')+'</div>'+(k&&(!editing||sameData(source[1],acct[1]))?bankHint():'')+table(head,data)+(data.length?'':'<div class="noacct">暂未绑定'+(k?'银行':'支付宝')+'账户</div>')+'</div>'}).join('')}
 
 function invoiceTypes(){return '<div class="row" style="margin-top:18px"><span class="muted">发票类型</span><label><input type="checkbox" checked disabled> 普通发票</label><label><input type="checkbox" disabled> 增值税专用发票</label></div>'}
 function profile(editing=false){let sect=(i,s,action='')=>'<section class="part" id="part'+i+'"><div class="spread"><h2>0'+(i+1)+' '+parts[i]+'</h2>'+action+'</div>'+s+'</section>';
-return '<div class="profile"><div class="anchors">'+parts.map((p,i)=>btn('0'+(i+1)+' '+p,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane">'+sect(0,'<div class="pairs">'+pairs([['店铺名称','星屿数码旗舰店'],['经营类目','手机、电脑设备、摄影航拍'],['运营联系人','陈**'],['联系人手机号','138****0000'],['客服电话','400-***-0000'],['运营联系人邮箱','store@example.com']])+'</div>')+sect(1,accounts(editing)+invoiceTypes())+sect(2,'<div class="pairs">'+pairs([['企业名称',co],['市场主体类型',individual?'个体工商户':'公司'],['统一信用代码','9144**********DEMO'],['营业执照',tag('已提交')]])+'</div>')+sect(3,'<div class="pairs">'+pairs([['门店名称','星屿数码体验店'],['营业时间','09:00 – 18:00']])+'</div>')+(editing?'<div class="foot acts" style="justify-content:center">'+btn(back?'返回提现':'完成','leave()','btn primary')+'</div>':'')+'</div></div>'}
+return '<div class="profile"><div class="anchors">'+parts.map((p,i)=>btn('0'+(i+1)+' '+p,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane">'+sect(0,'<div class="pairs">'+pairs([['店铺名称','星屿数码旗舰店'],['经营类目','手机、电脑设备、摄影航拍'],['运营联系人','陈**'],['联系人手机号','138****0000'],['客服电话','400-***-0000'],['运营联系人邮箱','store@example.com']])+'</div>')+sect(1,profileMessage()+accounts(editing)+invoiceTypes())+sect(2,'<div class="pairs">'+pairs([['企业名称',co],['市场主体类型',individual?'个体工商户':'公司'],['统一信用代码','9144**********DEMO'],['营业执照',tag('已提交')]])+'</div>')+sect(3,'<div class="pairs">'+pairs([['门店名称','星屿数码体验店'],['营业时间','09:00 – 18:00']])+'</div>')+(editing?'<div class="foot acts" style="justify-content:center">'+btn(back?'返回提现':'取消','leave()','btn')+btn('提交审核','submitProfile()','btn primary')+'</div>':'')+'</div></div>'}
 function shop(){return `<div class="box spread"><div class="row"><svg width="54" height="54" viewBox="0 0 54 54"><rect width="54" height="54" fill="#e8eff7" rx="6"/><path d="M6 22h41v23H6z M16 22l4-7h14l4 7" fill="#40516a"/><circle cx="28" cy="33" r="13" fill="#203044" stroke="#dae2e9" stroke-width="2"/><circle cx="28" cy="33" r="7" fill="#4c83a0"/><circle cx="25" cy="30" r="3" fill="white"/></svg><div><h3>星屿数码旗舰店　${tag(storeState,restricted()?'warn':'')+btn('切换状态','changeState()','link stateSwitch')}</h3><small>商家 ID　100860　　　主账号　138****0000</small></div></div><div class="row">${btn('修改资料','edit(0)','link editProfile')}<span class="muted">｜　已签约入驻协议</span></div></div><div class="box"><div class="tabs" data-ant-component="Tabs"><b class="on">基本信息</b>${btn('收款信息','jump(1)','')}${btn('企业信息','jump(2)','')}${btn('门店信息','jump(3)','')}</div>${profile()}</div>`}
 const field=(l,c,r=true)=>'<div class="formrow"><label class="label '+(r?'req':'')+'">'+l+'</label>'+c+'</div>';
 let savedType='';
-function edit(k,ret=false){
+function edit(k,ret=false,resume=false){
+ if(!resume){
+  const r=lastProfile();
+  profileBase=copyData(acct);
+  profileDraft=copyData(r?.status==='审核中'&&sameData(r.base,acct)?r.accounts:acct)
+ }
 back=ret;if(ret){savedType=$('#fundType').value;draft=$('#amount').value}
 app.className='web-d editing';app.innerHTML='<div class="edit">'+btn(ret?'〈　返回提现':'〈　修改资料','leave()','')+profile(true)+'</div>';anchors();$(ret?'#set'+k:'#part1').scrollIntoView({block:'center'});highlight(1)}
 function leave(){app.onscroll=null;go(back?2:0);if(back)$('#fundType').value=savedType;else jump(1)}
@@ -312,9 +364,9 @@ modal.addEventListener('close',()=>{if(modal.open&&modal.classList.contains('bin
 function bind(k,i=-1){
 if(k&&restricted())return toast('当前店铺状态不允许自助维护银行账户');
 
-if(k&&((i<0&&acct[1].length)||i>0))return toast('每个商家只能维护一个银行账户');channelId=k;editingIndex=i;
-let a=acct[k][i]||{},title=(i<0?'添加':'修改')+(k?'银行收款账户':'支付宝账户');
-clearInterval(tick);code='';modal.classList.add('binding');modal.innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('×','modal.close()','closeBtn')+'</div><form autocomplete="off" onsubmit="event.preventDefault();commitAccount()">'+(k?field('银行账户类型',individual?'<div class="row"><label><input type="radio" name="nature" value="对公账户" checked> 对公账户</label><label><input type="radio" name="nature" value="对私账户"> 对私账户</label></div>':'<span>对公账户</span>'):'')+'<div id="inputs"></div>'+field('短信验证码','<div class="row"><input id="sms" aria-label="短信验证码" placeholder="请输入短信验证码" inputmode="numeric" maxlength="6">'+btn('获取验证码','sendCode()','btn primary')+'</div>')+'<div class="smsnote">请使用'+(individual?'经营者':'法人')+'手机号 '+(individual?'139****0002':'138****0001')+' 接收的验证码完成验证。<div id="codeView" role="status"></div></div><div class="acts">'+btn('填入模拟资料','sample()')+btn('取消','modal.close()','btn')+'<button class="btn primary" type="submit">确认</button></div></form>';
+if(k&&((i<0&&accountSource()[1].length)||i>0))return toast('每个商家只能维护一个银行账户');channelId=k;editingIndex=i;
+let a=accountSource()[k][i]||{},title=(i<0?'添加':'修改')+(k?'银行收款账户':'支付宝账户');
+clearInterval(tick);code='';modal.classList.add('binding');modal.innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('×','modal.close()','closeBtn')+'</div><form autocomplete="off" onsubmit="event.preventDefault();commitAccount()">'+(k?'<div class="hint bankReminder" role="note">请仔细核对银行账号、户名、开户银行及支行，确保账户可正常收款。信息有误可能导致打款失败。</div>'+field('银行账户类型',individual?'<div class="row"><label><input type="radio" name="nature" value="对公账户" checked> 对公账户</label><label><input type="radio" name="nature" value="对私账户"> 对私账户</label></div>':'<span>对公账户</span>'):'')+'<div id="inputs"></div>'+field('短信验证码','<div class="row"><input id="sms" aria-label="短信验证码" placeholder="请输入短信验证码" inputmode="numeric" maxlength="6">'+btn('获取验证码','sendCode()','btn primary')+'</div>')+'<div class="smsnote">请使用'+(individual?'经营者':'法人')+'手机号 '+(individual?'139****0002':'138****0001')+' 接收的验证码完成验证。<div id="codeView" role="status"></div></div><div class="acts">'+btn('填入模拟资料','sample()')+btn('取消','modal.close()','btn')+'<button class="btn primary" type="submit">确认</button></div></form>';
 if(k&&individual){modal.querySelectorAll('[name=nature]').forEach(el=>{el.checked=el.value===(a.nature||'对公账户');el.onchange=()=>{invalidate();inputs(nature()===a.nature?a:{})}})}
 inputs(a);modal.show();refreshCode();tick=setInterval(refreshCode,500)}
 function nature(){return modal.querySelector('[name=nature]:checked')?.value||'对公账户'}
@@ -324,8 +376,8 @@ let inp=(id,label,ph,v='',props='')=>field(label,'<input id="'+id+'" aria-label=
 $('#inputs').innerHTML=k?inp('holder',priv?'银行卡持卡人':'银行账户户名','',priv?'陈某（演示）':co,'readonly')+inp('acctNo',priv?'银行卡号':'银行账号',priv?'请输入银行卡账号':'请输入银行账号',a.no)+inp('bankName','开户银行','请选择或输入开户银行',a.bank,'list="banks"')+'<datalist id="banks">'+['招商银行','中国银行','中国工商银行','中国农业银行','中国建设银行','交通银行','平安银行'].map(b=>'<option>'+b+'</option>').join('')+'</datalist>'+inp('branch','开户支行','请输入完整支行名称',a.branch):inp('acctNo','支付宝账号','请输入手机号或邮箱',a.no)+inp('holder','支付宝账户真实姓名','请输入账户实名名称',a.name||co);
 $('#inputs').oninput=invalidate}
 function sample(){
-let k=channelId,n=k?bankVersion+1:acct[k].length+1;
-while(acct[k].some(a=>a.no===(k?'000000000000'+(5677+n):'demo'+n+'@example.com')))n++;
+let k=channelId,n=k?bankVersion+1:accountSource()[k].length+1;
+while(accountSource()[k].some(a=>a.no===(k?'000000000000'+(5677+n):'demo'+n+'@example.com')))n++;
 $('#acctNo').value=k?'000000000000'+(5677+n):'demo'+n+'@example.com';
 if(k){$('#bankName').value='招商银行';$('#branch').value='深圳示例支行'}else $('#holder').value=co;
 $('#inputs').querySelectorAll('input').forEach(el=>el.setCustomValidity(''));invalidate()}
@@ -334,7 +386,7 @@ function refreshCode(){let el=$('#sms + button');if(!el)return;let left=Math.cei
 function candidate(){
 let k=channelId,no=$('#acctNo').value.trim(),name=$('#holder').value.trim();
 if(!(k?/^[0-9]{8,32}$/:/^(1[0-9]{10}|[^ @]+@[^ @]+[.][^ @]+)$/).test(no))return fail('acctNo',k?'演示账号请输入 8 至 32 位数字':'请输入正确的手机号或邮箱');
-if(acct[k].some((a,i)=>i!==editingIndex&&a.no.toLowerCase()===no.toLowerCase()))return fail('acctNo','该账号已绑定，请勿重复添加');
+if(accountSource()[k].some((a,i)=>i!==editingIndex&&a.no.toLowerCase()===no.toLowerCase()))return fail('acctNo','该账号已绑定，请勿重复添加');
 if(!k&&name!==co)return fail('holder','请填写与当前商家主体一致的实名名称');
 let a={no,name};
 if(k){let bank=$('#bankName').value.trim(),branch=$('#branch').value.trim();if(!bank||!branch)return fail(!bank?'bankName':'branch','请填写完整的开户信息');Object.assign(a,{bank,branch,nature:nature()})}
@@ -347,17 +399,16 @@ if($('#sms').value!==code)return fail('sms','验证码错误，请重新输入')
 if(k){
  if(pausedNos.has(a.no))return fail('acctNo','该账户已暂停，请更换其他银行账号');
  if(stores.slice(1).some(m=>m.accounts[1].some(v=>v.no===a.no)))return fail('acctNo','账号已关联其他主体，请联系运营核查');
- if(JSON.stringify(acct[k][i])===JSON.stringify(a))return toast('银行账户资料没有变化');
+ if(JSON.stringify(accountSource()[k][i])===JSON.stringify(a))return toast('银行账户资料没有变化');
  if(restricted())return toast('当前店铺状态不允许自助维护银行账户');
  if(liveBank()&&todayCount()>=3)return toast('今日已修改银行账户 3 次，请明日再试');
- const old=liveBank();
- bankVersion++;
- bankLog.push({ts:Date.now(),modified:!!old,replace:!!old&&old.no!==a.no});
+ if(!inProfile())recordBank(a);
 }
-if(i<0)acct[k].push(a);else {acct[k][i]=a;if(back&&kind===k&&selected===i)selected=-1}
+if(i<0)accountSource()[k].push(a);else {accountSource()[k][i]=a;if(!inProfile()&&back&&kind===k&&selected===i)selected=-1}
 code='';waitUntil=issued=0;modal.close();
 if(k===1&&$('#recipient')){bankRecipient();toast('银行卡已添加，店铺收款信息已同步');return}
-let temp=document.createElement('div');temp.innerHTML=accounts(true);$('#set'+k).replaceWith(temp.querySelector('#set'+k));toast('收款账户已保存并生效')}
+if(!inProfile()&&lastProfile()?.status==='审核中'){go(0);jump(1);return toast('账户已生效，请重新核对待审资料')}
+let temp=document.createElement('div');temp.innerHTML=accounts(inProfile());$('#set'+k).replaceWith(temp.querySelector('#set'+k));toast(inProfile()?'已暂存，请提交审核':'收款账户已保存并生效')}
 
 function overview(){
 return '<div class="box"><div class="split accounts">'+names.map((n,i)=>'<div class="balance"><h3>'+n+'租金账户</h3><div class="row amounts">'+['可用资金 <small title="当前可用于提现的金额">ⓘ</small>','预结算金额','订单押金'].map((t,j)=>'<div><label>'+t+'</label><b>'+money([bal[i],0,0][j])+'</b></div>').join('')+'</div><div class="row actions">'+btn('充值','recharge('+i+')','btn line')+btn('提现','start('+i+')','btn primary')+'</div></div>').join('')+'</div></div><div class="box"><div class="spread">最近收支明细'+btn('查看更多 〉','moreEntries()','btn line')+'</div><div id="entries">'+entries(5)+'</div></div>'}
@@ -369,27 +420,30 @@ let amount=[2,2,938,938,938,3220,3281,1200,1800,2000][i],after=remaining;remaini
 return [names[0],'2026-12-'+(22-i)+' 01:00:08',(amount/100).toFixed(2),'收入',(after/100).toFixed(2),'租金结算','<span class="link">O2612000010'+i+'</span>','<span class="link">RE2612000000010200'+i+'</span>','第'+(10-i)+'期<br>2026-12-'+(20-i)+' 至<br>2026-12-'+(21-i),'']}),'ledger')}
 function moreEntries(){let full=$('.ledger tbody').rows.length===5;$('#entries').innerHTML=entries(full?10:5);$('#entries').previousElementSibling.querySelector('button').textContent=full?'收起':'查看更多 〉'}
 function historyOf(i){biz=i;pg=1;filter=['','','',''];go(3)}
-// 仅当银行卡在当前北京时间自然月内启用时生效。
-const methodKey='merchant-payout.bankMonth.v1',beijingOffset=8*3600000;
-const monthKey=()=>new Date(Date.now()+beijingOffset).toISOString().slice(0,7);
-let bankMonth='',methodTimer;
+// 提现方式只由财务手动保存，兼容旧版已选择的银行卡。
+const methodKey='merchant-payout.method.v2';
+let savedMethod=0;
 function activeMethod(){
- try{bankMonth=localStorage.getItem(methodKey)||''}catch{}
- return bankMonth===monthKey()?1:0
+ try{
+  const value=localStorage.getItem(methodKey);
+  if(value===null){
+   savedMethod=localStorage.getItem('merchant-payout.bankMonth.v1')?1:0;
+   localStorage.setItem(methodKey,String(savedMethod))
+  }else savedMethod=value==='1'?1:0
+ }catch{}
+ return savedMethod
 }
 function saveMethod(i){
- bankMonth=i===1?monthKey():'';
- try{localStorage.setItem(methodKey,bankMonth)}catch{}
+ savedMethod=i;
+ try{localStorage.setItem(methodKey,String(i))}catch{}
 }
+
 function syncMethod(){
- clearTimeout(methodTimer);
- const date=new Date(Date.now()+beijingOffset);
- const until=Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1)-date.getTime();
- methodTimer=setTimeout(syncMethod,Math.min(86400000,until));
+
  const current=activeMethod(),form=$('#methodSettings');
- if(form&&modal.open&&(form.dataset.month!==monthKey()||Number(form.dataset.method)!==current)){
+ if(form&&modal.open&&(Number(form.dataset.method)!==current)){
   form.elements.method.value=String(current);
-  form.dataset.month=monthKey();form.dataset.method=current;
+  form.dataset.method=current;form.onchange();
   form.querySelector('.error').textContent='当前提现方式已更新为'+types[current]+'，请重新确认。'
  }
  if(!$('#fundType')||kind===current)return;
@@ -405,31 +459,38 @@ syncMethod();
 function configureMethods(){
  const current=activeMethod();
  modal.innerHTML='<div class="spread"><h2>切换提现方式</h2>'+btn('×','modal.close()','closeBtn')+'</div>'+
- '<form id="methodSettings"><p>仅可选择一种提现方式，每月 1 日 00:00 自动切回支付宝。保存后，快租和闪租所有商家的新提现申请均按照切换后的方式处理，已提交的申请仍按原渠道处理。</p>'+
- types.map((t,i)=>'<label><input type="radio" name="method" value="'+i+'" aria-label="'+t+'" '+(current===i?'checked':'')+'>'+t+'<small>'+(i?'财务线下转账':'审核通过后自动打款')+'</small></label>').join('')+
+ '<form id="methodSettings" aria-label="提现方式"><p>仅可选择一种提现方式。保存后，快租和闪租所有商家的新申请将使用该方式，已提交的申请仍按原渠道处理。</p>'+
+ types.map((t,i)=>'<label>'+icon(i?'M3 5h18v14H3z M3 10h18 M6 15h4':'M19 8V5H4v14h16v-5 M4 8h16v8h-6a3 3 0 0 1 0-6h6 M14 13h1')+t+'<small '+(current===i?'':'hidden')+'>当前生效</small><input type="radio" name="method" value="'+i+'" aria-label="'+t+'" '+(current===i?'checked':'')+'></label>').join('')+
  '<div role="alert" class="error"></div>'+
  '<div class="acts">'+btn('取消','modal.close()','btn')+'<button class="btn primary">保存</button></div></form>';
  const form=$('#methodSettings'),error=form.querySelector('.error');
- form.dataset.month=monthKey();form.dataset.method=current;
- form.onchange=()=>error.textContent='';
+ form.dataset.method=current;
+ form.onchange=()=>{
+  error.textContent='';
+  form.querySelectorAll('small').forEach((badge,i)=>badge.hidden=i!==Number(form.dataset.method));
+  form.querySelector('.primary').disabled=form.elements.method.value===form.dataset.method
+ };
+ form.onchange();
+ modal.querySelector('.closeBtn').setAttribute('aria-label','关闭');
  form.onsubmit=e=>{
   e.preventDefault();
-  if(form.dataset.month!==monthKey()||Number(form.dataset.method)!==activeMethod()){syncMethod();return}
+  if(Number(form.dataset.method)!==activeMethod()){syncMethod();return}
   const next=Number(form.elements.method.value);
   saveMethod(next);
   modal.close();toast('提现方式已设为'+types[next])
  };
- modal.show();modal.scrollTop=0
+ modal.show();modal.scrollTop=0;form.querySelector("input:checked").focus()
 }
 function start(i){biz=i;kind=activeMethod();selected=-1;draft='';go(2)}
 const options=(items,i)=>items.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+s+'</option>').join('');
-function withdraw(){const method=activeMethod();if(kind!==method)selected=-1;kind=method;return `<div class="box"><div class="steps" data-ant-component="Steps"><div class="on"><b>1</b>提交提现申请</div><div><b>2</b>管理员审核及打款</div><div><b>3</b>完成提现</div></div><div style="max-width:550px;margin:auto" data-ant-component="Form"><div class="hint"><strong>提现说明</strong><br>1. 每天可申请提现 3 次，单笔 200 至 50,000 元，金额可精确到分。<br>2. 当前提现方式为${types[kind]}。如需添加或修改账户，请${btn("前往收款信息管理","edit(kind,true)")}。<br>3. 平台将在 3 个工作日内审核。当前为模拟申请，不发生真实转账。</div>
+function withdrawHelp(){
+ return '2、支持提现至支付宝或银行卡，具体以本页显示的收款渠道为准。若尚未绑定对应的收款账户，请前往'+btn('店铺信息','go(0);jump(1)')+'补充收款信息。'
+}
+function withdraw(){const method=activeMethod();if(kind!==method)selected=-1;kind=method;return `<div class="box"><div class="steps" data-ant-component="Steps"><div class="on"><b>1</b>提交提现申请</div><div><b>2</b>管理员审核及打款</div><div><b>3</b>完成提现</div></div><div style="max-width:550px;margin:auto" data-ant-component="Form"><div class="hint withdrawRules"><strong>提现说明</strong><p>1、每天累计可提现 <em>3 次</em>，每次允许提现金额为 <em>200～50,000 元</em>，金额可精确到分。</p><p id="withdrawHelp">${withdrawHelp()}</p><p>3、申请提现后，平台将在 3 个工作日内进行审核，请耐心等候。</p></div>
 ${field('账户类型','<select aria-label="账户类型" id="fundType" required onchange="this.setCustomValidity(\'\')"><option value="" selected disabled>请选择账户类型</option><option>租金账户</option></select>')+field('账户余额','<b class="green">'+money(bal[biz]+locked[biz])+'</b>',false)+field('可提现金额','<strong>'+money(bal[biz])+'</strong>',false)+field('冻结金额','<span>'+money(locked[biz])+'</span>',false)+field('收款渠道','<input readonly id="payoutChannel" aria-label="收款渠道" value="'+types[kind]+'">',false)}
 <div id="recipient"></div>${field('提现金额','<div class="amount"><input id="amount" aria-label="提现金额" inputmode="decimal" placeholder="请输入提现金额（元）" value="'+esc(draft)+'">'+btn('全部提现',"fillAll()")+'</div>')+field('','<div class="row">'+btn('提交提现申请','submitPay()','btn primary')+btn('返回','go(1)','btn')+'</div>',false)}</div></div>`}
 function fillAll(){$('#amount').value=(Math.min(5000000,bal[biz])/100).toFixed(2);$('#amount').setCustomValidity('')}
 function channel(i){
-
-
 
 if(i)return bankRecipient();let arr=acct[i],select='<select aria-label="收款账号" id="receiver" onchange="selected=Number(this.value);recipient()"><option value="-1" disabled '+(selected<0?'selected':'')+'>请选择收款账号</option>'+arr.map((a,j)=>'<option value="'+j+'" '+(j===selected?'selected':'')+'>'+esc(a.no)+'</option>').join('')+'</select>';
 $('#recipient').innerHTML=field('收款账号',arr.length?select:'<div class="row"><span class="muted">暂无已生效的'+types[i]+'账户</span>'+btn('前往绑定','edit(kind,true)')+'</div>')+'<div id="who"></div>';recipient()}
@@ -439,7 +500,7 @@ $('#who').innerHTML=a?(kind?line('银行账户类型',a.nature):'')+line('收款
 $('.formrow .primary').disabled=!a}
 
 function submitPay(){if(kind!==activeMethod())return syncMethod();if(!$('#fundType').value)return fail('fundType','请选择账户类型');let a=acct[kind][selected],v=$('#amount').value.trim(),sum=Math.round(Number(v)*100);if(!a||kind&&(restricted()||pausedNos.has(a.no)))return;if(!/^\d+(\.\d{1,2})?$/.test(v)||sum<20000||sum>5000000)return fail('amount','请输入 200 至 50,000 元，最多两位小数');if(sum>bal[biz])return fail('amount','提现金额超过可提现余额');if(rows.filter(r=>r.new&&r.time.slice(0,10)===now().slice(0,10)).length>=3)return toast('今日模拟申请已达 3 次');
-popup('确认提现申请','<div class="summary">'+pairs([['资金账户',names[biz]+'租金账户'],['收款渠道',types[kind]],...(kind?[['银行账户类型',a.nature]]:[]),['收款账号',esc(mask(a))],['收款户名',esc(a.name)],...(kind?[['开户银行',esc(a.bank+' '+a.branch)]]:[]),['提现金额','<b class="money">'+money(sum)+'</b>']])+'</div><small>提交后等待平台审核。此演示不会产生实际付款。</small>','确认提交',()=>{if(kind!==activeMethod())return syncMethod();let r={new:true,version:bankVersion,recent:kind===1&&bankLog.some(v=>v.replace&&Date.now()-v.ts<dayMs),id:'W'+Date.now(),time:now(),b:biz,k:kind,a:{no:a.no,name:a.name,bank:a.bank,branch:a.branch,nature:a.nature},sum,status:'待审核',at:'—',serial:'—',note:'—'};rows.unshift(r);bal[biz]-=sum;locked[biz]+=sum;draft='';filter=['','','',''];pg=1;go(4,0);toast('提现申请已提交，等待审核')})}
+popup('确认提现申请','<div class="summary">'+pairs([['资金账户',names[biz]+'租金账户'],['收款渠道',types[kind]],...(kind?[['银行账户类型',a.nature]]:[]),['收款账号',esc(mask(a))],['收款户名',esc(a.name)],...(kind?[['开户银行',esc(a.bank+' '+a.branch)]]:[]),['提现金额','<b class="money">'+money(sum)+'</b>']])+'</div><small>提交后等待平台审核。此演示不会产生实际付款。</small>','确认提交',()=>{if(kind!==activeMethod())return syncMethod();let r={new:true,version:bankVersion,recent:kind===1&&bankLog.some(v=>v.replace&&Date.now()-v.ts<dayMs),id:'W'+Date.now(),time:now(),b:biz,k:kind,a:{no:a.no,name:a.name,bank:a.bank,branch:a.branch,nature:a.nature},sum,status:'待审核',at:kind?'':'—',serial:'—',note:'—'};rows.unshift(r);bal[biz]-=sum;locked[biz]+=sum;draft='';filter=['','','',''];pg=1;go(4,0);toast('提现申请已提交，等待审核')})}
 function table(head,data,c=''){return '<div class="scroll"><table data-ant-component="Table" class="'+c+'"><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 const states=['全部','待审核','审核通过','审核不通过','打款成功','打款失败','取消申请'],badge=s=>tag(s,s==='打款成功'?'':s==='待审核'?'warn':s.includes('不通过')||s.includes('失败')?'bad':'blue');
 function records(){return '<div class="box"><div class="filters"><label>提现状态<select aria-label="提现状态" id="status">'+options(states,states.indexOf(filter[0]))+'</select></label><div class="row">申请时间<div class="range"><input type="date" aria-label="开始日期" id="from" value="'+filter[2]+'"> - <input type="date" aria-label="结束日期" id="until" value="'+filter[3]+'"></div></div><label>收款渠道<select aria-label="收款渠道" id="type">'+options(['全部',...types],types.indexOf(filter[1])+1)+'</select></label><div class="right row">'+btn('搜索','search()','btn primary')+btn('重置','historyOf(biz)','btn')+btn('导出','csv()','btn')+'</div></div><div class="tabs">'+names.map((t,i)=>btn(t,'biz='+i+';pg=1;go(3)',i===biz?'on':'')).join('')+'</div><div id="result"></div></div>'}
@@ -451,8 +512,8 @@ function list(){let all=matches(),n=Math.ceil(all.length/10);$('#result').innerH
 function csv(){let vals=matches();if(!vals.length)return toast('暂无可导出的记录');let data=[heads,...vals.map(cols)].map(r=>r.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));a.download=names[biz]+'提现记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function detail(i){
 let r=rows[i],a=r.a,k=r.k;
-let info=[['账户类型','租金账户','提现单号',r.id],['申请时间',r.time,'收款账号',esc(mask(a))],[k?'银行账户户名':'支付宝真实姓名',esc(a.name),'提现状态',r.status],['提现金额',money(r.sum),'到账时间',r.at],['备注',esc(r.note),k?'银行流水号':'支付宝流水号',esc(r.serial)],['收款渠道',types[k],'所属平台',names[r.b]],...(k?[['银行账户类型',a.nature,'开户银行',esc(a.bank)],['开户支行',esc(a.branch),r.paid?'实际打款时间':'',r.paid||'']]:[])];
-return '<div class="box"><div class="scroll"><table class="detail">'+info.map(x=>'<tr><th>'+x[0]+'</th><td>'+x[1]+'</td><th>'+x[2]+'</th><td>'+x[3]+'</td></tr>').join('')+'</table></div></div>'}
+let info=[['账户类型','租金账户','提现单号',r.id],['申请时间',r.time,'收款渠道',types[k]],['收款账号',esc(mask(a)),k?'银行账户户名':'支付宝真实姓名',esc(a.name)],['提现状态',r.status,'提现金额',money(r.sum)],['到账时间',k?r.paid||'':r.at,'备注',esc(r.note)],[k?'银行流水号':'支付宝流水号',esc(r.serial),k?'银行账户类型':'',k?a.nature:''],...(k?[['开户银行',esc(a.bank),'开户支行',esc(a.branch)]]:[])];
+return '<div class="box"><div class="scroll"><table class="detail">'+info.map(x=>'<tr><th>'+x[0]+'</th><td'+(x[2]?'':' colspan="3"')+'>'+x[1]+'</td>'+(x[2]?'<th>'+x[2]+'</th><td>'+x[3]+'</td>':'')+'</tr>').join('')+'</table></div></div>'}
 
 // 店铺与提现共用生效账户。提现单保存申请时的收款资料。
 const copyData=x=>JSON.parse(JSON.stringify(x));
@@ -464,7 +525,7 @@ stores.slice(1).forEach((m,i)=>{
  m.accounts=[[{name:m.company,no:'shop'+i+'@example.com'}],[{...past,name:i===1?'杨某（演示）':m.company,nature:i===1?'对私账户':'对公账户',no:'000000000000810'+i,branch:'深圳示例支行'}]];
 });
 const reviews=stores.slice(1).map((m,i)=>({m,kind:i%2?'新入驻':'资料修改',time:'2026-12-'+(22-i)+' 10:18:00',status:['审核中','审核中','审核不通过','审核通过'][i],reason:i===2?'请补充完整的门店地址。':''}));
-const extra=reviews.map((d,i)=>({m:d.m,b:i%2,k:i===1?0:1,a:copyData(d.m.accounts[i===1?0:1][0]),id:'W2612221000020'+i,time:'2026-12-22 10:0'+i+':00',sum:30000+i*5000,status:'待审核',note:'—',at:'—',serial:'—'}));
+const extra=reviews.map((d,i)=>({m:d.m,b:i%2,k:i===1?0:1,a:copyData(d.m.accounts[i===1?0:1][0]),id:'W2612221000020'+i,time:'2026-12-22 10:0'+i+':00',sum:30000+i*5000,status:'待审核',note:'—',at:i===1?'—':'',serial:'—'}));
 extra[2].a={...past,name:extra[2].m.company};extra[2].m.accounts[1][0]=copyData(extra[2].a);
 extra[0].a={...past,name:extra[0].m.company,no:'0000000000008109'};extra[0].m.accounts[1][0]=copyData(extra[0].a);
 extra[1].m=stores[4];extra[1].a=copyData(stores[4].accounts[0][0]);
@@ -557,7 +618,7 @@ let can=action&&r.status==='审核中',section=(i,body)=>'<section class="part" 
 const reviewForm=can?'<form class="shopDecision" id="shopDecision"><div class="row"><b class="req">审核结果</b><label><input type="radio" name="result" value="yes" required> 通过</label><label><input type="radio" name="result" value="no"> 不通过</label></div><div id="shopReason" hidden><label class="req" for="shopWhy">原因</label><div><textarea id="shopWhy" aria-label="不通过原因" aria-describedby="shopError" placeholder="请输入审核不通过的原因" maxlength="200"></textarea><small id="shopError" role="alert"></small></div></div><div class="acts"><button type="submit" class="btn primary">提交审核</button></div></form>':'';
 let info='<div class="pairs opRead">'+pairs([['店铺名称',m.shop],['商家ID',m.id],['经营类目','手机、电脑设备'],['注册手机号',m.phone],['运营联系人',m.legal],['运营联系人邮箱','store@example.com']])+'</div>';
 let business='<div class="pairs opRead">'+pairs([['企业名称',m.company],['市场主体类型',m.individual?'个体工商户':'公司'],[m.individual?'经营者':'法定代表人',m.legal],['营业执照','已提交']])+'</div>';
-opsShell('<div class="profile"><div class="anchors">'+parts.map((v,i)=>btn('0'+(i+1)+' '+v,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane">'+section(0,info)+section(1,invoiceTypes())+section(2,business)+section(3,'<p style="margin:16px 0">'+m.shop+'　　09:00 – 18:00</p>')+(r.reason?'<div class="hint">不通过原因　'+esc(r.reason)+'</div>':'')+(r.checked?'<small>审核人　admin　　审核时间　'+r.checked+'</small>':'')+reviewForm+'</div></div>','商家审核详情');anchors();
+opsShell('<div class="profile"><div class="anchors">'+parts.map((v,i)=>btn('0'+(i+1)+' '+v,'jump('+i+')',i?'':'on')).join('')+'</div><div class="pane">'+section(0,info)+section(1,reviewAccounts(r.accounts)+invoiceTypes())+section(2,business)+section(3,'<p style="margin:16px 0">'+m.shop+'　　09:00 – 18:00</p>')+(r.reason?'<div class="hint">不通过原因　'+esc(r.reason)+'</div>':'')+(r.checked?'<small>审核人　admin　　审核时间　'+r.checked+'</small>':'')+reviewForm+'</div></div>','商家审核详情');anchors();
 if(can){
  const form=$('#shopDecision');
  const reason=$('#shopWhy'),error=$('#shopError');
@@ -573,6 +634,16 @@ if(can){
   const pass=form.elements.result.value==='yes';
   if(!pass&&!reason.value.trim()){
    reason.setAttribute('aria-invalid','true');error.textContent=reason.placeholder;reason.focus();return
+  }
+  if(pass&&r.accounts){
+   if(!sameData(r.base,acct))return toast('收款账户已更新，请商家重新提交资料');
+   if(!sameData(acct[1],r.accounts[1])){
+    const a=r.accounts[1][0];
+    if(restricted()||pausedNos.has(a.no)||liveBank()&&todayCount()>=3)return toast('当前银行账户受限或已达到当日修改上限');
+    recordBank(a)
+   }
+   if(!sameData(acct[0],r.accounts[0]))selected=-1;
+   acct[0]=copyData(r.accounts[0]);acct[1]=copyData(r.accounts[1])
   }
   r.status=pass?'审核通过':'审核不通过';r.checked=now();
   r.reason=pass?'':form.querySelector('textarea').value.trim();
@@ -600,14 +671,6 @@ function groupTransfers(set){
  return [...groups.values()]
 }
 
-
-
-
-
-
-
-
-
 function payDetail(n){
 let r=opList[n],m=r.m||owner,a=r.a;
 let details=[['商家ID/名称',m.id+' / '+m.shop],['账户类型','租金账户','提现单号',r.id],['申请时间',r.time,'收款账号',a.no],['收款户名',a.name,'提现状态',r.status],['提现金额',money(r.sum),'到账时间',r.at],['备注',r.note,r.k?'银行流水号':'支付宝流水号',r.serial],['收款渠道',types[r.k],'平台类型',names[r.b]],...(r.k?[['银行账户类型',a.nature,'开户银行',a.bank],['开户支行',a.branch,'注册公司',m.company]]:[]),...(r.actual!=null?[['实际打款时间',r.paid||'—','打款备注',r.trade]]:[['交易备注',r.trade||'—']])];
@@ -630,7 +693,7 @@ function bankReviewFields(groups,batch){
  }).join('');
  return '<div id="bankPay" hidden>'+entries+
  '<p class="hint">请确认银行卡款项已线下转账成功，保存后直接核销。</p></div>'+
- '<label id="unpaid" hidden><input type="checkbox" id="notPaid"> 已确认款项未转出或已全额退回</label><div class="error" id="bankError" role="alert"></div>'
+ '<div class="error" id="bankError" role="alert"></div>'
 }
 function previewVoucher(file){
  const url=URL.createObjectURL(file);
@@ -706,7 +769,7 @@ function bindBank(form,r,entry){
  return (pass,refs)=>{
   const reject=(msg,el)=>{error.textContent=msg;el?.focus();error.scrollIntoView({block:'nearest'});return false};
   if(set.some(x=>x.handler!==reviewer))return reject('本单正由其他人员处理');
-  if(!pass)return $('#notPaid').checked||reject('请确认此次转账未付款或已全额退回，结果未明请稍后处理');
+  if(!pass)return true;
   const v=amount.value.trim();
   if(!/^\d+(?:\.\d{1,2})?$/.test(v)||Number(v)<=0)return reject('请输入有效的实际打款金额，最多两位小数',amount);
   const actual=Math.round(Number(v)*100);
@@ -738,10 +801,6 @@ if(bank){
 let info=[['商家ID',m.id],['店铺名称',m.shop],['注册公司',m.company],['收款渠道',types[r.k]],['收款账号',r.a.no],...(r.k?[['收款户名',r.a.name],['银行账户类型',r.a.nature],['开户银行 / 支行',r.a.bank+' / '+r.a.branch]]:[]),['提现金额',money(r.sum)]];
 let summary=batch?'<p>共 '+set.length+' 笔　合计 <strong>'+money(set.reduce((s,x)=>s+x.sum,0))+'</strong></p>'+table(['商家','提现单号','收款渠道','收款账号','户名','金额'],set.map(x=>[(x.m||owner).shop,x.id,types[x.k]+(x.k?' · '+x.a.nature:''),esc(mask(x.a)),esc(x.a.name),money(x.sum)]),'opTable'):info.map(x=>field(x[0],'<input readonly value="'+esc(x[1])+'">',false)).join('');
 
-
-
-
-
 const flagged=set.filter(x=>riskOf(x)),blocked=flagged.length&&(batch||['收款账户已暂停','店铺状态受限'].includes(riskOf(r)));
 if(flagged.length)summary=(batch?'<div class="hint riskBox">含 '+flagged.length+' 笔账户异常或变更申请，不能批量通过。请取消勾选后单独审核。</div>':riskText(r))+summary;
 modal.classList.add('opDialog');function clearAuditStyle(){if(modal.open&&$('#decision'))return;modal.classList.remove('opDialog');modal.removeEventListener('close',clearAuditStyle)}
@@ -756,7 +815,7 @@ form.onchange=e=>{
  const pass=form.verdict.value==='yes';
  $('#reason').setCustomValidity('');$('#why').hidden=pass;
  if(bank){
-  $('#bankPay').hidden=!pass;form.querySelectorAll('[data-field=paidTime]').forEach(t=>t.disabled=!pass);$('#unpaid').hidden=pass;$('#notPaid').checked=false;
+  $('#bankPay').hidden=!pass;form.querySelectorAll('[data-field=paidTime]').forEach(t=>t.disabled=!pass);
   $('#bankError').textContent='';
   requestAnimationFrame(()=>{e.target.closest('.formrow').scrollIntoView({block:'center'});paintNotes();scheduleMarks()})
  }
@@ -778,7 +837,7 @@ for(let x of set){
 x.status=pass?(x.k?'打款成功':'审核通过'):'审核不通过';x.checked=checked;
 if(x.k){
  delete x.handler;
- if(pass)x.at=x.checked;
+ if(pass)x.at=x.paid||'';
  if(pass&&x.new)locked[x.b]-=x.sum
 }
 if(!pass){x.note=why;if(x.new){locked[x.b]-=x.sum;bal[x.b]+=x.sum}}
@@ -787,26 +846,29 @@ modal.close();showOps();toast((batch?set.length+' 笔':'')+(pass?(bank?(set.some
 modal.show();modal.scrollTop=0;
 }
 
-const smsNote=['校验','短信验证与保存','企业使用法人手机号，个体工商户使用经营者手机号。模拟验证码为 6 位，10 秒后可重发，5 分钟内有效。改动资料后须重新获取。验证通过并点击「确认」后立即生效。取消或验证失败不会修改原账户。','#sms'];
+const smsNote=['校验','短信验证与保存','企业使用法人手机号，个体工商户使用经营者手机号。模拟验证码为 6 位，10 秒后可重发，5 分钟内有效。改动资料后须重新获取。店铺首页直接维护或提现页直接绑卡，确认后立即生效。从「修改资料」进入时，确认仅暂存，须提交审核并通过后生效。取消或验证失败不会修改原账户。','#sms'];
 const notes={
 shop:['店铺信息','店铺管理',
- ['调整','收款资料维护入口','可直接在本页「02 收款信息」添加或修改账户，也可从右上角「修改资料」进入。两处共用同一份资料，均需短信验证。','.editProfile'],
+ ['调整','收款资料维护入口','可直接在本页「02 收款信息」添加或修改账户，也可从右上角「修改资料」进入。两处均需短信验证。首页确认后立即生效，「修改资料」须在页底提交审核。','.editProfile'],
  ['新增','首页添加与修改','点击账户标题右侧「添加」绑定账号，点击对应行的「修改」编辑。支付宝支持多个账号，银行卡绑定后只显示「修改」。取消不保存，确认后留在本页。','#part1'],
- ['联动','账户即时生效','支付宝和银行账户不走商家资料审核。保存后快租和闪租同步更新，已提交的提现单保留原收款信息。','#set1'],
+ ['联动','待审期间的收款账户','待审或驳回期间仍使用原账户。通过后快租和闪租同步更新，已提交的提现单保留原收款信息。','#set1'],
  ['校验','店铺状态限制','在营、打烊时可维护银行账户。风控冻结、清退处理中或已注销时，暂停自助维护及银行卡提现。银行账户暂停时仍可更换账号。','.stateSwitch']],
 edit:['修改资料','店铺管理',
  ['调整','支付宝可绑定多个账号','点击「添加」新增账号，点击行内「修改」编辑该账户。新增或修改均需短信验证，同一店铺不能重复绑定同一支付宝账号。','#set0'],
  ['新增','银行账户共用一个名额','同一商家 ID 的快租、闪租共用一个生效银行账户。对公、对私共用名额。首次添加后只能修改，不能再添加或删除。','#set1'],
- ['联动','确认后立即生效','短信验证通过并点击「确认」即可保存当前账户，无需另行提交审核。底部按钮仅用于返回，退出修改页不会撤销已确认的变更。','.foot'],
- ['联动','影响范围','新账户立即用于后续提现。已提交的提现单仍按申请时的账号审核，商家其他资料的审核结果不会覆盖收款账户。','#part1'],
- ['联动','返回提现','返回后保留原资金账户类型、收款渠道和提现金额。修改已选支付宝账号后需重新选择，银行卡仍读取生效账号。','.edit>button',()=>back],
+ ['联动','暂存与提交审核','短信验证后点击「确认」暂存。点击「提交审核」将收款信息随店铺资料送审。取消或返回会放弃本次未提交的修改。','.foot'],
+ ['联动','影响范围','待审时可再次修改并提交，运营仅审核最后提交的版本。通过后新申请使用新账户，驳回则保留原账户。历史提现单不变。','#part1'],
+ ['联动','返回提现','返回后保留原资金账户类型、收款渠道和提现金额。审核通过前只能使用原生效账户。','.edit>button',()=>back],
  ['待确认','换卡频率','演示按北京时间每日最多成功修改银行资料 3 次。首次绑定、取消或验证失败不计次。','#set1']],
 ali:['支付宝收款账户','账户维护',
  ['调整','账号格式与重复校验','输入以 1 开头的 11 位手机号或邮箱。获取验证码和确认时均检查格式与重复绑定，邮箱忽略大小写。修改时排除当前账户。','#acctNo'],
  ['校验','支付宝账户真实姓名','默认带出入驻主体名称。获取验证码及确认时，姓名须与主体名称一致，否则无法继续。','#holder'],smsNote],
 bank:['银行收款账户','账户维护',
- ['新增','企业对公账户','企业仅支持对公账户。银行账户户名从入驻企业名称带出，不能手动修改。','#holder',()=>!individual],
+ ['新增','企业与个体工商户','企业仅支持对公账户，户名自动带入入驻企业名称，不可修改。个体工商户默认使用对公账户，也可模拟使用经营者本人的对私银行卡。','#holder',()=>!individual],
+ ['联动','查看个体工商户绑卡流程','关闭弹窗，回到店铺信息首页，点击右上角「企业演示」→「切换到个体工商户」。在「02 收款信息」中点击银行收款账户旁的「添加」，即可切换对公或对私账户。切换商家类型会重置本次模拟数据。','',()=>!individual],
  ['新增','个体工商户账户','新增默认对公，户名取入驻主体名称。切换对私后，持卡人取经营者姓名。户名只读，切换类型后需重新验证。对私收款范围待确认。','.binding .formrow',()=>individual],
+ ['联动','查看企业绑卡流程','关闭弹窗，回到店铺信息首页，点击右上角「个体户（对私演示）」→「切换到企业」。重新添加银行收款账户时，仅支持对公账户。切换商家类型会重置本次模拟数据。','',()=>individual],
+ ['新增','打款信息核对提醒','添加或修改银行账户时，提示核对账号、户名和开户网点，避免打款失败。','#modal .bankReminder'],
  ['校验','账号和开户网点','账号只填写一次，演示接受 8 至 32 位数字，保留开头的零。开户银行支持选择或输入，开户支行须填写完整名称。任一项缺失时无法获取验证码。','#inputs'],
  ['校验','确认前检查','已暂停的账号或已关联其他模拟商家主体的账号不能保存。修改时资料完全相同也不能保存。','#acctNo'],
  smsNote,['待确认','账户归属核验','原型仅校验表单、模拟账号关联和短信验证码。银行账户归属核验方式待确认。','#holder']],
@@ -814,11 +876,11 @@ overview:['财务概览','账单管理',
  ['联动','提现资金来源','从快租或闪租租金账户点击「提现」，系统沿用该平台的余额。两个平台共用店铺收款资料，资金分开计算。','.accounts'],
  ['联动','申请与驳回','确认提交后，该平台可用资金减少本次提现金额，冻结金额等额增加。驳回时原额释放，银行卡由财务线下付款，审核通过后按确认的实际打款金额核销对应冻结金额，不重复扣减可用资金。另一平台余额、预结算金额和订单押金不变。','.amounts']],
 withdraw:['提现申请','账单管理',
- ['调整','账户类型与收款渠道','账户类型初始为空，须选择「租金账户」。收款渠道只读，仅展示运营后台当前配置的提现方式。每月 1 日北京时间零点恢复支付宝。后台切换方式后清除原收款账号选择，保留提现金额。','#fundType'],
+ ['调整','账户类型与收款渠道','账户类型初始为空，须选择「租金账户」。收款渠道只读，仅展示运营后台当前配置的提现方式。后台切换方式后清除原收款账号选择，保留提现金额。','#fundType'],
  ['联动','选择支付宝账号','下拉框只列出已生效的支付宝账号。选中后显示对应户名。未选择或没有生效账号时，不能提交申请。','#recipient',()=>!kind],
  ['联动','银行卡自动带入','自动读取唯一生效的银行账号，户名、对公或对私、开户银行和支行只读。由财务线下转账，付款结果确认前金额保持冻结。未绑定、账户暂停或店铺受限时，不能提交银行卡提现。','#recipient',()=>kind],
- ['联动','换卡与银行转账','换卡确认后新申请使用新账号。平台在 3 个工作日内审核提现申请，财务完成线下转账后确认通过，可附银行回单。','#recipient',()=>kind],
- ['调整','添加或更换收款账户','点击「前往收款信息管理」进入修改资料页。未绑卡时可直接点击「添加银行卡」，短信验证通过并确认后同步店铺收款信息，保留提现金额并自动带入银行卡。取消不保存。','.hint'],
+ ['联动','换卡与银行转账','换卡生效后新申请使用新账号。平台在 3 个工作日内审核提现申请，财务完成线下转账后确认通过，可附银行回单。','#recipient',()=>kind],
+ ['调整','添加或更换收款账户','点击提现说明中的「店铺信息」，可直接前往「02 收款信息」补充对应账户。银行卡渠道未绑卡时，也可在收款账号旁点击「添加银行卡」，短信验证通过并确认后同步店铺收款信息，保留提现金额并自动带入银行卡。取消不保存。','.hint'],
  ['校验','提交金额与次数','单笔 200 至 50,000 元，含上下限，最多两位小数且不超过可提现金额。「全部提现」取余额和单笔上限中的较小值。每日合计最多申请 3 次。','#amount']],
 confirm:['确认提现申请','账单管理',
  ['校验','核对本次收款信息','确认资金所属平台、收款渠道、脱敏账号、户名和金额。银行卡另列账户类型和开户网点。信息有误可取消返回，取消不冻结资金。','.summary'],
@@ -828,37 +890,37 @@ records:['提现记录','账单管理',
  ['调整','核对账号与审核结果','收款渠道只显示支付宝或银行卡。账号脱敏，户名单独展示。审核不通过时在备注查看原因，点击「查看」核对申请时的账户资料。','.records'],
  ['联动','导出范围','导出当前平台符合筛选条件的全部记录。账号保持脱敏，导出文件在银行卡渠道后标注对公或对私。','.filters .right']],
 detail:['提现记录详情','账单管理',
- ['新增','本单收款资料','按提交时的资料展示脱敏账号和户名。支付宝显示真实姓名和支付宝流水号，银行卡另列账户类型、开户银行、开户支行及银行流水号。','.detail'],
- ['联动','审核与到账','审核不通过时查看备注，冻结金额退回可提现余额。支付宝按原流程自动打款。银行卡由财务线下转账，系统不自动打款。审核通过后按确认的实际打款金额核销对应提现金额。银行卡到账时间取审核通过时间，实际入账以银行记录为准。后续换卡不改变本单。','.detail']],
+ ['新增','本单收款资料','先展示收款渠道，再展示申请时的脱敏账号和户名。详情不展示所属平台。支付宝显示真实姓名和支付宝流水号，银行卡另列账户类型、开户银行、开户支行及银行流水号。','.detail'],
+ ['联动','审核与到账','审核不通过时查看备注，冻结金额退回可提现余额。支付宝按原流程自动打款。银行卡由财务线下转账，系统不自动打款。审核通过后按确认的实际打款金额核销对应提现金额。银行卡到账时间取财务审核时填写的打款时间，未填写则留空。后续换卡不改变本单。','.detail']],
 crm:['商家审核','CRM',
- ['调整','审核范围','仅新增或修改收款账户时不生成商家审核记录。入驻和其他店铺资料仍按原流程审核。','.opTable']],
+ ['调整','审核范围','通过「修改资料」提交的收款变更随店铺资料审核。待审期间重新提交只保留最新版本。店铺首页和提现页直接维护的账户无需送审。','.opTable']],
 review:['商家审核详情','CRM',
- ['调整','收款账户不参与审核','本页不展示待审收款账户。资料审核通过或驳回均不影响收款账户。','#part1'],
+ ['调整','收款信息审核','核对「修改资料」提交的支付宝及银行账户。通过后同步至店铺和提现页，驳回保留原账户。若生效账户已变更，需重新提交，避免覆盖新资料。','#part1'],
  ['校验','店铺资料审核','在门店信息下方选择「通过」或「不通过」。不通过原因必填，最多 200 字。点击「提交审核」直接生效，无二次弹窗。','#shopDecision',()=>!!$('#shopDecision')]],
 pay:['提现记录','资产',
- ['新增','切换提现方式','点击「批量审核」旁的「切换提现方式」，在支付宝和银行卡中二选一。每月 1 日自动切回支付宝。配置与列表筛选相互独立。','.methodConfig'],
+ ['新增','切换提现方式','点击「批量审核」旁的「切换提现方式」，在支付宝和银行卡中二选一。保存后持续生效，直至财务再次手动切换。配置与列表筛选相互独立。','.methodConfig'],
  ['调整','筛选与导出','收款渠道可与平台、提现单号、交易流水号等条件组合查询。导出当前筛选和状态页签内的全部记录，账号脱敏，另列银行账户类型、开户银行和支行。','.opFilters'],
  ['新增','核对本单收款账户','列表分列显示渠道、脱敏账号和户名。点击「查看」核对申请时的完整账号。只有待审核记录提供审核入口。','.payTable'],
  ['调整','选择批量审核记录','全选本页待审核申请。支付宝和银行卡可同时勾选，审核通过后分别按各自渠道处理。','#opAll']],
 payDetail:['提现记录详情','资产',
  ['新增','按提现单核对账户','按申请时保存的渠道、完整账号和户名核对。银行卡另列账户类型、开户银行、支行及注册公司。商家换卡不会改写本单。','.detail'],
- ['联动','提现结果','银行卡由财务线下转账。审核通过后，系统按审核确认的实际打款金额核销对应提现金额，标记为打款成功，不再发起转账。仅展示已填写的流水、时间和已上传的回单。支付宝审核通过后沿用自动打款。','.detail'],
+ ['联动','提现结果','银行卡由财务线下转账。审核通过后，系统按审核确认的实际打款金额核销对应提现金额，标记为打款成功，不再发起转账。到账时间取审核时填写的打款时间，未填留空。支付宝审核通过后沿用自动打款。','.detail'],
  ['联动','失败处理','打款失败不自动切换至其他渠道。确认款项未转出后才释放冻结金额，结果未明时先核对原交易，避免重复付款。','.detail'],
- ['新增','银行回单','已核销的银行卡申请可查看银行回单、实际打款时间和打款备注。到账时间取审核通过时间，实际打款时间取银行回单。商家端不展示内部凭证。','.detail',()=>!!$('.detail button')]],
+ ['新增','银行回单','已核销的银行卡申请可查看银行回单、实际打款时间和打款备注。商家端不展示内部凭证。','.detail',()=>!!$('.detail button')]],
 single:['提现审核','资产',
  ['调整','收款信息只读','收款账号仅显示账号，银行卡户名单列。银行卡另列账户类型及开户网点。运营不能更换渠道、修改收款账号或指定付款账户。','#decision'],
  ['校验','异常账户处理','店铺受限或原账户暂停时禁止通过。申请后账户变更，或在换卡后 24 小时内提交的申请，须单独核对原账户。不能收款时驳回，由商家重新申请。','#decision .riskBox',()=>!!$('#decision .riskBox')],
- ['校验','不通过与解冻','填写 1 至 200 字原因。银行卡还须确认未付款或款项已全额退回。结果未知请关闭弹窗，保持冻结，不重复转账。','#why',()=>!!$('#bankPay')],
+ ['校验','不通过与解冻','仅需填写 1 至 200 字不通过原因，保存后释放冻结金额。结果未知请关闭弹窗，保持冻结，不重复转账。','#why',()=>!!$('#bankPay')],
  ['调整','线下打款','核对申请时的收款资料，确认银行已成功转账后选择通过。关闭或取消均不保存草稿，重开后请先核对银行交易，切勿重复付款。','#decision',()=>!!$('#bankPay')],
- ['新增','银行回单与核销','银行卡提现不触发自动打款。财务完成线下转账后，核对实际打款金额。该金额默认带出提现金额，可编辑，金额不一致时无法通过。审核通过后，系统按确认的实际打款金额核销本单冻结金额。流水号、打款时间和凭证选填。填写时流水号不可重复，打款时间应在申请与当前时间之间。回单可上传一份图片或 PDF。','#bankPay',()=>!!$('#bankPay')],
+ ['新增','银行回单与核销','银行卡提现不触发自动打款。财务完成线下转账后，核对实际打款金额。该金额默认带出提现金额，可编辑，金额不一致时无法通过。审核通过后，系统按确认的实际打款金额核销本单冻结金额。流水号、打款时间和凭证选填。打款时间作为到账时间，未填留空。填写时流水号不可重复，打款时间应在申请与当前时间之间。回单可上传一份图片或 PDF。','#bankPay',()=>!!$('#bankPay')],
  ['联动','支付宝审核','通过后按原流程自动发起支付宝打款，原型仅展示审核通过。不通过须填原因并释放冻结金额。','#decision',()=>!$('#bankPay')]],
 batch:['批量审核','资产',
  ['新增','核对本批申请','按笔核对商家、提现单号、渠道、脱敏账号、户名和金额。总金额为已选各笔金额之和，保存时若有单据状态变化，整批停止并重新核对。','#decision .opTable'],
- ['调整','银行卡分组核销','同商家、平台、付款主体及收款资料一致的银行卡申请合并登记。银行卡不触发自动打款。每组实际打款金额可编辑，须与组内提现合计一致。审核通过后，按该组确认的实付金额逐笔核销各单冻结金额，组内合计只核销一次。支付宝单独走自动打款流程，不计入银行卡实付金额。流水号、打款时间和回单均选填。','#bankPay',()=>!!$('#bankPay')],
+ ['调整','银行卡分组核销','同商家、平台、付款主体及收款资料一致的银行卡申请合并登记。银行卡不触发自动打款。每组实际打款金额可编辑，须与组内提现合计一致。审核通过后，按该组确认的实付金额逐笔核销各单冻结金额，组内合计只核销一次。支付宝单独走自动打款流程，不计入银行卡实付金额。流水号、打款时间和回单均选填。打款时间作为到账时间，未填留空。','#bankPay',()=>!!$('#bankPay')],
  ['校验','统一审核结果','同一批次共用一个审核结果。选择不通过时须填非空原因，最多 200 字。驳回后各单分别记录原因并释放对应平台的冻结金额。','#decision .acts'],
  ['联动','支付宝打款','通过后逐笔按原流程自动发起支付宝打款。原型不连接支付接口。','#decision .opTable',()=>$('#decision .opTable').textContent.includes('支付宝')]],
 methods:['切换提现方式','资产',
- ['新增','可用渠道','默认支付宝。选择银行卡并保存后，当月新申请使用银行卡。北京时间每月 1 日 00:00 自动恢复支付宝，财务可再次手动切换。取消或关闭不保存。','#methodSettings'],
+ ['新增','可用渠道','默认支付宝。「当前生效」标记已保存的方式。选中另一种方式后可点击「保存」。财务手动选择并保存后，跨月仍沿用该方式，直至再次手动切换。取消或关闭不保存。','#methodSettings'],
  ['联动','生效范围','快租、闪租共用配置。商家端只展示已开放的方式。仅开放银行卡时，未绑卡的商家需先绑定。关闭某种方式不会删除收款资料，也不影响已提交申请的审核和查询。','#methodSettings .acts']],
 state:['店铺状态','店铺管理',['联动','银行账户可用范围','风控冻结、清退处理中和已注销会限制银行账户维护与提现。选择银行账户异常仅暂停当前账户，允许换卡。切回在营可恢复当前账户。','#stateOptions']],
 other:['本次调整范围','商家后台']
@@ -871,7 +933,7 @@ function chooseSide(ops){
   editReturn=app.classList.contains('editing')?{back,scroll:app.scrollTop}:null;
   if(editReturn){app.onscroll=null;openOps('crm')}else switchOps()
  }else if(editReturn){
-  let prev=editReturn;editReturn=null;edit(0,false);back=prev.back;
+  let prev=editReturn;editReturn=null;edit(0,false,true);back=prev.back;
   if(back){app.querySelector('.edit>button').textContent='〈　返回提现';app.querySelector('.foot button').textContent='返回提现'}
   app.scrollTop=prev.scroll
  }else merchantAgain();
@@ -906,12 +968,12 @@ let scopeOpen=true;
 function homeScope(){
  const groups=[
   ['商家后台',[
-   ['调整','店铺信息 · 修改资料','店铺信息首页和「修改资料」均可添加或修改收款账户。短信验证通过并确认后，两处立即同步，无需审核。'],
+   ['调整','店铺信息 · 修改资料','首页直接添加或修改收款账户，短信验证并确认后立即生效。通过「修改资料」维护的收款信息随店铺资料提交，审核通过后生效。'],
    ['新增','财务概览 · 提现','快租和闪租均展示财务开放的提现方式。自动带入唯一生效的银行账号，支付宝可从已生效账号中任选一个。'],
-   ['调整','提现记录 · 详情','按渠道筛选，保留申请时的收款资料。银行卡详情增加账户类型、开户银行、支行和银行流水号。']]],
+   ['调整','提现记录 · 详情','按渠道筛选，保留申请时的收款资料。详情将渠道前置，移除所属平台。银行卡到账时间取财务填写的打款时间，未填留空。']]],
   ['运营后台',[
-   ['调整','CRM · 商家审核','收款账号变更不生成审核申请。其他店铺资料仍按原流程审核，审核结果不改变收款账户。'],
-   ['新增','资产 · 切换提现方式','财务在提现记录页单选支付宝或银行卡，每月 1 日自动恢复支付宝，仅影响新申请。'],
+   ['调整','CRM · 商家审核','审核「修改资料」最新提交的收款信息。通过后更新，驳回保留原账户。'],
+   ['新增','资产 · 切换提现方式','财务在提现记录页手动切换支付宝或银行卡，仅影响新申请。'],
    ['调整','资产 · 提现记录与审核','列表、导出和详情区分收款渠道。支持支付宝和银行卡混合批量审核。银行卡由财务线下转账，审核通过后按确认的实际打款金额核销对应提现单，系统不发起自动打款。支付宝沿用自动打款流程。']]]
  ];
  return '<details class="scopeOverview" '+(scopeOpen?'open':'')+'><summary>涉及范围与变更内容</summary>'+groups.map(([area,rows])=>'<h3>'+area+'</h3>'+rows.map(([kind,label,text])=>'<p><span class="noteType" data-kind="'+kind+'">'+kind+'</span><strong>'+label+'</strong><span>'+text+'</span></p>').join('')).join('')+'</details>'
@@ -941,14 +1003,14 @@ syncNotes.observe(app,{childList:true,subtree:true});
 syncNotes.observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
 // 批注锚点仅对应本次改动，编号独立于右侧备注。
 const changeMap={
- shop:[['#set0','新增','首页可添加支付宝账号，也可逐行修改'],['#set1','新增','首页可添加银行账户，绑定后只提供修改']],
- edit:[['#set0','调整','与店铺信息首页共用支付宝账户和验证流程'],['#set1','新增','仅可维护一个银行账户，对公与对私共用名额'],['.foot .primary','调整','账户在弹窗确认时立即生效，底部按钮仅返回']],
+ shop:[['.editProfile','调整','从此入口维护的收款信息须提交审核'],['#set0','新增','首页可添加支付宝账号，也可逐行修改'],['#set1','新增','首页可添加银行账户，绑定后只提供修改']],
+ edit:[['#set0','调整','与店铺信息首页共用支付宝账户和验证流程'],['#set1','新增','仅可维护一个银行账户，对公与对私共用名额'],['.foot .primary','调整','确认仅暂存，提交审核并通过后生效']],
  ali:[['#inputs','调整','从店铺资料维护支付宝账号和实名名称']],
- bank:[['.binding form>.formrow','新增','根据商家主体确定对公或对私收款'],['#holder','新增','按主体或经营者自动带出户名'],['#acctNo','新增','银行账号仅输入一次，保留前导零'],['#bankName','新增','选择或输入开户银行'],['#branch','新增','填写完整开户支行'],['#sms','调整','新增或修改银行资料须验证法人或经营者手机号']],
- withdraw:[['.addBankHere','新增','原页添加银行卡并同步店铺收款信息'],['.hint .link','调整','跳转到统一的收款资料维护入口'],['.formrow:has(#payoutChannel)','新增','收款渠道由运营后台配置，商家不可切换'],['#recipient>.formrow','调整','支付宝选择已生效账号，银行卡自动带入'],['#who','新增','核对收款户名和银行开户资料']],
+ bank:[['.bankReminder','新增','提醒商家核对收款账户及开户信息'],['.binding form>.formrow','新增','根据商家主体确定对公或对私收款'],['#holder','新增','按主体或经营者自动带出户名'],['#acctNo','新增','银行账号仅输入一次，保留前导零'],['#bankName','新增','选择或输入开户银行'],['#branch','新增','填写完整开户支行'],['#sms','调整','新增或修改银行资料须验证法人或经营者手机号']],
+ withdraw:[['.addBankHere','新增','原页添加银行卡并同步店铺收款信息'],['.hint .link','调整','前往店铺信息补充收款账户'],['.formrow:has(#payoutChannel)','新增','收款渠道由运营后台配置，商家不可切换'],['#recipient>.formrow','调整','支付宝选择已生效账号，银行卡自动带入'],['#who','新增','核对收款户名和银行开户资料']],
  confirm:[['.summary','调整','提交前按所选渠道核对收款资料']],
  records:[['#type','新增','按收款渠道筛选'],['.records th:nth-child(4)','新增','显示支付宝或银行卡'],['.records th:nth-child(5)','调整','统一展示脱敏收款账号'],['.records th:nth-child(6)','调整','分列显示收款户名'],['.records th:nth-child(7)','调整','兼容两种渠道的交易流水号']],
- review:[['#shopReason:not([hidden])','调整','审核不通过时必须填写原因，最多 200 字']],
+ review:[['.reviewAccounts','调整','核对最新提交的收款信息'],['#shopReason:not([hidden])','调整','审核不通过时必须填写原因，最多 200 字']],
  methods:[['#methodSettings label:first-of-type','新增','仅开放支付宝'],['#methodSettings label:last-of-type','新增','仅开放银行卡']],
  pay:[['.methodConfig','新增','设置商家可用的提现方式'],['[name=serial]','调整','按支付宝或银行流水号查询'],['[name=channel]','新增','按收款渠道查询'],['[name=number]','新增','按提现单号查询'],['.payTable th:nth-child(7)','新增','显示本单的收款渠道'],['.payTable th:nth-child(8)','调整','两种渠道共用收款账号列'],['.payTable th:nth-child(9)','调整','户名独立显示'],['.payTable th:nth-child(10)','调整','按渠道显示交易流水号']],
  single:[['#decision .riskBox','新增','提示异常账户或换卡风险']],
@@ -967,7 +1029,7 @@ function drawMarks(){
   const el=root.querySelector(sel);if(el)matches.push([el,type,text])
  }
  if(key==='batch'||key==='single'||key==='detail'||key==='payDetail'){
-  const labels={'实际打款金额':'默认带出本组提现金额，支持编辑','关联提现单':'本次银行转账对应的全部提现申请','收款渠道':'银行卡线下转账，支付宝自动打款','收款账号':'按申请时的账号展示，后续换卡不改写','银行账户类型':'区分对公与对私','开户银行 / 支行':'核对原收款账户的开户网点','开户银行':'核对开户银行','开户支行':'核对支行名称','银行流水号':'银行流水号选填','打款凭证':'可选上传银行回单','打款时间':'选填，按银行回单登记','实际打款时间':'与到账时间分开记录','打款备注':'仅运营端可见','收款户名':'与账号分列展示','银行账户户名':'读取本单保存的银行户名'};
+  const labels={'实际打款金额':'默认带出本组提现金额，支持编辑','关联提现单':'本次银行转账对应的全部提现申请','收款渠道':'银行卡线下转账，支付宝自动打款','收款账号':'按申请时的账号展示，后续换卡不改写','银行账户类型':'区分对公与对私','开户银行 / 支行':'核对原收款账户的开户网点','开户银行':'核对开户银行','开户支行':'核对支行名称','银行流水号':'银行流水号选填','打款凭证':'可选上传银行回单','打款时间':'选填，按银行回单登记','实际打款时间':'按财务填写的打款时间展示','打款备注':'仅运营端可见','收款户名':'与账号分列展示','银行账户户名':'读取本单保存的银行户名'};if(root.querySelector('.detail')&&root.textContent.includes('银行流水号'))labels['到账时间']='取审核时填写的打款时间，未填留空';
   root.querySelectorAll((key==='single'||key==='batch')?'#decision .formrow>.label':'.detail th').forEach(el=>{
    const l=el.textContent.trim();if(labels[l])matches.push([(key==='single'||key==='batch')?el.parentElement:el,['收款账号','收款户名'].includes(l)?'调整':'新增',labels[l]])
   })
